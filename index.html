@@ -1138,17 +1138,23 @@ async function bqLoop() {
 function bqAplicar(e) {
   const ant = bq.e; bq.e = e;
   if (ant) {
-    if (e.sou_portador && !ant.sou_portador) { bip(1200, .1, 'square', .12); try { navigator.vibrate && navigator.vibrate(200); } catch {} }
-    if (e.status === 'prenda' && ant.status === 'rodando') explosao();
+    if (e.sou_portador && !ant.sou_portador) { bip(1200, .1, 'square', .12); try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch {} }
+    else if (e.status === 'rodando' && ant.status === 'rodando' && e.passes !== ant.passes) bip(700, .06, 'triangle', .08);
+    if ((e.status === 'explodiu' || (e.status === 'fim' && e.estourou)) && ant.status === 'rodando') explosao();
+    if (e.eliminado && !ant.eliminado && e.meu_motivo === 'prenda') somDecepcao();
     if (e.status === 'fim' && ant.status !== 'fim' && e.campeao && e.campeao.id === convidado.id) { somVitoria(); confete(); }
   }
-  const chave = [e.liberada, e.status, e.rodada, e.participando, e.eliminado, e.sou_portador, e.portador?.id, e.prenda, e.ativos, e.participantes].join('|');
+  const chave = [e.liberada, e.status, e.rodada, e.participando, e.eliminado, e.sou_portador, e.portador?.id, e.prenda, e.ativos, e.participantes, e.passes].join('|');
   if (chave !== bq.chave) { bq.chave = chave; bqDesenhar(); }
+}
+function saiuHTML(l) {
+  return l.length ? '<div class="bq-lista">' + l.map(x => '<div class="fora"><b>' + esc(x.nome) + '</b><small>' + (x.motivo === 'batata' ? 'a batata estourou na mão' : 'não cumpriu: ' + esc(x.prenda || '')) + '</small></div>').join('') + '</div>' : '';
 }
 function bqDesenhar() {
   const e = bq.e, c = $('bqCorpo'), sub = $('bqSub');
   if (!e.liberada) { sub.textContent = 'Em breve!'; c.innerHTML = '<div class="prenda-card"><b>Os papais vão liberar este jogo.</b></div>'; return; }
   const conta = '<p class="sub">' + e.ativos + (e.ativos === 1 ? ' pessoa' : ' pessoas') + ' no jogo</p>';
+  const situacao = !e.participando ? 'Você não está nesta partida. Assista e divirta-se!' : e.eliminado ? 'Você foi eliminado' + (e.meu_motivo === 'batata' ? ' (a batata estourou na sua mão)' : ' (não cumpriu a prenda)') + '. Torça pelos outros!' : '';
   if (e.status === 'inscricao') {
     sub.textContent = 'Inscrições abertas!';
     c.innerHTML = batataSVG('bqB', true) + (e.participando ? '<div class="prenda-card"><small>Você está no jogo!</small><b>Aguarde os papais começarem a rodada.</b></div>' : '<button class="passar" id="bBQpart">Participar</button>') + conta;
@@ -1158,29 +1164,26 @@ function bqDesenhar() {
   }
   if (e.status === 'fim') {
     sub.textContent = 'Fim de jogo!';
-    c.innerHTML = '<div class="bum">Campeão!</div><div class="prenda-card"><small>' + (e.campeao && e.campeao.id === convidado.id ? 'Parabéns, você venceu!' : 'Venceu a Batata-Quente') + '</small><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>';
+    c.innerHTML = '<div class="bum">Campeão!</div><div class="prenda-card"><small>' + (e.campeao && e.campeao.id === convidado.id ? 'Parabéns, você venceu!' : 'Venceu a Batata-Quente') + '</small><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>' +
+      (e.saiu_rodada.length ? '<p class="sub">Saíram na última rodada:</p>' + saiuHTML(e.saiu_rodada) : '');
     return;
   }
-  if (e.status === 'prenda') {
-    sub.textContent = 'Rodada ' + e.rodada;
-    c.innerHTML = '<div class="bum">BUM!</div><p class="com">A batata queimou com <b>' + esc(e.perdedor ? e.perdedor.nome : '') + '</b></p>' +
-      '<div class="prenda-card"><small>' + (e.sou_perdedor ? 'Sua prenda' : 'Prenda') + (e.tentativas > 1 ? ' (nova tentativa)' : '') + '</small><b>' + esc(e.prenda || '') + '</b></div>' +
-      '<p class="sub">' + (e.sou_perdedor ? 'Capriche! Os papais vão dizer se valeu.' : 'Os papais vão dizer se a prenda valeu.') + '</p>';
+  if (e.status === 'explodiu') {
+    sub.textContent = 'Fim da rodada ' + e.rodada;
+    c.innerHTML = '<div class="bum">BUM!</div><p class="com">A batata estourou na mão de <b>' + esc(e.estourou ? e.estourou.nome : '') + '</b></p>' +
+      '<p class="sub">Saíram nesta rodada:</p>' + saiuHTML(e.saiu_rodada) + (situacao ? '<div class="prenda-card"><b>' + situacao + '</b></div>' : '<div class="prenda-card"><b>Você continua! Prepare-se para a próxima rodada.</b></div>') + conta;
     return;
   }
-  const situacao = !e.participando ? 'Você não está nesta partida. Assista e divirta-se!' : e.eliminado ? 'Você já saiu. Torça pelos outros!' : '';
-  if (e.status === 'aguardando') { sub.textContent = 'Próxima rodada em instantes'; c.innerHTML = batataSVG('bqB', true) + '<div class="prenda-card"><b>' + (situacao || 'Prepare-se para a próxima rodada!') + '</b></div>' + conta; return; }
+  if (e.status !== 'rodando') { sub.textContent = 'Próxima rodada em instantes'; c.innerHTML = batataSVG('bqB', true) + '<div class="prenda-card"><b>' + (situacao || 'Prepare-se para a próxima rodada!') + '</b></div>' + conta; return; }
   // rodando
   sub.textContent = 'Rodada ' + e.rodada;
   if (e.sou_portador) {
-    c.innerHTML = batataSVG('bqB') + '<p class="com"><b>A batata está com você!</b></p><button class="passar" id="bBQpassar">PASSAR!</button>';
-    const b = $('bBQpassar');
-    b.addEventListener('click', async () => {
-      b.disabled = true;
-      try { const x = await rpc('cha_bq_passar', {p_convidado: convidado.id}); if (!x.ok) throw new Error(x.erro); bip(500, .08, 'square', .1); b.textContent = 'Passou para ' + x.para.split(' ')[0] + '!'; setTimeout(() => { bq.chave = null; bqLoop(); }, 500); }
-      catch (err) { b.textContent = err.message; setTimeout(() => { bq.chave = null; bqLoop(); }, 800); }
-    });
-  } else c.innerHTML = batataSVG('bqB', true) + '<p class="com">A batata está com <b>' + esc(e.portador ? e.portador.nome : '…') + '</b></p>' + (situacao ? '<p class="sub">' + situacao + '</p>' : '') + conta;
+    c.innerHTML = batataSVG('bqB') + '<p class="com"><b>A batata está com você!</b></p>' +
+      '<div class="prenda-card"><small>Sua prenda</small><b>' + esc(e.prenda || '') + '</b></div><p class="sub">Faça rápido! Os papais vão dizer se valeu, e a batata continua esquentando.</p>';
+  } else {
+    c.innerHTML = batataSVG('bqB', true) + '<p class="com">A batata está com <b>' + esc(e.portador ? e.portador.nome : '…') + '</b></p>' +
+      '<div class="prenda-card"><small>Prenda</small><b>' + esc(e.prenda || '') + '</b></div>' + (situacao ? '<p class="sub">' + situacao + '</p>' : '') + conta;
+  }
   aquecer('bqB', calorDe(e, bq.off));
 }
 setInterval(() => { if (bq.e && bq.e.status === 'rodando' && $('v-bq').classList.contains('on')) { const k = calorDe(bq.e, bq.off); aquecer('bqB', k); if (k >= 1 && !bq.fimPedido) { bq.fimPedido = true; setTimeout(() => { bq.fimPedido = false; bqLoop(); }, 300); } } }, 120);
@@ -1538,26 +1541,31 @@ async function carregarBQ() {
 }
 function desenharBQadm(ant) {
   const e = bqA.e;
-  $('aBQlista').innerHTML = e.lista.length ? e.lista.map(x => '<div class="linha' + (x.eliminado_rodada ? ' fora' : '') + '"><div class="quem"><b>' + esc(x.nome) + '</b><small>' + (x.eliminado_rodada ? 'saiu na rodada ' + x.eliminado_rodada : 'no jogo') + '</small></div><div class="med"><small>' + esc(x.prenda || '') + '</small></div></div>').join('') : '<p class="vazio">Ninguém clicou em Participar ainda.</p>';
-  if (ant && ant.status === 'rodando' && e.status === 'prenda') explosao();
+  $('aBQlista').innerHTML = e.lista.length ? e.lista.map(x => '<div class="linha' + (x.eliminado_rodada ? ' fora' : '') + '"><div class="quem"><b>' + esc(x.nome) + '</b><small>' +
+    (x.eliminado_rodada ? 'saiu na rodada ' + x.eliminado_rodada + (x.motivo === 'batata' ? ' · batata estourou' : ' · não cumpriu') : 'no jogo') + '</small></div><div class="med"><small>' + esc(x.prenda || '') + '</small></div></div>').join('') : '<p class="vazio">Ninguém clicou em Participar ainda.</p>';
+  if (ant && ant.status === 'rodando' && (e.status === 'explodiu' || (e.status === 'fim' && e.estourou))) explosao();
   const chave = [e.liberada, e.status, e.rodada, e.portador?.id, e.prenda, e.ativos, e.participantes, e.passes, e.teste].join('|');
   if (chave === bqA.chave) return; bqA.chave = chave;
   let h = '<h2 style="font-size:34px">Batata-Quente</h2>';
   if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="passar" style="font-size:20px;min-height:60px" data-bq="liberar">Liberar para os convidados</button>';
   const contagem = '<p class="sub">' + e.ativos + ' no jogo · ' + e.participantes + ' inscritos</p>';
-  if (e.status === 'inscricao' || e.status === 'aguardando') {
-    h += '<p class="sub">' + (e.status === 'inscricao' ? 'Inscrições abertas. Elas fecham quando a 1ª rodada começar.' : 'Pronto para a próxima rodada.') + '</p>' + batataSVG('bqA', true) + contagem +
-      '<button class="passar" style="font-size:24px;min-height:70px" data-bq="rodada"' + (e.ativos < 2 ? ' disabled' : '') + '>' + (e.ativos < 2 ? 'Precisa de 2 participantes' : 'Começar a rodada ' + (e.rodada + 1)) + '</button>';
+  const saiu = e.saiu_rodada.length ? '<p class="sub">Saíram nesta rodada:</p>' + saiuHTML(e.saiu_rodada) : '';
+  const botaoRodada = '<button class="passar" style="font-size:24px;min-height:70px" data-bq="rodada"' + (e.ativos < 2 ? ' disabled' : '') + '>' + (e.ativos < 2 ? 'Precisa de 2 participantes' : 'Começar a rodada ' + (e.rodada + 1)) + '</button>';
+  if (e.status === 'inscricao' || e.status === 'aguardando' || e.status === 'prenda') {
+    h += '<p class="sub">' + (e.status === 'inscricao' ? 'Inscrições abertas. Elas fecham quando a 1ª rodada começar.' : 'Pronto para a próxima rodada.') + '</p>' + batataSVG('bqA', true) + contagem + botaoRodada;
   } else if (e.status === 'rodando') {
-    h += '<p class="sub">Rodada ' + e.rodada + ' · ' + e.passes + (e.passes === 1 ? ' passe' : ' passes') + '</p>' + batataSVG('bqA') + '<p class="com">Com <b>' + esc(e.portador ? e.portador.nome : '…') + '</b></p>' + contagem;
-  } else if (e.status === 'prenda') {
-    h += '<div class="bum">BUM!</div><p class="com">Queimou com <b>' + esc(e.perdedor ? e.perdedor.nome : '') + '</b></p><div class="prenda-card"><small>Prenda' + (e.tentativas > 1 ? ' (tentativa ' + e.tentativas + ')' : '') + '</small><b>' + esc(e.prenda || '') + '</b></div>' +
-      '<div class="bigbtns"><button class="ac" data-bq="cumpriu" style="font-size:19px">Cumpriu<br><small style="font-size:13px;font-weight:500">sai do jogo</small></button><button class="pu" data-bq="nao_cumpriu" style="font-size:19px">Não cumpriu<br><small style="font-size:13px;font-weight:500">nova prenda</small></button></div>';
+    h += '<p class="sub">Rodada ' + e.rodada + ' · ' + e.passes + (e.passes === 1 ? ' passe' : ' passes') + '</p>' + batataSVG('bqA', true) +
+      '<p class="com">Com <b>' + esc(e.portador ? e.portador.nome : '…') + '</b></p>' +
+      '<div class="prenda-card"><small>Prenda</small><b>' + esc(e.prenda || '') + '</b></div>' +
+      '<div class="bigbtns"><button class="ac" data-bq="cumpriu" style="font-size:19px">Cumpriu<br><small style="font-size:13px;font-weight:500">passa a batata</small></button><button class="pu" data-bq="nao_cumpriu" style="font-size:19px;background:#e03a3a;box-shadow:0 6px 0 #8f1f1f">Não cumpriu<br><small style="font-size:13px;font-weight:500">eliminado</small></button></div>' +
+      saiu + contagem;
+  } else if (e.status === 'explodiu') {
+    h += '<div class="bum">BUM!</div><p class="com">Estourou na mão de <b>' + esc(e.estourou ? e.estourou.nome : '') + '</b></p>' + saiu + contagem + botaoRodada;
   } else if (e.status === 'fim') {
-    h += '<div class="bum">Campeão!</div><div class="prenda-card"><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>';
+    h += '<div class="bum">Campeão!</div><div class="prenda-card"><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>' + saiu;
   }
-  if (['inscricao', 'aguardando', 'fim'].includes(e.status)) h += '<div class="cartao" style="margin-top:14px;text-align:left"><div class="troca" style="padding:0;border:0"><div><b>Modo teste</b><small>' +
-    (e.teste ? 'Ligado: rodadas de 20 segundos e 3 bonecos que passam a batata sozinhos. Desligue antes da festa.' : 'Rodadas de 20 segundos e 3 bonecos que passam a batata sozinhos. Começa uma partida nova.') +
+  if (['inscricao', 'aguardando', 'explodiu', 'fim', 'prenda'].includes(e.status)) h += '<div class="cartao" style="margin-top:14px;text-align:left"><div class="troca" style="padding:0;border:0"><div><b>Modo teste</b><small>' +
+    (e.teste ? 'Ligado: rodadas de 20 segundos e 3 bonecos na partida (vocês validam as prendas deles). Desligue antes da festa.' : 'Rodadas de 20 segundos e 3 bonecos na partida. Começa uma partida nova.') +
     '</small></div><button class="sw" role="switch" aria-label="Modo teste" aria-checked="' + !!e.teste + '" data-bq="teste"></button></div></div>';
   else if (e.teste) h += '<p class="sub" style="color:#fff3c4;font-weight:700">Modo teste ligado (20 segundos)</p>';
   $('aBQ').innerHTML = h;
@@ -1571,9 +1579,9 @@ $('aBQ').addEventListener('click', async ev => {
       : a === 'teste' ? await rpc('cha_admin_bq_teste', {p_senha: senha, p_ligar: b.getAttribute('aria-checked') !== 'true'})
       : await rpc('cha_admin_bq_acao', {p_senha: senha, p_acao: a});
     if (!x.ok) throw new Error(x.erro);
-    if (a === 'rodada') apito(); if (a === 'cumpriu') somAnel(); if (a === 'nao_cumpriu') somErro();
+    if (a === 'rodada') apito(); if (a === 'cumpriu') somAnel(); if (a === 'nao_cumpriu') somDecepcao();
     bqA.chave = null; await carregarBQ();
-    if (bqA.e.status === 'fim' && a === 'cumpriu') { somVitoria(); confete(); }
+    if (bqA.e.status === 'fim' && a !== 'teste') { somVitoria(); confete(); }
   } catch (err) { $('eBQ').textContent = err.message; b.disabled = false; }
 });
 $('bBQrec').addEventListener('click', async e => {
