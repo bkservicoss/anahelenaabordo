@@ -50,6 +50,7 @@ Na tela inicial, o convidado vê duas seções: **Para a Ana Helena** (Fortune H
 | **Palavra Secreta** | Ao abrir o jogo, o convidado recebe uma palavra única da lista de 100 (maternidade, menina, chá de bebê e recém-nascido); ninguém repete palavra. Os papais sorteiam **só entre as palavras que estão com alguém** e ainda não saíram, então cada sorteio elimina uma pessoa. Ganha a última pessoa cuja palavra não saiu. No celular, a palavra aparece em placas iluminadas (visual de programa de auditório); a cada sorteio, a palavra sorteada aparece em **verde com som de anel** se não for a da pessoa, ou em **vermelho com som de decepção** se for. Atualiza a cada 3 s. | Pelos papais |
 | **Show do Bebezão** | Jogo ao vivo, todos contra todos, com as **20 afirmações de verdadeiro ou falso** (1–12 sobre os papais e a gravidez; 13–20 curiosidades sobre bebês, com explicação). Os papais soltam a pergunta e leem em voz alta; o convidado marca Verdadeiro ou Falso e pode trocar enquanto a pergunta está aberta. Quando os papais soltam a resposta, a escolha **trava** e o celular mostra se acertou (verde, som de anel) ou errou (vermelho). No fim, cada um vê a sua colocação e o pódio. **Classificação:** mais acertos › maior sequência de acertos › quem errou pela primeira vez mais tarde (pergunta sem resposta conta como erro). | Pelos papais |
 | **Jogo da Mímica** | De 4 a 8 duplas montadas pelos papais com os convidados cadastrados. Na vez da dupla, os papais escolhem quem faz a mímica; a **roleta de 8 temas** aparece para todos, mas só o celular de quem faz a mímica tem o botão **Girar**. O tema sorteado aparece para todos e os papais soltam os **60 segundos**. **Só o celular de quem faz a mímica mostra a palavra** (quem adivinha e o público não veem). Os papais marcam **Acertou** ou **Pulou**; no fim do tempo, todos veem quantas a dupla acertou e o placar. | Pelos papais |
+| **Batata-Quente** | Quem quer jogar toca em **Participar** (as inscrições fecham quando a 1ª rodada começa). Os papais começam a rodada e a batata vai para alguém sorteado. Ninguém vê o tempo: a batata vai de bege a **totalmente vermelha em 1 min 30 s**, suando, soltando vapor e tremendo. Quem está com ela toca em **PASSAR!** e ela vai para outro participante sorteado. Quando fica toda vermelha, **BUM!**: quem está com ela recebe uma prenda (aparece para todos). Os papais validam: **Cumpriu** (a pessoa sai do jogo) ou **Não cumpriu** (sai outra prenda). Vai até sobrar o campeão. | Pelos papais |
 | Próximas | Entram na tabela `cha_brincadeiras` e aparecem com cadeado até os papais liberarem. | Pelos papais |
 
 Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é guardada em milímetros e o peso em gramas, então a comparação é exata (48,5 cm = 485 mm; 3,250 kg = 3250 g).
@@ -69,11 +70,22 @@ São **no máximo dois admins: o papai e a mamãe**, cada um com a própria senh
 | Mensagens | Todas as mensagens com nome, data e os dois recados; botão **Copiar todas** para guardar de lembrança (cola no WhatsApp ou num documento) |
 | Show do Bebezão | Botão único que guia o jogo: soltar pergunta → soltar resposta → próxima pergunta → encerrar e ver o vencedor. Mostra a afirmação com a resposta certa (só para os papais), quantos marcaram Verdadeiro e Falso, a classificação ao vivo com os desempates, o editor das perguntas que ainda não foram soltas e o botão para recomeçar (apaga as respostas, dois toques). |
 | Mímica | Montar as duplas (4 a 8), chamar a dupla escolhendo quem faz a mímica, acompanhar a roleta, **Começar os 60 segundos**, marcar **Acertou**/**Pulou** (a palavra só aparece se segurar o botão "Segure para ver a palavra"), parar o tempo, próxima dupla, encerrar com classificação, reabrir e recomeçar. |
+| Batata-Quente | Começar cada rodada, acompanhar a batata (com quem está e quantos passes), validar a prenda (**Cumpriu** / **Não cumpriu**), ver os participantes com quem saiu e qual prenda pagou, e recomeçar uma partida nova. |
 | Palavra Secreta | Sortear (com animação e som), ver quem tem cada palavra com nome e palavra riscados quando saem, quantos ainda estão no jogo e o vencedor; recomeçar **com as mesmas palavras** ou **embaralhando as palavras** de todos (confirmação com dois toques). O primeiro sorteio fecha a entrada de novas pessoas na rodada. |
 | Brincadeiras | Liberar ou bloquear cada brincadeira |
 | Ajustes | Abrir ou encerrar as apostas do Fortune, **adicionar a mamãe** (só o papai vê; também serve para criar uma senha nova se ela esquecer), trocar a própria senha, sair |
 
 No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracteres). Depois disso, ninguém mais consegue criar outra; a mamãe só ganha acesso pelo papai, e as duas senhas precisam ser diferentes.
+
+### Regras da Batata-Quente
+
+| Regra | Como funciona |
+|---|---|
+| Tempo | 1 min 30 s por rodada, sem cronômetro na tela (só a cor da batata) |
+| Passe | Vai para outro participante ainda no jogo, sorteado |
+| Prendas | Cada prenda sai de um tema sorteado entre os 8, **nunca o mesmo tema da prenda anterior**; dentro do tema, as menos usadas primeiro |
+| Prenda não cumprida | Sai outra prenda para a mesma pessoa |
+| Prenda cumprida | A pessoa sai do jogo; quando sobra um, ele é o campeão |
 
 ### Regras da Mímica
 
@@ -124,6 +136,8 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_admin_sb(senha)`, `cha_admin_sb_avancar(senha, acao)`, `cha_admin_sb_editar(senha, ordem, texto, correta, explicacao)` | Show do Bebezão: painel, avançar o jogo (`soltar_pergunta`, `soltar_resposta`, `encerrar`, `recomecar`) e editar perguntas |
 | `cha_mm_estado(convidado)` / `cha_mm_girar(convidado)` | Mímica: estado da rodada (a palavra só vai para quem faz a mímica) e giro da roleta (só quem faz a mímica) |
 | `cha_admin_mm(senha)`, `cha_admin_mm_duplas(senha, duplas)`, `cha_admin_mm_teste(senha, permite)`, `cha_admin_mm_acao(senha, acao, dupla, mimico)` | Mímica: painel, montagem das duplas e ações (`comecar`, `editar_duplas`, `chamar`, `cancelar`, `iniciar`, `acertou`, `pulou`, `parar`, `proxima`, `encerrar`, `reabrir`, `recomecar`) |
+| `cha_bq_estado(convidado)`, `cha_bq_participar(convidado)`, `cha_bq_passar(convidado)` | Batata-Quente: estado (a explosão é calculada pelo servidor quando o tempo acaba), inscrição e passe para alguém sorteado |
+| `cha_admin_bq(senha)`, `cha_admin_bq_acao(senha, acao)` | Batata-Quente: painel e ações (`rodada`, `cumpriu`, `nao_cumpriu`, `recomecar`) |
 | `cha_ps_estado(convidado)` / `cha_ps_pegar(convidado)` | Palavra Secreta: estado do jogo para o convidado e entrega de uma palavra livre |
 | `cha_admin_ps(senha)`, `cha_admin_ps_sortear(senha)`, `cha_admin_ps_recomecar(senha, embaralhar)` | Palavra Secreta: visão, sorteio e recomeço pelos papais |
 | `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações dos papais |
@@ -142,6 +156,9 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_mm_rodadas` | Rodadas: dupla, quem faz a mímica, tema e fim do cronômetro (com `geracao` da partida e `cancelada`) |
 | `cha_mm_lances` | Cada palavra mostrada na rodada e se foi acertada ou pulada |
 | `cha_mm_jogo` | Situação (`config`, `pronto`, `roleta`, `tema`, `jogando`, `fim`), rodada atual e número da partida |
+| `cha_bq_prendas` | As 200 prendas, em 8 temas de 25 (bebê, bichos, dança, carinho, caretas, falar, desafios, mímica) |
+| `cha_bq_participantes` | Quem entrou em cada partida, em que rodada saiu e qual prenda pagou |
+| `cha_bq_jogo` | Situação (`inscricao`, `aguardando`, `rodando`, `prenda`, `fim`), rodada, com quem está a batata, fim do tempo, prenda atual e último tema |
 | `cha_ps_palavras` | As 100 palavras do Palavra Secreta |
 | `cha_ps_atribuicoes` | Palavra de cada convidado (única por pessoa e por palavra) |
 | `cha_ps_sorteios` | Palavras sorteadas na rodada, em ordem |
@@ -182,6 +199,7 @@ anahelenaabordo/
 - [x] Jogo da Mímica
 - [ ] Desligar o modo teste da Mímica e recomeçar o jogo antes da festa
 - [ ] Liberar a Mímica e montar as duplas na hora do jogo (Área dos Papais → Mímica)
-- [ ] Criar as próximas brincadeiras
+- [x] Batata-Quente
+- [ ] Liberar a Batata-Quente na hora do jogo (Área dos Papais → Batata-Quente)
 
 <p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>

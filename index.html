@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos), o Jogo da Mímica (duplas, roleta de temas e 60 segundos) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos), o Jogo da Mímica (duplas, roleta de temas e 60 segundos), a Batata-Quente (passe a batata antes que ela esquente; quem perde paga prenda) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -417,6 +417,39 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
   </div>
 </section>
 
+<!-- BATATA-QUENTE -->
+<style>
+.bq{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 0%,#ff9a3c 0%,#d9531e 45%,#7a2310 100%);box-shadow:inset 0 0 0 4px #ffe08a,inset 0 0 0 8px #7a2310,0 14px 30px rgba(122,35,16,.45)}
+.bq>*{position:relative}.bq>.som{position:absolute}.bq .cartao{color:var(--tinta)}
+.bq h2{font-weight:700;font-size:clamp(32px,9.5vw,44px);line-height:1;padding:0 44px;color:#fff3c4;text-shadow:0 3px 0 #7a2310,0 0 14px rgba(255,224,138,.6)}
+.bq .sub{margin:8px 0 0;font-size:15px;color:#ffe9d6}
+.batata{width:min(62vw,230px);margin:14px auto 4px;display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.batata.peq{width:min(42vw,150px)}
+.batata.treme{animation:treme .12s infinite}
+@keyframes treme{25%{transform:translate(-2px,1px) rotate(-2deg)}75%{transform:translate(2px,-1px) rotate(2deg)}}
+.batata .vapor{opacity:0;transition:opacity .5s}
+.com{font-size:20px;margin:6px 0 0}.com b{color:#fff3c4}
+.passar{width:100%;min-height:96px;margin-top:12px;border:0;border-radius:24px;background:linear-gradient(#fff3c4,#ffd166);color:#7a2310;font:inherit;font-size:34px;font-weight:700;box-shadow:0 8px 0 #b5651d;cursor:pointer;animation:chama 1s infinite alternate}
+.passar:active{transform:translateY(4px);box-shadow:0 3px 0 #b5651d}.passar:disabled{opacity:.6;animation:none}
+@keyframes chama{to{box-shadow:0 8px 0 #b5651d,0 0 26px rgba(255,209,102,.9)}}
+.bum{font-size:clamp(44px,14vw,64px);font-weight:700;color:#fff3c4;line-height:1;margin-top:10px;text-shadow:0 4px 0 #7a2310}
+.prenda-card{margin-top:14px;padding:20px 16px;border-radius:22px;background:#fff;color:#7a2310;box-shadow:0 0 0 4px #ffe08a,0 10px 24px rgba(0,0,0,.3)}
+.prenda-card small{display:block;font-size:14px;font-weight:600;color:#b5651d}
+.prenda-card b{display:block;font-size:clamp(22px,6.5vw,30px);line-height:1.2;margin-top:6px}
+.bq-lista{margin-top:14px;display:grid;gap:6px;text-align:left}
+.bq-lista div{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 12px;font-size:15px}
+.bq-lista div.fora{opacity:.6}.bq-lista div.fora b{text-decoration:line-through}
+.bq-lista small{margin-left:auto;font-size:12px;color:#ffe9d6;text-align:right}
+</style>
+<section class="tela" id="v-bq">
+  <div class="bq">
+    <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <h2>Batata-Quente</h2>
+    <p class="sub" id="bqSub">Passe a batata antes que ela esquente!</p>
+    <div id="bqCorpo"></div>
+  </div>
+</section>
+
 <!-- PALAVRA SECRETA -->
 <style>
 .palco{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% -10%,#6a46ff 0%,#2a1270 45%,#0c0430 100%);box-shadow:inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #0c0430,0 14px 30px rgba(12,4,48,.45)}
@@ -514,6 +547,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <button class="chip" data-p="pPS">Palavra Secreta</button>
       <button class="chip" data-p="pSB">Show do Bebezão</button>
       <button class="chip" data-p="pMM">Mímica</button>
+      <button class="chip" data-p="pBQ">Batata-Quente</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
     </div>
@@ -599,6 +633,17 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       </div>
     </div>
 
+    <div class="painel" id="pBQ">
+      <div class="bq" id="aBQ"><p class="sub">Carregando…</p></div>
+      <p class="erro" id="eBQ" style="text-align:center"></p>
+      <div class="cartao" style="margin-top:14px"><h3 style="color:var(--vinho);font-size:20px">Participantes</h3><div id="aBQlista"></div></div>
+      <div class="cartao" style="margin-top:14px">
+        <h3 style="color:var(--vinho);font-size:20px">Recomeçar a Batata-Quente</h3>
+        <p class="nota" style="margin-top:4px">Começa uma partida nova: todos voltam a poder clicar em Participar.</p>
+        <button class="btn sec" id="bBQrec">Recomeçar a Batata-Quente</button>
+      </div>
+    </div>
+
     <div class="painel" id="pBrinc">
       <div class="cartao"><div id="lBrinc"></div>
       <p class="nota">O Fortune Helena fica sempre liberado. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
@@ -659,15 +704,17 @@ const fmtTel = t => { const d = String(t).replace(/\D/g, ''); return d.length >=
 // telas
 let convidado = ler(LS);
 const ps = {timer: null, rodada: null, visto: 0, status: null, palavra: null};
+const bq = {timer: null, e: null, off: 0, chave: null};
 const mm = {timer: null, e: null, off: 0, girou: null, chave: null, acertos: null, pulos: null, bipou: null, fimSom: null};
 const sb = {timer: null, chave: null, status: null, atual: null, e: null};
 let estado = null;
 function mostrar(v) {
   document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'sb' || v === 'mm'));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'sb' || v === 'mm' || v === 'bq'));
   if (v !== 'palavra') { clearInterval(ps.timer); ps.timer = null; }
   if (v !== 'sb') { clearInterval(sb.timer); sb.timer = null; }
   if (v !== 'mm') { clearTimeout(mm.timer); mm.timer = null; }
+  if (v !== 'bq') { clearTimeout(bq.timer); bq.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
   window.scrollTo(0, 0);
 }
@@ -836,7 +883,7 @@ $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inici
 $('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 
 // lista de brincadeiras
-const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'show-bebezao': 'ursa', 'jogo-mimica': 'mamadeira'};
+const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'show-bebezao': 'ursa', 'jogo-mimica': 'mamadeira', 'batata-quente': 'estrela'};
 function montarInicio() {
   $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
   const FUNC = ['fortune-helena', 'mensagem-carinho'], todas = estado?.brincadeiras || [];
@@ -854,6 +901,7 @@ $('lista').addEventListener('click', e => {
   if (b.dataset.b === 'mensagem-carinho') abrirMensagem();
   if (b.dataset.b === 'show-bebezao') abrirSB();
   if (b.dataset.b === 'jogo-mimica') abrirMM();
+  if (b.dataset.b === 'batata-quente') abrirBQ();
 });
 setInterval(async () => {
   if (!convidado || !$('v-inicio').classList.contains('on')) return;
@@ -1045,6 +1093,90 @@ setInterval(() => {
   if (s === 0) { mm.chave = null; clearTimeout(mm.timer); mmLoop(); }
 }, 200);
 
+// BATATA-QUENTE — comum
+function batataSVG(id, peq) {
+  return '<svg class="batata' + (peq ? ' peq' : '') + '" id="' + id + '" viewBox="0 0 200 200" aria-hidden="true">' +
+    '<g class="vapor" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M70 40q-10-15 0-30"/><path d="M100 34q-10-15 0-30"/><path d="M130 40q-10-15 0-30"/></g>' +
+    '<path class="corpo" d="M100 48c38 0 70 22 74 58s-22 66-70 68-78-24-80-62 38-64 76-64z" fill="#d9a95b" stroke="#7a4a1c" stroke-width="5"/>' +
+    '<circle cx="62" cy="96" r="4" fill="#9a6a33"/><circle cx="140" cy="132" r="5" fill="#9a6a33"/><circle cx="118" cy="74" r="3.5" fill="#9a6a33"/>' +
+    '<ellipse cx="80" cy="112" rx="7" ry="9" fill="#3a2220"/><ellipse cx="122" cy="112" rx="7" ry="9" fill="#3a2220"/>' +
+    '<circle cx="82" cy="109" r="2.5" fill="#fff"/><circle cx="124" cy="109" r="2.5" fill="#fff"/>' +
+    '<path class="boca" d="M88 134q13 10 26 0" stroke="#3a2220" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<ellipse class="bochecha" cx="66" cy="128" rx="9" ry="6" fill="#ef9bb0" opacity=".7"/><ellipse class="bochecha" cx="136" cy="128" rx="9" ry="6" fill="#ef9bb0" opacity=".7"/>' +
+    '<path class="suor" d="M152 80q6 10 0 14q-6-4 0-14z" fill="#9fe3ff" opacity="0"/></svg>';
+}
+function mistura(a, b, t) { const h = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16)); const A = h(a), B = h(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; }
+function aquecer(id, calor) {
+  const el = document.getElementById(id); if (!el) return;
+  const c = Math.max(0, Math.min(1, calor));
+  el.querySelector('.corpo').setAttribute('fill', c < .5 ? mistura('#d9a95b', '#f08a3c', c * 2) : mistura('#f08a3c', '#e3262e', (c - .5) * 2));
+  el.querySelector('.vapor').style.opacity = c > .55 ? Math.min(1, (c - .55) * 2.5) : 0;
+  el.querySelector('.suor').setAttribute('opacity', c > .35 ? 1 : 0);
+  el.querySelector('.boca').setAttribute('d', c > .7 ? 'M86 138q15-12 30 0' : 'M88 134q13 10 26 0');
+  el.classList.toggle('treme', c > .75);
+}
+const calorDe = (e, off) => e.inicio && e.fim_em ? (Date.now() + off - e.inicio) / (e.fim_em - e.inicio) : 0;
+function explosao() { if (!audio()) return; const t = ac.currentTime + .02; ruido(t, .7, 1.2, 300); nota(t, 120, .8, 'sawtooth', .25, 40); }
+function listaBQ(l) { return '<div class="bq-lista">' + l.map(x => '<div class="' + (x.eliminado_rodada ? 'fora' : '') + '"><b>' + esc(x.nome) + '</b><small>' + (x.eliminado_rodada ? 'saiu na rodada ' + x.eliminado_rodada + (x.prenda ? '<br>' + esc(x.prenda) : '') : 'no jogo') + '</small></div>').join('') + '</div>'; }
+
+// BATATA-QUENTE — convidado
+async function abrirBQ() { audio(); bq.chave = null; bq.e = null; $('bqCorpo').innerHTML = '<p class="sub">Carregando…</p>'; mostrar('bq'); bqLoop(); }
+async function bqLoop() {
+  clearTimeout(bq.timer);
+  try { const t0 = Date.now(); const e = await rpc('cha_bq_estado', {p_convidado: convidado.id}); bq.off = e.agora - (t0 + Date.now()) / 2; bqAplicar(e); } catch {}
+  if (!$('v-bq').classList.contains('on')) return;
+  bq.timer = setTimeout(bqLoop, bq.e && bq.e.status === 'rodando' ? 900 : 2500);
+}
+function bqAplicar(e) {
+  const ant = bq.e; bq.e = e;
+  if (ant) {
+    if (e.sou_portador && !ant.sou_portador) { bip(1200, .1, 'square', .12); try { navigator.vibrate && navigator.vibrate(200); } catch {} }
+    if (e.status === 'prenda' && ant.status === 'rodando') explosao();
+    if (e.status === 'fim' && ant.status !== 'fim' && e.campeao && e.campeao.id === convidado.id) { somVitoria(); confete(); }
+  }
+  const chave = [e.liberada, e.status, e.rodada, e.participando, e.eliminado, e.sou_portador, e.portador?.id, e.prenda, e.ativos, e.participantes].join('|');
+  if (chave !== bq.chave) { bq.chave = chave; bqDesenhar(); }
+}
+function bqDesenhar() {
+  const e = bq.e, c = $('bqCorpo'), sub = $('bqSub');
+  if (!e.liberada) { sub.textContent = 'Em breve!'; c.innerHTML = '<div class="prenda-card"><b>Os papais vão liberar este jogo.</b></div>'; return; }
+  const conta = '<p class="sub">' + e.ativos + (e.ativos === 1 ? ' pessoa' : ' pessoas') + ' no jogo</p>';
+  if (e.status === 'inscricao') {
+    sub.textContent = 'Inscrições abertas!';
+    c.innerHTML = batataSVG('bqB', true) + (e.participando ? '<div class="prenda-card"><small>Você está no jogo!</small><b>Aguarde os papais começarem a rodada.</b></div>' : '<button class="passar" id="bBQpart">Participar</button>') + conta;
+    const b = $('bBQpart');
+    if (b) b.addEventListener('click', async () => { b.disabled = true; audio(); try { const x = await rpc('cha_bq_participar', {p_convidado: convidado.id}); if (!x.ok) throw new Error(x.erro); bip(880, .1, 'triangle', .15); bq.chave = null; bqLoop(); } catch (err) { b.disabled = false; b.textContent = err.message; } });
+    return;
+  }
+  if (e.status === 'fim') {
+    sub.textContent = 'Fim de jogo!';
+    c.innerHTML = '<div class="bum">Campeão!</div><div class="prenda-card"><small>' + (e.campeao && e.campeao.id === convidado.id ? 'Parabéns, você venceu!' : 'Venceu a Batata-Quente') + '</small><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>';
+    return;
+  }
+  if (e.status === 'prenda') {
+    sub.textContent = 'Rodada ' + e.rodada;
+    c.innerHTML = '<div class="bum">BUM!</div><p class="com">A batata queimou com <b>' + esc(e.perdedor ? e.perdedor.nome : '') + '</b></p>' +
+      '<div class="prenda-card"><small>' + (e.sou_perdedor ? 'Sua prenda' : 'Prenda') + (e.tentativas > 1 ? ' (nova tentativa)' : '') + '</small><b>' + esc(e.prenda || '') + '</b></div>' +
+      '<p class="sub">' + (e.sou_perdedor ? 'Capriche! Os papais vão dizer se valeu.' : 'Os papais vão dizer se a prenda valeu.') + '</p>';
+    return;
+  }
+  const situacao = !e.participando ? 'Você não está nesta partida. Assista e divirta-se!' : e.eliminado ? 'Você já saiu. Torça pelos outros!' : '';
+  if (e.status === 'aguardando') { sub.textContent = 'Próxima rodada em instantes'; c.innerHTML = batataSVG('bqB', true) + '<div class="prenda-card"><b>' + (situacao || 'Prepare-se para a próxima rodada!') + '</b></div>' + conta; return; }
+  // rodando
+  sub.textContent = 'Rodada ' + e.rodada;
+  if (e.sou_portador) {
+    c.innerHTML = batataSVG('bqB') + '<p class="com"><b>A batata está com você!</b></p><button class="passar" id="bBQpassar">PASSAR!</button>';
+    const b = $('bBQpassar');
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try { const x = await rpc('cha_bq_passar', {p_convidado: convidado.id}); if (!x.ok) throw new Error(x.erro); bip(500, .08, 'square', .1); b.textContent = 'Passou para ' + x.para.split(' ')[0] + '!'; setTimeout(() => { bq.chave = null; bqLoop(); }, 500); }
+      catch (err) { b.textContent = err.message; setTimeout(() => { bq.chave = null; bqLoop(); }, 800); }
+    });
+  } else c.innerHTML = batataSVG('bqB', true) + '<p class="com">A batata está com <b>' + esc(e.portador ? e.portador.nome : '…') + '</b></p>' + (situacao ? '<p class="sub">' + situacao + '</p>' : '') + conta;
+  aquecer('bqB', calorDe(e, bq.off));
+}
+setInterval(() => { if (bq.e && bq.e.status === 'rodando' && $('v-bq').classList.contains('on')) { const k = calorDe(bq.e, bq.off); aquecer('bqB', k); if (k >= 1 && !bq.fimPedido) { bq.fimPedido = true; setTimeout(() => { bq.fimPedido = false; bqLoop(); }, 300); } } }, 120);
+
 // PALAVRA SECRETA — convidado
 function placas(w, cls, anima) {
   const letras = [...String(w)];
@@ -1148,6 +1280,7 @@ document.querySelector('.abas').addEventListener('click', e => {
   if (c.dataset.p === 'pMsg') carregarMsgs();
   if (c.dataset.p === 'pSB') carregarSB();
   if (c.dataset.p === 'pMM') { mmA.chave = null; carregarMM(); }
+  if (c.dataset.p === 'pBQ') { bqA.chave = null; carregarBQ(); }
   document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
 });
@@ -1386,6 +1519,61 @@ setInterval(() => {
   if (el && e?.rodada && !e.rodada.encerrada) { const s = restante(e, mmA.off); el.textContent = s; el.classList.toggle('alerta', s <= 10); if (s === 0) { mmA.chave = null; carregarMM(); return; } }
   if (document.visibilityState === 'visible' && Date.now() - mmA.ult > (ativo ? 1000 : 4000)) carregarMM();
 }, 250);
+
+// BATATA-QUENTE — papais
+const bqA = {e: null, off: 0, chave: null, ult: 0, ocupado: false};
+async function carregarBQ() {
+  if (bqA.ocupado) return; bqA.ocupado = true;
+  try { const t0 = Date.now(); const r = await rpc('cha_admin_bq', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); bqA.off = r.agora - (t0 + Date.now()) / 2; const ant = bqA.e; bqA.e = r; bqA.ult = Date.now(); desenharBQadm(ant); }
+  catch (err) { $('eBQ').textContent = err.message; }
+  bqA.ocupado = false;
+}
+function desenharBQadm(ant) {
+  const e = bqA.e;
+  $('aBQlista').innerHTML = e.lista.length ? e.lista.map(x => '<div class="linha' + (x.eliminado_rodada ? ' fora' : '') + '"><div class="quem"><b>' + esc(x.nome) + '</b><small>' + (x.eliminado_rodada ? 'saiu na rodada ' + x.eliminado_rodada : 'no jogo') + '</small></div><div class="med"><small>' + esc(x.prenda || '') + '</small></div></div>').join('') : '<p class="vazio">Ninguém clicou em Participar ainda.</p>';
+  if (ant && ant.status === 'rodando' && e.status === 'prenda') explosao();
+  const chave = [e.liberada, e.status, e.rodada, e.portador?.id, e.prenda, e.ativos, e.participantes, e.passes].join('|');
+  if (chave === bqA.chave) return; bqA.chave = chave;
+  let h = '<h2 style="font-size:34px">Batata-Quente</h2>';
+  if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="passar" style="font-size:20px;min-height:60px" data-bq="liberar">Liberar para os convidados</button>';
+  const contagem = '<p class="sub">' + e.ativos + ' no jogo · ' + e.participantes + ' inscritos</p>';
+  if (e.status === 'inscricao' || e.status === 'aguardando') {
+    h += '<p class="sub">' + (e.status === 'inscricao' ? 'Inscrições abertas. Elas fecham quando a 1ª rodada começar.' : 'Pronto para a próxima rodada.') + '</p>' + batataSVG('bqA', true) + contagem +
+      '<button class="passar" style="font-size:24px;min-height:70px" data-bq="rodada"' + (e.ativos < 2 ? ' disabled' : '') + '>' + (e.ativos < 2 ? 'Precisa de 2 participantes' : 'Começar a rodada ' + (e.rodada + 1)) + '</button>';
+  } else if (e.status === 'rodando') {
+    h += '<p class="sub">Rodada ' + e.rodada + ' · ' + e.passes + (e.passes === 1 ? ' passe' : ' passes') + '</p>' + batataSVG('bqA') + '<p class="com">Com <b>' + esc(e.portador ? e.portador.nome : '…') + '</b></p>' + contagem;
+  } else if (e.status === 'prenda') {
+    h += '<div class="bum">BUM!</div><p class="com">Queimou com <b>' + esc(e.perdedor ? e.perdedor.nome : '') + '</b></p><div class="prenda-card"><small>Prenda' + (e.tentativas > 1 ? ' (tentativa ' + e.tentativas + ')' : '') + '</small><b>' + esc(e.prenda || '') + '</b></div>' +
+      '<div class="bigbtns"><button class="ac" data-bq="cumpriu" style="font-size:19px">Cumpriu<br><small style="font-size:13px;font-weight:500">sai do jogo</small></button><button class="pu" data-bq="nao_cumpriu" style="font-size:19px">Não cumpriu<br><small style="font-size:13px;font-weight:500">nova prenda</small></button></div>';
+  } else if (e.status === 'fim') {
+    h += '<div class="bum">Campeão!</div><div class="prenda-card"><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>';
+  }
+  $('aBQ').innerHTML = h;
+  if (e.status === 'rodando') aquecer('bqA', calorDe(e, bqA.off));
+}
+$('aBQ').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-bq]'); if (!b || b.disabled) return;
+  const a = b.dataset.bq; b.disabled = true; $('eBQ').textContent = ''; audio();
+  try {
+    const x = a === 'liberar' ? await rpc('cha_admin_brincadeira', {p_senha: senha, p_id: 'batata-quente', p_liberada: true}) : await rpc('cha_admin_bq_acao', {p_senha: senha, p_acao: a});
+    if (!x.ok) throw new Error(x.erro);
+    if (a === 'rodada') apito(); if (a === 'cumpriu') somAnel(); if (a === 'nao_cumpriu') somErro();
+    bqA.chave = null; await carregarBQ();
+    if (bqA.e.status === 'fim' && a === 'cumpriu') { somVitoria(); confete(); }
+  } catch (err) { $('eBQ').textContent = err.message; b.disabled = false; }
+});
+$('bBQrec').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para começar uma partida nova'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar a Batata-Quente'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Recomeçar a Batata-Quente';
+  try { const x = await rpc('cha_admin_bq_acao', {p_senha: senha, p_acao: 'recomecar'}); if (!x.ok) throw new Error(x.erro); bqA.chave = null; await carregarBQ(); } catch (err) { $('eBQ').textContent = err.message; }
+});
+setInterval(() => {
+  if (!senha || !$('pBQ').classList.contains('on') || $('admPainel').hidden) return;
+  const e = bqA.e;
+  if (e && e.status === 'rodando') { const k = calorDe(e, bqA.off); aquecer('bqA', k); if (k >= 1 && Date.now() - bqA.ult > 400) { carregarBQ(); return; } }
+  if (document.visibilityState === 'visible' && Date.now() - bqA.ult > (e && e.status === 'rodando' ? 1000 : 3000)) carregarBQ();
+}, 150);
 
 // PALAVRA SECRETA — papais
 let psAdm = null, sorteando = false;
