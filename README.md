@@ -41,6 +41,8 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 ## 2. Brincadeiras
 
+Na tela inicial, o convidado vê duas seções: **Para a Ana Helena** (Fortune Helena e Mensagem de Carinho, que são funcionalidades sempre disponíveis) e **Brincadeiras** (Palavra Secreta, Show do Bebezão, Jogo da Mímica e as próximas, liberadas pelos papais).
+
 | Brincadeira | Como funciona | Liberação |
 |---|---|---|
 | **Fortune Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena, confirma e gira. Cada pessoa aposta uma vez. Tem som de roleta gerado no navegador (alavanca, tec-tec que desacelera, batida de cada rolo parando e musiquinha de prêmio) e botão para ligar/desligar o som, que fica lembrado no aparelho. | Sempre liberada |
