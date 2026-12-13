@@ -43,7 +43,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 | Brincadeira | Como funciona | Liberação |
 |---|---|---|
-| **Fortune Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena, confirma e gira. Cada pessoa aposta uma vez. | Sempre liberada |
+| **Fortune Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena, confirma e gira. Cada pessoa aposta uma vez. Tem som de roleta gerado no navegador (alavanca, tec-tec que desacelera, batida de cada rolo parando e musiquinha de prêmio) e botão para ligar/desligar o som, que fica lembrado no aparelho. | Sempre liberada |
 | Próximas | Entram na tabela `cha_brincadeiras` e aparecem com cadeado até o admin liberar. | Pelo admin |
 
 Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é guardada em milímetros e o peso em gramas, então a comparação é exata (48,5 cm = 485 mm; 3,250 kg = 3250 g).

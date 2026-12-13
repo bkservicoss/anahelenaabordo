@@ -142,7 +142,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 .letreiro{text-align:center;padding:6px 0 12px}
 .letreiro h2{font-family:"Dancing Script",cursive;font-size:clamp(40px,12vw,54px);color:#ffd77a;text-shadow:0 3px 0 #8a4f00,0 0 18px rgba(255,215,122,.6)}
 .letreiro p{margin:2px 0 0;font-size:14px;color:#ffe3ea}
-.luzes{display:flex;justify-content:space-between;padding:0 6px 10px}
+.luzes{display:flex;justify-content:space-between;padding:0 58px 10px 6px}
 .luzes i{width:10px;height:10px;border-radius:50%;background:#ffd77a;box-shadow:0 0 8px #ffd77a;animation:pisca 1s infinite}
 .luzes i:nth-child(even){animation-delay:.5s}
 @keyframes pisca{50%{opacity:.25}}
@@ -157,6 +157,9 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 .girar{background:linear-gradient(#ffd77a,#e3a93b);color:#5e1427;box-shadow:0 6px 0 #8a4f00;font-size:22px;font-weight:700;min-height:62px}
 .girar:active{box-shadow:0 2px 0 #8a4f00}
 .maquina .erro{color:#ffe08a;text-align:center}
+.som{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid #ffd77a;background:rgba(94,20,39,.55);color:#ffd77a;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.som svg{width:22px;height:22px}
+.som .off{display:none}.som[aria-pressed=false] .on{display:none}.som[aria-pressed=false] .off{display:block}
 .feito{text-align:center}
 .feito h3{font-family:"Dancing Script",cursive;font-size:38px;color:#ffd77a}
 .feito .medidas{display:flex;justify-content:center;gap:10px;margin:12px 0}
@@ -175,6 +178,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 </style>
 <section class="tela" id="v-fortune">
   <div class="maquina">
+    <button class="som" id="bSom" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="letreiro"><h2>Fortune Helena</h2><p id="saudacao">Gire e aposte na chegada da Ana Helena!</p></div>
     <div class="rolos" aria-hidden="true"><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div></div>
@@ -403,6 +407,51 @@ function irFortuneOuInicio() {
   montarInicio(); mostrar('inicio');
 }
 
+// som da roleta (gerado no navegador, sem arquivos)
+let ac = null, somLigado = ler('cha-som') !== false;
+function mostrarSom() { $('bSom').setAttribute('aria-pressed', somLigado); $('bSom').setAttribute('aria-label', somLigado ? 'Som ligado' : 'Som desligado'); }
+mostrarSom();
+$('bSom').addEventListener('click', () => { somLigado = !somLigado; gravar('cha-som', somLigado); mostrarSom(); if (somLigado) { audio(); bip(880, .08, 'triangle', .15); } });
+function audio() {
+  if (!somLigado) return null;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch { return null; }
+}
+function nota(t, freq, dur, tipo, vol, freqFim) {
+  const a = ac, o = a.createOscillator(), g = a.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(freq, t);
+  if (freqFim) o.frequency.exponentialRampToValueAtTime(freqFim, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function ruido(t, dur, vol, corte) {
+  const a = ac, n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  f.type = 'bandpass'; f.frequency.value = corte; g.gain.value = vol;
+  src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start(t);
+}
+function bip(freq, dur, tipo, vol) { if (!audio()) return; nota(ac.currentTime + .01, freq, dur, tipo, vol); }
+const PARADAS = [1.6, 2.15, 2.7];
+function somGiro() {
+  if (!audio()) return;
+  const t0 = ac.currentTime + 0.03;
+  ruido(t0, .12, .5, 900); nota(t0, 220, .18, 'square', .08, 520);          // alavanca
+  let t = 0.15, k = 0;
+  while (t < PARADAS[2] - 0.05) {                                            // tec-tec da roleta
+    const vivos = PARADAS.filter(p => p > t).length;
+    nota(t0 + t, k++ % 2 ? 1500 : 1250, .03, 'square', .025 + .012 * vivos);
+    t += 0.045 + Math.pow(t / PARADAS[2], 2.4) * 0.2;
+  }
+  PARADAS.forEach((p, i) => { nota(t0 + p, 160 - i * 15, .16, 'sine', .35, 70); ruido(t0 + p, .06, .35, 2500); }); // rolo parando
+}
+function somVitoria() {
+  if (!audio()) return;
+  const t0 = ac.currentTime + 0.05;
+  [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => nota(t0 + i * .11, f, i > 5 ? .6 : .16, 'triangle', .22));
+  for (let i = 0; i < 14; i++) nota(t0 + .8 + i * .045, 1800 + Math.random() * 1600, .08, 'sine', .05); // moedinhas
+}
+function somErro() { if (!audio()) return; const t = ac.currentTime + .02; nota(t, 330, .2, 'triangle', .18); nota(t + .2, 247, .35, 'triangle', .18); }
+
 // rolos
 const SIMB = ['ursa','balao','coracao','mamadeira','estrela','sapatinho'];
 const fitas = [...document.querySelectorAll('.fita')];
@@ -420,8 +469,8 @@ function girar(final) {
   void fitas[0].offsetHeight;
   return new Promise(res => {
     const altura = fitas[0].parentNode.clientHeight;
-    fitas.forEach((f, i) => { f.style.transition = 'transform ' + (1.6 + i * .55) + 's cubic-bezier(.15,.7,.2,1)'; f.style.transform = 'translateY(-' + (N * altura) + 'px)'; });
-    setTimeout(res, (1.6 + 2 * .55) * 1000 + 150);
+    fitas.forEach((f, i) => { f.style.transition = 'transform ' + PARADAS[i] + 's cubic-bezier(.15,.7,.2,1)'; f.style.transform = 'translateY(-' + (N * altura) + 'px)'; });
+    setTimeout(res, PARADAS[2] * 1000 + 150);
   });
 }
 function parado(simbs) { fitas.forEach((f, i) => { f.style.transition = 'none'; f.style.transform = 'none'; f.innerHTML = '<svg><use href="#' + simbs[i] + '"/></svg>'; }); }
@@ -456,14 +505,15 @@ $('fPalpite').addEventListener('submit', e => {
 $('dcNao').addEventListener('click', () => $('dConfirma').classList.remove('on'));
 $('dcSim').addEventListener('click', async () => {
   $('dConfirma').classList.remove('on');
+  somGiro();
   const {a, p} = pendente; $('bGirar').disabled = true; $('bGirar').textContent = 'Girando…';
   try {
     const [r] = await Promise.all([rpc('cha_palpitar', {p_convidado: convidado.id, p_altura_mm: a, p_peso_g: p}), girar(['ursa','ursa','ursa'])]);
     if (!r.ok) throw new Error(r.erro);
-    confete();
+    confete(); somVitoria();
     estado.palpite = {altura_mm: a, peso_g: p};
     prepararFortune();
-  } catch (err) { parado(['coracao','ursa','balao']); $('ePalpite').textContent = err.message; }
+  } catch (err) { parado(['coracao','ursa','balao']); somErro(); $('ePalpite').textContent = err.message; }
   $('bGirar').disabled = false; $('bGirar').textContent = 'Girar e apostar';
 });
 $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
