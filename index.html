@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos), o Jogo da Mímica (duplas, roleta de temas e 60 segundos) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -360,6 +360,60 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
   </div>
 </section>
 
+<!-- JOGO DA MÍMICA -->
+<style>
+.mimica{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 0%,#a23ad6 0%,#5b1683 50%,#2c0745 100%);box-shadow:inset 0 0 0 4px #ffcf3f,inset 0 0 0 8px #2c0745,0 14px 30px rgba(44,7,69,.45)}
+.mimica>*{position:relative}.mimica>.som{position:absolute}
+.mimica h2{font-weight:700;font-size:clamp(32px,9.5vw,44px);line-height:1;padding:0 44px;color:#ffcf3f;text-shadow:0 3px 0 #5b1683,0 0 16px rgba(255,207,63,.5)}
+.mimica .sub{margin:8px 0 0;font-size:15px;color:#ecd3ff}
+.vez{margin:14px auto 0;max-width:30ch;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.vez b{display:block;font-size:20px;color:#ffcf3f}
+.roda{position:relative;width:min(78vw,290px);margin:16px auto 6px;aspect-ratio:1}
+.roda svg{width:100%;height:100%;display:block}
+.roda .gira{transform-origin:50% 50%;transition:transform 4.2s cubic-bezier(.12,.75,.15,1)}
+.roda .seta{position:absolute;left:50%;top:-8px;translate:-50% 0;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #ffcf3f;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.tema-sel{font-size:24px;font-weight:700;color:#ffcf3f;min-height:1.2em;margin:4px 0 0}
+.relogio{font-size:clamp(64px,22vw,96px);font-weight:700;line-height:1;color:#fff;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.relogio.alerta{color:#ff6b6b;animation:pulsa .5s infinite alternate}
+@keyframes pulsa{to{transform:scale(1.08)}}
+.cartaz{margin:14px 0 0;padding:22px 14px;border-radius:22px;background:#fff;color:#2c0745;box-shadow:0 0 0 4px #ffcf3f,0 10px 24px rgba(0,0,0,.3)}
+.cartaz small{display:block;font-size:14px;color:#7a3fa0;font-weight:600}
+.cartaz b{display:block;font-size:clamp(28px,9vw,40px);line-height:1.1;margin-top:6px;overflow-wrap:anywhere}
+.segredo{margin-top:14px;padding:18px 14px;border-radius:20px;background:rgba(0,0,0,.25);font-size:18px}
+.segredo b{display:block;font-size:24px;color:#ffcf3f}
+.contador{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.contador div{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 16px}
+.contador b{display:block;font-size:30px;line-height:1}
+.contador span{font-size:13px;color:#ecd3ff}
+.placar-mm{margin-top:16px;text-align:left;display:grid;gap:8px}
+.placar-mm div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px}
+.placar-mm span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#ffcf3f;color:#2c0745}
+.placar-mm em{margin-left:auto;font-style:normal;font-weight:700;color:#ffcf3f;white-space:nowrap}
+.bigbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.bigbtns button{min-height:84px;border:0;border-radius:20px;font:inherit;font-size:24px;font-weight:700;color:#fff;cursor:pointer}
+.bigbtns .ac{background:#2fbf63;box-shadow:0 6px 0 #1b7a3d}.bigbtns .pu{background:#8a7a96;box-shadow:0 6px 0 #5a4d64}
+.bigbtns button:active{transform:translateY(3px);box-shadow:none}.bigbtns button:disabled{opacity:.5}
+.espiar{margin-top:12px;width:100%;min-height:56px;border-radius:16px;border:2px dashed #ffcf3f;background:rgba(0,0,0,.2);color:#ffcf3f;font:inherit;font-weight:700;font-size:17px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.lances{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lances i{font-style:normal;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(47,191,99,.3)}
+.lances i.pu{background:rgba(255,255,255,.12);text-decoration:line-through;color:#d8c4e6}
+.dupla-ed{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #f0bccb}
+.dupla-ed b{color:var(--vinho)}
+.dupla-ed select,.sel-mm{width:100%;font:inherit;font-size:15px;padding:10px;border-radius:12px;border:2px solid #f0bccb;background:#fff;color:var(--tinta)}
+.chamar{padding:12px 0;border-bottom:1px dashed #f0bccb}
+.chamar b{display:block;color:var(--vinho2)}
+.chamar small{color:#8a5a63}
+.chamar .duo button{margin-top:8px;min-height:48px;font-size:15px}
+</style>
+<section class="tela" id="v-mm">
+  <div class="mimica">
+    <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <h2>Jogo da Mímica</h2>
+    <p class="sub" id="mmSub">Duplas, roleta de temas e 60 segundos!</p>
+    <div id="mmCorpo"></div>
+  </div>
+</section>
+
 <!-- PALAVRA SECRETA -->
 <style>
 .palco{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% -10%,#6a46ff 0%,#2a1270 45%,#0c0430 100%);box-shadow:inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #0c0430,0 14px 30px rgba(12,4,48,.45)}
@@ -456,6 +510,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <button class="chip" data-p="pMsg">Mensagens</button>
       <button class="chip" data-p="pPS">Palavra Secreta</button>
       <button class="chip" data-p="pSB">Show do Bebezão</button>
+      <button class="chip" data-p="pMM">Mímica</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
     </div>
@@ -530,6 +585,17 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       </div>
     </div>
 
+    <div class="painel" id="pMM">
+      <div class="mimica" id="aMM"><p class="sub">Carregando…</p></div>
+      <p class="erro" id="eMM" style="text-align:center"></p>
+      <div class="cartao" style="margin-top:14px" id="aMMplacarBox"><h3 style="color:var(--vinho);font-size:20px">Placar das duplas</h3><div id="aMMplacar"></div></div>
+      <div class="cartao" style="margin-top:14px">
+        <h3 style="color:var(--vinho);font-size:20px">Recomeçar a mímica</h3>
+        <p class="nota" style="margin-top:4px">Zera o placar e volta para a montagem das duplas. As palavras já usadas continuam no fim da fila, para não repetir.</p>
+        <button class="btn sec" id="bMMrec">Recomeçar o Jogo da Mímica</button>
+      </div>
+    </div>
+
     <div class="painel" id="pBrinc">
       <div class="cartao"><div id="lBrinc"></div>
       <p class="nota">O Fortune Helena fica sempre liberado. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
@@ -590,13 +656,15 @@ const fmtTel = t => { const d = String(t).replace(/\D/g, ''); return d.length >=
 // telas
 let convidado = ler(LS);
 const ps = {timer: null, rodada: null, visto: 0, status: null, palavra: null};
+const mm = {timer: null, e: null, off: 0, girou: null, chave: null, acertos: null, pulos: null, bipou: null, fimSom: null};
 const sb = {timer: null, chave: null, status: null, atual: null, e: null};
 let estado = null;
 function mostrar(v) {
   document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'sb'));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'sb' || v === 'mm'));
   if (v !== 'palavra') { clearInterval(ps.timer); ps.timer = null; }
   if (v !== 'sb') { clearInterval(sb.timer); sb.timer = null; }
+  if (v !== 'mm') { clearTimeout(mm.timer); mm.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
   window.scrollTo(0, 0);
 }
@@ -765,7 +833,7 @@ $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inici
 $('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 
 // lista de brincadeiras
-const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'show-bebezao': 'ursa'};
+const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'show-bebezao': 'ursa', 'jogo-mimica': 'mamadeira'};
 function montarInicio() {
   $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
   $('lista').innerHTML = (estado?.brincadeiras || []).map(b => b.liberada
@@ -778,6 +846,7 @@ $('lista').addEventListener('click', e => {
   if (b.dataset.b === 'palavra-secreta') abrirPalavra();
   if (b.dataset.b === 'mensagem-carinho') abrirMensagem();
   if (b.dataset.b === 'show-bebezao') abrirSB();
+  if (b.dataset.b === 'jogo-mimica') abrirMM();
 });
 setInterval(async () => {
   if (!convidado || !$('v-inicio').classList.contains('on')) return;
@@ -873,6 +942,101 @@ $('sbCorpo').addEventListener('click', async ev => {
   try { const r = await rpc('cha_sb_responder', {p_convidado: convidado.id, p_ordem: sb.e.atual, p_letra: L}); if (!r.ok) throw new Error(r.erro); }
   catch (err) { sb.e.minha = ant; sb.chave = null; desenharSB(); $('sbRod').textContent = err.message; sbAtualizar(); }
 });
+
+// JOGO DA MÍMICA — comum
+const TEMAS = [['maternidade', 'Maternidade', '#ff7aa8'], ['recem', 'Recém-nascido', '#ffcf3f'], ['cha', 'Chá de bebê', '#7ad9ff'], ['brincadeiras', 'Brincadeiras', '#8ef0a0'],
+  ['menina', 'Menina', '#ffa8d8'], ['musicas', 'Músicas infantis', '#ffb25c'], ['desenhos', 'Desenhos', '#b7a3ff'], ['famosas', 'Famosas mamães', '#ff8f8f']];
+const nomeTema = t => (TEMAS.find(x => x[0] === t) || [, ''])[1];
+function rodaHTML(id) {
+  const fatias = TEMAS.map((t, i) => {
+    const a0 = (i * 45 - 90) * Math.PI / 180, a1 = ((i + 1) * 45 - 90) * Math.PI / 180;
+    const x0 = 150 + 140 * Math.cos(a0), y0 = 150 + 140 * Math.sin(a0), x1 = 150 + 140 * Math.cos(a1), y1 = 150 + 140 * Math.sin(a1);
+    return '<path d="M150 150 L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' A140 140 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="' + t[2] + '" stroke="#2c0745" stroke-width="2"/>' +
+      '<text transform="rotate(' + (i * 45 + 22.5) + ' 150 150)" x="150" y="44" text-anchor="middle" font-size="' + (t[1].length > 12 ? 11 : 13) + '" font-weight="700" fill="#2c0745" font-family="Fredoka,sans-serif">' + t[1] + '</text>';
+  }).join('');
+  return '<div class="roda"><svg viewBox="0 0 300 300"><g class="gira" id="' + id + '">' + fatias + '</g><circle cx="150" cy="150" r="146" fill="none" stroke="#ffcf3f" stroke-width="6"/><circle cx="150" cy="150" r="22" fill="#ffcf3f" stroke="#2c0745" stroke-width="3"/></svg><span class="seta"></span></div>';
+}
+function girarRoda(id, tema, anima) {
+  const g = document.getElementById(id); if (!g) return;
+  const i = TEMAS.findIndex(x => x[0] === tema);
+  const alvo = 360 * 6 + (360 - (i * 45 + 22.5)) + (Math.random() * 20 - 10);
+  if (!anima) { g.style.transition = 'none'; g.style.transform = 'rotate(' + alvo + 'deg)'; return; }
+  g.style.transition = 'none'; g.style.transform = 'rotate(0deg)'; void g.getBoundingClientRect();
+  g.style.transition = ''; g.style.transform = 'rotate(' + alvo + 'deg)';
+  if (audio()) { const t0 = ac.currentTime + .02; let t = 0, k = 0; while (t < 4) { nota(t0 + t, k++ % 2 ? 1400 : 1150, .03, 'square', .04); t += 0.05 + Math.pow(t / 4.2, 2.6) * 0.45; } nota(t0 + 4.2, 880, .12, 'triangle', .15); nota(t0 + 4.32, 1320, .4, 'triangle', .15); }
+}
+const restante = (e, off) => e.rodada && e.rodada.fim_em ? Math.max(0, Math.ceil((e.rodada.fim_em - (Date.now() + off)) / 1000)) : 60;
+function apito() { if (audio()) { const t = ac.currentTime + .02; nota(t, 1800, .12, 'square', .1); nota(t + .16, 1800, .35, 'square', .1); } }
+function buzina() { if (audio()) { const t = ac.currentTime + .02; nota(t, 180, .9, 'sawtooth', .2, 120); } }
+function placarHTML(pl) { return '<div class="placar-mm">' + pl.map((d, i) => '<div><span>' + (i + 1) + '</span><b>' + esc(d.nome) + '</b><em>' + d.acertos + (d.acertos === 1 ? ' acerto' : ' acertos') + '</em></div>').join('') + '</div>'; }
+
+// JOGO DA MÍMICA — convidado
+async function abrirMM() {
+  audio(); mm.girou = null; mm.chave = null; mm.acertos = null; mm.pulos = null; mm.e = null;
+  $('mmCorpo').innerHTML = '<p class="sub">Carregando…</p>';
+  mostrar('mm'); mmLoop();
+}
+async function mmLoop() {
+  clearTimeout(mm.timer);
+  try { const t0 = Date.now(); const e = await rpc('cha_mm_estado', {p_convidado: convidado.id}); mm.off = e.agora - (t0 + Date.now()) / 2; mmAplicar(e); } catch {}
+  if (!$('v-mm').classList.contains('on')) return;
+  const rapido = mm.e && ['roleta', 'tema', 'jogando'].includes(mm.e.status);
+  mm.timer = setTimeout(mmLoop, rapido ? 1000 : 2500);
+}
+function mmAplicar(e) {
+  const ant = mm.e; mm.e = e; const r = e.rodada;
+  // sons de placar
+  if (r && ant?.rodada?.id === r.id && e.status === 'jogando') {
+    if (r.acertos > (mm.acertos ?? r.acertos)) somAnel();
+    else if (r.pulos > (mm.pulos ?? r.pulos)) bip(330, .12, 'triangle', .12);
+  }
+  if (r && e.status === 'jogando' && ant && ant.status !== 'jogando') apito();
+  mm.acertos = r?.acertos ?? null; mm.pulos = r?.pulos ?? null;
+  const chave = [e.liberada, e.status, r?.id, r?.tema, r?.encerrada, e.palavra, r?.acertos, r?.pulos, JSON.stringify(e.placar)].join('|');
+  if (chave !== mm.chave) { mm.chave = chave; mmDesenhar(ant); }
+}
+function mmDesenhar(ant) {
+  const e = mm.e, r = e.rodada, c = $('mmCorpo');
+  if (!e.liberada) { $('mmSub').textContent = 'Em breve!'; c.innerHTML = '<div class="segredo">Os papais vão liberar este jogo.</div>'; return; }
+  if (e.status === 'fim') { $('mmSub').textContent = 'Fim de jogo! Classificação final'; c.innerHTML = placarHTML(e.placar); if (ant && ant.status !== 'fim') { somVitoria(); confete(); } return; }
+  if (!r) { $('mmSub').textContent = e.status === 'config' ? 'Os papais estão montando as duplas…' : 'Aguardando os papais chamarem a próxima dupla'; c.innerHTML = e.placar.length && e.status !== 'config' ? placarHTML(e.placar) : ''; return; }
+  $('mmSub').textContent = 'Vez da dupla';
+  const vez = '<div class="vez"><b>' + esc(r.dupla) + '</b>Mímica: ' + esc(r.mimico) + '</div>';
+  if (e.status === 'roleta' || e.status === 'tema') {
+    const jaTinha = document.getElementById('rodaG') && mm.girou !== null;
+    c.innerHTML = vez + rodaHTML('rodaG') + '<p class="tema-sel" id="mmTema">' + (e.status === 'tema' && mm.girou === r.id ? esc(nomeTema(r.tema)) : '') + '</p>' +
+      (e.status === 'roleta' ? (e.sou_mimico ? '<button class="btn girar" id="bMMgirar">Girar a roleta!</button>' : '<div class="segredo">Aguardando <b>' + esc(r.mimico) + '</b> girar a roleta</div>')
+        : '<div class="segredo">' + (e.sou_mimico ? '<b>Prepare-se!</b>Quando os papais começarem, sua palavra aparece aqui. Não deixe ninguém ver!' : e.sou_da_dupla ? '<b>Você vai adivinhar!</b>Olhe para ' + esc(r.mimico) + '.' : '<b>Prepare-se!</b>A palavra é segredo. Só quem faz a mímica vê.') + '</div>');
+    if (e.status === 'tema') {
+      if (mm.girou !== r.id) { const ja = ant && ant.status === 'tema' && ant.rodada?.id === r.id; girarRoda('rodaG', r.tema, !ja); mm.girou = r.id; setTimeout(() => { const t = $('mmTema'); if (t) t.textContent = nomeTema(r.tema); }, ja ? 0 : 4300); }
+      else girarRoda('rodaG', r.tema, false);
+    }
+    const bg = $('bMMgirar');
+    if (bg) bg.addEventListener('click', async () => {
+      bg.disabled = true; audio();
+      try { const x = await rpc('cha_mm_girar', {p_convidado: convidado.id}); if (!x.ok) throw new Error(x.erro);
+        mm.girou = r.id; bg.remove(); girarRoda('rodaG', x.tema, true); setTimeout(() => { const t = $('mmTema'); if (t) t.textContent = nomeTema(x.tema); }, 4300); }
+      catch (err) { bg.disabled = false; bg.textContent = err.message; }
+    });
+    return;
+  }
+  // jogando
+  if (r.encerrada) {
+    c.innerHTML = vez + '<div class="relogio">0</div><div class="cartaz"><small>Tempo esgotado!</small><b>' + r.acertos + (r.acertos === 1 ? ' acerto' : ' acertos') + '</b></div>' + placarHTML(e.placar);
+    if (mm.fimSom !== r.id) { mm.fimSom = r.id; buzina(); }
+    return;
+  }
+  c.innerHTML = vez + '<p class="tema-sel">' + esc(nomeTema(r.tema)) + '</p><div class="relogio" id="mmRel">' + restante(e, mm.off) + '</div>' +
+    (e.sou_mimico ? '<div class="cartaz"><small>Faça a mímica de:</small><b>' + esc(e.palavra || '…') + '</b></div>'
+      : '<div class="segredo">' + (e.sou_da_dupla ? '<b>Você adivinha!</b>Olhe para ' + esc(r.mimico) + ' e grite a resposta!' : '<b>Shhh!</b>A palavra é segredo. Torça pela dupla!') + '</div>') +
+    '<div class="contador"><div><b>' + r.acertos + '</b><span>acertos</span></div><div><b>' + r.pulos + '</b><span>pulos</span></div></div>';
+}
+setInterval(() => {
+  if (!mm.e || !$('v-mm').classList.contains('on')) return;
+  const r = mm.e.rodada, el = $('mmRel'); if (!r || mm.e.status !== 'jogando' || r.encerrada || !el) return;
+  const s = restante(mm.e, mm.off); if (String(s) !== el.textContent) { el.textContent = s; el.classList.toggle('alerta', s <= 10); if (s <= 5 && s > 0 && mm.bipou !== s) { mm.bipou = s; bip(1000, .08, 'square', .08); } }
+  if (s === 0) { mm.chave = null; clearTimeout(mm.timer); mmLoop(); }
+}, 200);
 
 // PALAVRA SECRETA — convidado
 function placas(w, cls, anima) {
@@ -976,6 +1140,7 @@ document.querySelector('.abas').addEventListener('click', e => {
   if (c.dataset.p === 'pPS') carregarPS();
   if (c.dataset.p === 'pMsg') carregarMsgs();
   if (c.dataset.p === 'pSB') carregarSB();
+  if (c.dataset.p === 'pMM') { mmA.chave = null; carregarMM(); }
   document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
 });
@@ -1111,6 +1276,107 @@ $('aSBlista').addEventListener('submit', async e => {
 });
 $('bSBlib').addEventListener('click', async () => { try { await acao('cha_admin_brincadeira', {p_id: 'show-bebezao', p_liberada: true}); await carregarSB(); } catch (err) { $('eSB').textContent = err.message; } });
 setInterval(() => { if (senha && $('pSB').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible' && !$('aSBedit').contains(document.activeElement)) carregarSB(); }, 3000);
+
+// JOGO DA MÍMICA — papais
+const mmA = {e: null, off: 0, chave: null, rascunho: null, girou: null, ult: 0, ocupado: false};
+async function carregarMM() {
+  if (mmA.ocupado) return; mmA.ocupado = true;
+  try { const t0 = Date.now(); const r = await rpc('cha_admin_mm', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); mmA.off = r.agora - (t0 + Date.now()) / 2; const ant = mmA.e; mmA.e = r; mmA.ult = Date.now(); desenharMMadm(ant); }
+  catch (err) { $('eMM').textContent = err.message; }
+  mmA.ocupado = false;
+}
+function desenharMMadm(ant) {
+  const e = mmA.e, r = e.rodada, box = $('aMM');
+  $('aMMplacar').innerHTML = e.duplas.length ? e.placar.map((d, i) => '<div class="rank p' + (i + 1) + '"><span class="pos">' + (i + 1) + '</span><div class="quem"><b>' + esc(d.nome) + '</b><small>' + d.rodadas + (d.rodadas === 1 ? ' rodada' : ' rodadas') + '</small></div><span class="pts">' + d.acertos + '</span></div>').join('') : '<p class="vazio">Monte as duplas para começar.</p>';
+  const chave = [e.liberada, e.status, r?.id, r?.tema, r?.encerrada, r?.acertos, r?.pulos, e.palavra, e.duplas.length, e.convidados.length, e.tem_rodadas].join('|');
+  if (chave === mmA.chave) return; mmA.chave = chave;
+  let h = '<h2 style="font-size:34px">Mímica</h2>';
+  if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="btn girar" data-mm="liberar" style="font-size:18px">Liberar para os convidados</button>';
+  if (e.status === 'config') {
+    if (!mmA.rascunho) mmA.rascunho = e.duplas.length ? e.duplas.map(d => [d.membros[0].id, d.membros[1].id]) : [['', ''], ['', ''], ['', ''], ['', '']];
+    const opts = sel => '<option value="">Escolha…</option>' + e.convidados.map(c => '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.nome) + '</option>').join('');
+    h += '<p class="sub">Monte de 4 a 8 duplas com os convidados cadastrados.</p><div class="cartao" style="margin-top:12px;text-align:left">' +
+      mmA.rascunho.map((d, i) => '<div class="dupla-ed"><b>' + (i + 1) + '</b><select data-d="' + i + '" data-m="0" aria-label="Dupla ' + (i + 1) + ', pessoa 1">' + opts(d[0]) + '</select><select data-d="' + i + '" data-m="1" aria-label="Dupla ' + (i + 1) + ', pessoa 2">' + opts(d[1]) + '</select></div>').join('') +
+      '<div class="duo" style="margin-top:10px"><button class="btn sec" data-mm="menos" style="margin:0"' + (mmA.rascunho.length <= 4 ? ' disabled' : '') + '>− Dupla</button><button class="btn sec" data-mm="mais" style="margin:0"' + (mmA.rascunho.length >= 8 ? ' disabled' : '') + '>+ Dupla</button></div>' +
+      '<button class="btn" data-mm="salvar">Salvar duplas e começar</button></div>';
+  } else if (e.status === 'pronto') {
+    h += '<p class="sub">Escolha a dupla e quem vai fazer a mímica.</p><div class="cartao" style="margin-top:12px;text-align:left">' + e.duplas.map(d => {
+      const pl = e.placar.find(p => p.id === d.id) || {acertos: 0, rodadas: 0};
+      return '<div class="chamar"><b>' + esc(d.membros[0].nome) + ' & ' + esc(d.membros[1].nome) + '</b><small>' + pl.acertos + ' acertos · ' + (pl.rodadas ? pl.rodadas + (pl.rodadas === 1 ? ' rodada jogada' : ' rodadas jogadas') : 'ainda não jogou') + '</small><div class="duo">' +
+        d.membros.map(m => '<button class="btn sec" data-mm="chamar" data-dupla="' + d.id + '" data-mimico="' + esc(m.id) + '">Mímica: ' + esc(m.nome.split(' ')[0]) + '</button>').join('') + '</div></div>'; }).join('') + '</div>' +
+      (!e.tem_rodadas ? '<button class="btn sec" data-mm="editar_duplas" style="background:transparent;color:#ecd3ff;border-color:#ecd3ff">Mudar as duplas</button>' : '') +
+      '<button class="btn sec" data-mm="encerrar" style="background:transparent;color:#ecd3ff;border-color:#ecd3ff">Encerrar e mostrar a classificação</button>';
+  } else if (e.status === 'roleta' || e.status === 'tema') {
+    h += '<div class="vez"><b>' + esc(r.dupla) + '</b>Mímica: ' + esc(r.mimico) + '</div>' + rodaHTML('rodaA') + '<p class="tema-sel" id="mmTemaA">' + (e.status === 'tema' && mmA.girou === r.id ? esc(nomeTema(r.tema)) : '') + '</p>' +
+      (e.status === 'roleta' ? '<div class="segredo">Aguardando <b>' + esc(r.mimico) + '</b> girar a roleta no celular</div>' : '<button class="btn girar" data-mm="iniciar">Começar os 60 segundos</button>') +
+      '<button class="btn sec" data-mm="cancelar" style="background:transparent;color:#ecd3ff;border-color:#ecd3ff">Cancelar esta rodada</button>';
+  } else if (e.status === 'jogando' && !r.encerrada) {
+    h += '<div class="vez"><b>' + esc(r.dupla) + '</b>' + esc(nomeTema(r.tema)) + ' · mímica: ' + esc(r.mimico) + '</div><div class="relogio" id="mmRelA">' + restante(e, mmA.off) + '</div>' +
+      '<button class="espiar" id="bEspiar">Segure para ver a palavra</button>' +
+      '<div class="bigbtns"><button class="ac" data-mm="acertou">Acertou</button><button class="pu" data-mm="pulou">Pulou</button></div>' +
+      '<div class="contador"><div><b>' + r.acertos + '</b><span>acertos</span></div><div><b>' + r.pulos + '</b><span>pulos</span></div></div>' +
+      '<button class="btn sec" data-mm="parar" style="background:transparent;color:#ecd3ff;border-color:#ecd3ff;min-height:44px;font-size:15px">Parar o tempo agora</button>';
+  } else if (e.status === 'jogando') {
+    h += '<div class="vez"><b>' + esc(r.dupla) + '</b>' + esc(nomeTema(r.tema)) + '</div><div class="cartaz"><small>Tempo esgotado!</small><b>' + r.acertos + (r.acertos === 1 ? ' acerto' : ' acertos') + '</b></div>' +
+      '<div class="lances">' + e.lances.map(l => '<i class="' + (l.resultado === 'pulou' ? 'pu' : '') + '">' + esc(l.palavra) + '</i>').join('') + '</div>' +
+      '<button class="btn girar" data-mm="proxima">Próxima dupla</button>';
+    if (ant && ant.rodada && !ant.rodada.encerrada) buzina();
+  } else if (e.status === 'fim') {
+    h += '<p class="sub">Fim de jogo! A classificação aparece no celular de todos.</p>' + placarHTML(e.placar) + '<button class="btn sec" data-mm="reabrir" style="background:transparent;color:#ecd3ff;border-color:#ecd3ff">Reabrir para mais rodadas</button>';
+  }
+  box.innerHTML = h;
+  if (e.status === 'tema') {
+    if (mmA.girou !== r.id) { const ja = ant && ant.status === 'tema' && ant.rodada?.id === r.id; girarRoda('rodaA', r.tema, !ja); mmA.girou = r.id; setTimeout(() => { const t = $('mmTemaA'); if (t) t.textContent = nomeTema(r.tema); }, ja ? 0 : 4300); }
+    else girarRoda('rodaA', r.tema, false);
+  }
+  const esp = $('bEspiar');
+  if (esp) {
+    const ver = ev => { ev.preventDefault(); esp.textContent = mmA.e.palavra || '…'; esp.style.fontSize = '24px'; };
+    const esconde = () => { esp.textContent = 'Segure para ver a palavra'; esp.style.fontSize = ''; };
+    esp.addEventListener('pointerdown', ver); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => esp.addEventListener(t, esconde));
+  }
+}
+$('aMM').addEventListener('change', e => {
+  const s = e.target.closest('select[data-d]'); if (!s) return;
+  mmA.rascunho[+s.dataset.d][+s.dataset.m] = s.value;
+});
+$('aMM').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-mm]'); if (!b || b.disabled) return;
+  const a = b.dataset.mm; $('eMM').textContent = '';
+  if (a === 'mais') { mmA.rascunho.push(['', '']); mmA.chave = null; return desenharMMadm(); }
+  if (a === 'menos') { mmA.rascunho.pop(); mmA.chave = null; return desenharMMadm(); }
+  if (['encerrar', 'cancelar'].includes(a) && b.dataset.conf !== '1') { b.dataset.conf = '1'; const t = b.textContent; b.textContent = 'Toque de novo para confirmar'; setTimeout(() => { if (b.isConnected) { b.dataset.conf = ''; b.textContent = t; } }, 3500); return; }
+  b.disabled = true; audio();
+  try {
+    let x;
+    if (a === 'liberar') x = await rpc('cha_admin_brincadeira', {p_senha: senha, p_id: 'jogo-mimica', p_liberada: true});
+    else if (a === 'salvar') {
+      x = await rpc('cha_admin_mm_duplas', {p_senha: senha, p_duplas: mmA.rascunho});
+      if (x.ok) x = await rpc('cha_admin_mm_acao', {p_senha: senha, p_acao: 'comecar'});
+      if (x.ok) mmA.rascunho = null;
+    } else x = await rpc('cha_admin_mm_acao', {p_senha: senha, p_acao: a, p_dupla: b.dataset.dupla ? +b.dataset.dupla : null, p_mimico: b.dataset.mimico || null});
+    if (!x.ok) throw new Error(x.erro);
+    if (a === 'editar_duplas') mmA.rascunho = null;
+    if (a === 'iniciar') apito();
+    if (a === 'acertou') somAnel();
+    if (a === 'pulou') bip(330, .12, 'triangle', .12);
+    if (a === 'encerrar') { somVitoria(); confete(); }
+    mmA.chave = null; await carregarMM();
+  } catch (err) { $('eMM').textContent = err.message; b.disabled = false; }
+});
+$('bMMrec').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para zerar o placar'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o Jogo da Mímica'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Recomeçar o Jogo da Mímica';
+  try { const x = await rpc('cha_admin_mm_acao', {p_senha: senha, p_acao: 'recomecar'}); if (!x.ok) throw new Error(x.erro); mmA.rascunho = null; mmA.chave = null; await carregarMM(); } catch (err) { $('eMM').textContent = err.message; }
+});
+setInterval(() => {
+  if (!senha || !$('pMM').classList.contains('on') || $('admPainel').hidden) return;
+  const e = mmA.e, ativo = e && ['roleta', 'tema', 'jogando'].includes(e.status);
+  const el = $('mmRelA');
+  if (el && e?.rodada && !e.rodada.encerrada) { const s = restante(e, mmA.off); el.textContent = s; el.classList.toggle('alerta', s <= 10); if (s === 0) { mmA.chave = null; carregarMM(); return; } }
+  if (document.visibilityState === 'visible' && Date.now() - mmA.ult > (ativo ? 1000 : 4000)) carregarMM();
+}, 250);
 
 // PALAVRA SECRETA — papais
 let psAdm = null, sorteando = false;

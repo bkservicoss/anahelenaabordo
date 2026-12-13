@@ -16,6 +16,9 @@ App pessoal de celular com as brincadeiras do Chá de Bebê da Ana Helena (13/12
 - Admins: no máximo **papai e mamãe** (tabela `cha_admins`, `quem in ('papai','mamae')`), cada um com senha própria em bcrypt; só o papai cadastra a senha da mamãe. Na interface é sempre **"Área dos Papais"**, nunca "admin".
 - Medidas guardadas em inteiros: altura em **mm**, peso em **g**. Ganha só quem acerta os dois exatos.
 
+## Banco: cuidado com DELETE
+- Migrações com `delete` dentro de funções podem ter a confirmação cancelada automaticamente pelo conector do Supabase. Prefira marcar registros como inativos (ex.: `cha_mm_duplas.ativa`, `cha_mm_rodadas.cancelada`, `cha_mm_jogo.geracao`).
+
 ## Nova brincadeira
 1. Inserir a linha em `cha_brincadeiras` (`liberada = false`, `sempre = false`).
 2. Criar a tela no `index.html` e ligar o clique em `#lista` (`data-b`).

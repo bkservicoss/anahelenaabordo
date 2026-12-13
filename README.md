@@ -47,6 +47,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | **Mensagem de Carinho** | Dois campos de até 500 caracteres cada: "Com Amor para Ana Helena" e "Com Amor para os Papais" (pelo menos um preenchido). O convite aparece logo depois da aposta no Fortune Helena e também fica na lista de brincadeiras. A pessoa pode voltar e editar a mensagem dela. | Sempre liberada |
 | **Palavra Secreta** | Ao abrir o jogo, o convidado recebe uma palavra única da lista de 100 (maternidade, menina, chá de bebê e recém-nascido); ninguém repete palavra. Os papais sorteiam **só entre as palavras que estão com alguém** e ainda não saíram, então cada sorteio elimina uma pessoa. Ganha a última pessoa cuja palavra não saiu. No celular, a palavra aparece em placas iluminadas (visual de programa de auditório); a cada sorteio, a palavra sorteada aparece em **verde com som de anel** se não for a da pessoa, ou em **vermelho com som de decepção** se for. Atualiza a cada 3 s. | Pelos papais |
 | **Show do Bebezão** | Jogo ao vivo, todos contra todos, com as **20 afirmações de verdadeiro ou falso** (1–12 sobre os papais e a gravidez; 13–20 curiosidades sobre bebês, com explicação). Os papais soltam a pergunta e leem em voz alta; o convidado marca Verdadeiro ou Falso e pode trocar enquanto a pergunta está aberta. Quando os papais soltam a resposta, a escolha **trava** e o celular mostra se acertou (verde, som de anel) ou errou (vermelho). No fim, cada um vê a sua colocação e o pódio. **Classificação:** mais acertos › maior sequência de acertos › quem errou pela primeira vez mais tarde (pergunta sem resposta conta como erro). | Pelos papais |
+| **Jogo da Mímica** | De 4 a 8 duplas montadas pelos papais com os convidados cadastrados. Na vez da dupla, os papais escolhem quem faz a mímica; a **roleta de 8 temas** aparece para todos, mas só o celular de quem faz a mímica tem o botão **Girar**. O tema sorteado aparece para todos e os papais soltam os **60 segundos**. **Só o celular de quem faz a mímica mostra a palavra** (quem adivinha e o público não veem). Os papais marcam **Acertou** ou **Pulou**; no fim do tempo, todos veem quantas a dupla acertou e o placar. | Pelos papais |
 | Próximas | Entram na tabela `cha_brincadeiras` e aparecem com cadeado até os papais liberarem. | Pelos papais |
 
 Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é guardada em milímetros e o peso em gramas, então a comparação é exata (48,5 cm = 485 mm; 3,250 kg = 3250 g).
@@ -65,11 +66,23 @@ São **no máximo dois admins: o papai e a mamãe**, cada um com a própria senh
 | Resultado | Digitar altura e peso de nascimento e ver: **acertaram os dois (ganham)**, acertaram a altura, acertaram o peso e os mais perto (só curiosidade) |
 | Mensagens | Todas as mensagens com nome, data e os dois recados; botão **Copiar todas** para guardar de lembrança (cola no WhatsApp ou num documento) |
 | Show do Bebezão | Botão único que guia o jogo: soltar pergunta → soltar resposta → próxima pergunta → encerrar e ver o vencedor. Mostra a afirmação com a resposta certa (só para os papais), quantos marcaram Verdadeiro e Falso, a classificação ao vivo com os desempates, o editor das perguntas que ainda não foram soltas e o botão para recomeçar (apaga as respostas, dois toques). |
+| Mímica | Montar as duplas (4 a 8), chamar a dupla escolhendo quem faz a mímica, acompanhar a roleta, **Começar os 60 segundos**, marcar **Acertou**/**Pulou** (a palavra só aparece se segurar o botão "Segure para ver a palavra"), parar o tempo, próxima dupla, encerrar com classificação, reabrir e recomeçar. |
 | Palavra Secreta | Sortear (com animação e som), ver quem tem cada palavra com nome e palavra riscados quando saem, quantos ainda estão no jogo e o vencedor; recomeçar **com as mesmas palavras** ou **embaralhando as palavras** de todos (confirmação com dois toques). O primeiro sorteio fecha a entrada de novas pessoas na rodada. |
 | Brincadeiras | Liberar ou bloquear cada brincadeira |
 | Ajustes | Abrir ou encerrar as apostas do Fortune, **adicionar a mamãe** (só o papai vê; também serve para criar uma senha nova se ela esquecer), trocar a própria senha, sair |
 
 No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracteres). Depois disso, ninguém mais consegue criar outra; a mamãe só ganha acesso pelo papai, e as duas senhas precisam ser diferentes.
+
+### Regras da Mímica
+
+| Regra | Como funciona |
+|---|---|
+| Temas | Maternidade, Recém-nascido, Chá de bebê, Brincadeiras, Menina, Músicas infantis, Desenhos e Famosas mamães (50 palavras cada) |
+| Tema da dupla | A mesma dupla **nunca repete** um tema que já fez |
+| Tema seguido | O tema da rodada anterior fica **bloqueado** para a próxima dupla |
+| Temas já usados | Podem voltar para outras duplas, mas com **chance menor** |
+| Palavras | Não se repetem até as 50 do tema saírem; depois voltam em ordem embaralhada. Palavras puladas contam como usadas |
+| Recomeçar | Zera o placar (nova partida); as palavras já usadas continuam no fim da fila |
 
 ## 4. Estado do projeto
 
@@ -106,6 +119,8 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_admin_mensagens(senha)` | Todas as mensagens para os papais |
 | `cha_sb_estado(convidado)` / `cha_sb_responder(convidado, ordem, V/F)` | Show do Bebezão: estado da rodada e resposta do convidado (só aceita enquanto a pergunta está aberta) |
 | `cha_admin_sb(senha)`, `cha_admin_sb_avancar(senha, acao)`, `cha_admin_sb_editar(senha, ordem, texto, correta, explicacao)` | Show do Bebezão: painel, avançar o jogo (`soltar_pergunta`, `soltar_resposta`, `encerrar`, `recomecar`) e editar perguntas |
+| `cha_mm_estado(convidado)` / `cha_mm_girar(convidado)` | Mímica: estado da rodada (a palavra só vai para quem faz a mímica) e giro da roleta (só quem faz a mímica) |
+| `cha_admin_mm(senha)`, `cha_admin_mm_duplas(senha, duplas)`, `cha_admin_mm_acao(senha, acao, dupla, mimico)` | Mímica: painel, montagem das duplas e ações (`comecar`, `editar_duplas`, `chamar`, `cancelar`, `iniciar`, `acertou`, `pulou`, `parar`, `proxima`, `encerrar`, `reabrir`, `recomecar`) |
 | `cha_ps_estado(convidado)` / `cha_ps_pegar(convidado)` | Palavra Secreta: estado do jogo para o convidado e entrega de uma palavra livre |
 | `cha_admin_ps(senha)`, `cha_admin_ps_sortear(senha)`, `cha_admin_ps_recomecar(senha, embaralhar)` | Palavra Secreta: visão, sorteio e recomeço pelos papais |
 | `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações dos papais |
@@ -119,6 +134,11 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_sb_perguntas` | As 20 afirmações do Show do Bebezão (texto, resposta V/F e explicação) |
 | `cha_sb_respostas` | Resposta de cada convidado por pergunta |
 | `cha_sb_jogo` | Situação do jogo (`aguardando`, `pergunta`, `revelada`, `fim`), pergunta atual e até qual já foi revelada |
+| `cha_mm_palavras` | As 400 palavras da Mímica (50 por tema) e quantas vezes cada uma já saiu |
+| `cha_mm_duplas` | Duplas (só as `ativa` valem) |
+| `cha_mm_rodadas` | Rodadas: dupla, quem faz a mímica, tema e fim do cronômetro (com `geracao` da partida e `cancelada`) |
+| `cha_mm_lances` | Cada palavra mostrada na rodada e se foi acertada ou pulada |
+| `cha_mm_jogo` | Situação (`config`, `pronto`, `roleta`, `tema`, `jogando`, `fim`), rodada atual e número da partida |
 | `cha_ps_palavras` | As 100 palavras do Palavra Secreta |
 | `cha_ps_atribuicoes` | Palavra de cada convidado (única por pessoa e por palavra) |
 | `cha_ps_sorteios` | Palavras sorteadas na rodada, em ordem |
@@ -156,6 +176,8 @@ anahelenaabordo/
 - [x] Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo)
 - [ ] Liberar o Show do Bebezão na hora do jogo (Área dos Papais → Show do Bebezão)
 - [ ] Liberar o Palavra Secreta na hora do jogo (Área dos Papais → Palavra Secreta)
+- [x] Jogo da Mímica
+- [ ] Liberar a Mímica e montar as duplas na hora do jogo (Área dos Papais → Mímica)
 - [ ] Criar as próximas brincadeiras
 
 <p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>
