@@ -842,12 +842,12 @@ async function sbAtualizar() {
 }
 function desenharSB() {
   const e = sb.e, c = $('sbCorpo');
-  $('sbTopo').textContent = e.atual ? 'Pergunta ' + e.atual + ' de ' + e.total + ' · seus acertos: ' + e.acertos : 'Todos contra todos · 20 perguntas';
+  $('sbTopo').textContent = e.status === 'fim' ? 'Resultado final' : e.atual ? 'Pergunta ' + e.atual + ' de ' + e.total + ' · seus acertos: ' + e.acertos : 'Todos contra todos · 20 perguntas';
   if (!e.liberada) { c.innerHTML = '<div class="espera"><b>Em breve!</b>Os papais vão liberar este jogo.</div>'; return; }
   if (e.status === 'aguardando') { c.innerHTML = '<div class="espera"><b>Prepare-se!</b>Os papais vão soltar a primeira pergunta. Fique de olho na tela!</div>'; return; }
   if (e.status === 'fim') {
     const f = e.final;
-    c.innerHTML = (f && f.posicao ? '<div class="lugar"><span>Você ficou em</span><b>' + f.posicao + 'º lugar</b><span>de ' + f.jogadores + ' · ' + f.acertos + ' acertos · maior sequência: ' + f.sequencia + '</span></div>' : '<div class="espera"><b>Fim de jogo!</b></div>') +
+    c.innerHTML = (f && f.posicao ? '<div class="lugar"><span>Você ficou em</span><b>' + f.posicao + 'º lugar</b><span>de ' + f.jogadores + ' · ' + f.acertos + (f.acertos === 1 ? ' acerto' : ' acertos') + ' · maior sequência: ' + f.sequencia + '</span></div>' : '<div class="espera"><b>Fim de jogo!</b></div>') +
       '<div class="podio">' + (f ? f.podio : []).map(p => '<div><span>' + p.posicao + '</span><b>' + esc(p.nome) + '</b><em>' + p.acertos + '</em></div>').join('') + '</div>';
     return;
   }
