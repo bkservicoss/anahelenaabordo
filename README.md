@@ -86,6 +86,7 @@ No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracte
 | Prendas | Cada prenda sai de um tema sorteado entre os 8, **nunca o mesmo tema da prenda anterior**; dentro do tema, as menos usadas primeiro |
 | Prenda não cumprida | Sai outra prenda para a mesma pessoa |
 | Prenda cumprida | A pessoa sai do jogo; quando sobra um, ele é o campeão |
+| Modo teste | Chave no painel (entre rodadas): rodadas de **20 s** e 3 **bonecos de teste** que entram na partida e passam a batata sozinhos (2 a 5 s). Ligar ou desligar começa uma partida nova. Os bonecos (`cha_convidados.teste = true`) não aparecem nas listas de convidados. **Desligar antes da festa** |
 
 ### Regras da Mímica
 
@@ -137,7 +138,7 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_mm_estado(convidado)` / `cha_mm_girar(convidado)` | Mímica: estado da rodada (a palavra só vai para quem faz a mímica) e giro da roleta (só quem faz a mímica) |
 | `cha_admin_mm(senha)`, `cha_admin_mm_duplas(senha, duplas)`, `cha_admin_mm_teste(senha, permite)`, `cha_admin_mm_acao(senha, acao, dupla, mimico)` | Mímica: painel, montagem das duplas e ações (`comecar`, `editar_duplas`, `chamar`, `cancelar`, `iniciar`, `acertou`, `pulou`, `parar`, `proxima`, `encerrar`, `reabrir`, `recomecar`) |
 | `cha_bq_estado(convidado)`, `cha_bq_participar(convidado)`, `cha_bq_passar(convidado)` | Batata-Quente: estado (a explosão é calculada pelo servidor quando o tempo acaba), inscrição e passe para alguém sorteado |
-| `cha_admin_bq(senha)`, `cha_admin_bq_acao(senha, acao)` | Batata-Quente: painel e ações (`rodada`, `cumpriu`, `nao_cumpriu`, `recomecar`) |
+| `cha_admin_bq(senha)`, `cha_admin_bq_acao(senha, acao)`, `cha_admin_bq_teste(senha, ligar)` | Batata-Quente: painel e ações (`rodada`, `cumpriu`, `nao_cumpriu`, `recomecar`) |
 | `cha_ps_estado(convidado)` / `cha_ps_pegar(convidado)` | Palavra Secreta: estado do jogo para o convidado e entrega de uma palavra livre |
 | `cha_admin_ps(senha)`, `cha_admin_ps_sortear(senha)`, `cha_admin_ps_recomecar(senha, embaralhar)` | Palavra Secreta: visão, sorteio e recomeço pelos papais |
 | `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações dos papais |
@@ -200,6 +201,7 @@ anahelenaabordo/
 - [ ] Desligar o modo teste da Mímica e recomeçar o jogo antes da festa
 - [ ] Liberar a Mímica e montar as duplas na hora do jogo (Área dos Papais → Mímica)
 - [x] Batata-Quente
+- [ ] Desligar o modo teste da Batata-Quente antes da festa
 - [ ] Liberar a Batata-Quente na hora do jogo (Área dos Papais → Batata-Quente)
 
 <p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>

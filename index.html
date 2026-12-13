@@ -1540,7 +1540,7 @@ function desenharBQadm(ant) {
   const e = bqA.e;
   $('aBQlista').innerHTML = e.lista.length ? e.lista.map(x => '<div class="linha' + (x.eliminado_rodada ? ' fora' : '') + '"><div class="quem"><b>' + esc(x.nome) + '</b><small>' + (x.eliminado_rodada ? 'saiu na rodada ' + x.eliminado_rodada : 'no jogo') + '</small></div><div class="med"><small>' + esc(x.prenda || '') + '</small></div></div>').join('') : '<p class="vazio">Ninguém clicou em Participar ainda.</p>';
   if (ant && ant.status === 'rodando' && e.status === 'prenda') explosao();
-  const chave = [e.liberada, e.status, e.rodada, e.portador?.id, e.prenda, e.ativos, e.participantes, e.passes].join('|');
+  const chave = [e.liberada, e.status, e.rodada, e.portador?.id, e.prenda, e.ativos, e.participantes, e.passes, e.teste].join('|');
   if (chave === bqA.chave) return; bqA.chave = chave;
   let h = '<h2 style="font-size:34px">Batata-Quente</h2>';
   if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="passar" style="font-size:20px;min-height:60px" data-bq="liberar">Liberar para os convidados</button>';
@@ -1556,6 +1556,10 @@ function desenharBQadm(ant) {
   } else if (e.status === 'fim') {
     h += '<div class="bum">Campeão!</div><div class="prenda-card"><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>';
   }
+  if (['inscricao', 'aguardando', 'fim'].includes(e.status)) h += '<div class="cartao" style="margin-top:14px;text-align:left"><div class="troca" style="padding:0;border:0"><div><b>Modo teste</b><small>' +
+    (e.teste ? 'Ligado: rodadas de 20 segundos e 3 bonecos que passam a batata sozinhos. Desligue antes da festa.' : 'Rodadas de 20 segundos e 3 bonecos que passam a batata sozinhos. Começa uma partida nova.') +
+    '</small></div><button class="sw" role="switch" aria-label="Modo teste" aria-checked="' + !!e.teste + '" data-bq="teste"></button></div></div>';
+  else if (e.teste) h += '<p class="sub" style="color:#fff3c4;font-weight:700">Modo teste ligado (20 segundos)</p>';
   $('aBQ').innerHTML = h;
   if (e.status === 'rodando') aquecer('bqA', calorDe(e, bqA.off));
 }
@@ -1563,7 +1567,9 @@ $('aBQ').addEventListener('click', async ev => {
   const b = ev.target.closest('[data-bq]'); if (!b || b.disabled) return;
   const a = b.dataset.bq; b.disabled = true; $('eBQ').textContent = ''; audio();
   try {
-    const x = a === 'liberar' ? await rpc('cha_admin_brincadeira', {p_senha: senha, p_id: 'batata-quente', p_liberada: true}) : await rpc('cha_admin_bq_acao', {p_senha: senha, p_acao: a});
+    const x = a === 'liberar' ? await rpc('cha_admin_brincadeira', {p_senha: senha, p_id: 'batata-quente', p_liberada: true})
+      : a === 'teste' ? await rpc('cha_admin_bq_teste', {p_senha: senha, p_ligar: b.getAttribute('aria-checked') !== 'true'})
+      : await rpc('cha_admin_bq_acao', {p_senha: senha, p_acao: a});
     if (!x.ok) throw new Error(x.erro);
     if (a === 'rodada') apito(); if (a === 'cumpriu') somAnel(); if (a === 'nao_cumpriu') somErro();
     bqA.chave = null; await carregarBQ();
