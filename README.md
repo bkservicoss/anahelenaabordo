@@ -1,0 +1,129 @@
+<p align="center"><img src="icone.png" alt="Chá da Ana Helena" width="140"></p>
+
+<h1 align="center">Chá da Ana Helena</h1>
+
+<p align="center"><b>App de celular com as brincadeiras do Chá de Bebê da Ana Helena, no tema Ursinha Rosa.</b><br>
+Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no Supabase.</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/status-no%20ar-b63a58" alt="status">
+<img src="https://img.shields.io/badge/plataforma-web%20%2F%20celular-e9a3b4" alt="plataforma">
+<img src="https://img.shields.io/badge/banco-Supabase-b9774a" alt="banco">
+<img src="https://img.shields.io/badge/uso-privado-8e2541" alt="uso privado">
+</p>
+
+---
+
+## Sumário
+
+1. [Visão geral](#1-visão-geral)
+2. [Brincadeiras](#2-brincadeiras)
+3. [Área do admin](#3-área-do-admin)
+4. [Estado do projeto](#4-estado-do-projeto)
+5. [Configuração](#5-configuração)
+6. [Banco de dados](#6-banco-de-dados)
+7. [Estrutura do repositório](#7-estrutura-do-repositório)
+8. [Segurança](#8-segurança)
+9. [Pendências](#9-pendências)
+
+---
+
+## 1. Visão geral
+
+| Item | Detalhe |
+|---|---|
+| Endereço | https://bkservicoss.github.io/anahelenaabordo/ |
+| Evento | Chá de Bebê da Ana Helena, 13/12/2026 |
+| Cadastro | Nome, sobrenome e telefone (sem e-mail e sem senha) |
+| Lembrança do convidado | O aparelho guarda o cadastro; ao voltar, a pessoa cai direto nas brincadeiras |
+| Atualização | Convidados veem novas brincadeiras liberadas em até 15 s; o painel do admin atualiza a cada 20 s |
+| Prévia no WhatsApp | Metatags `og:`/`twitter:` no `index.html` com a imagem `previa.png` (1200 × 630) |
+
+## 2. Brincadeiras
+
+| Brincadeira | Como funciona | Liberação |
+|---|---|---|
+| **Fortune Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena, confirma e gira. Cada pessoa aposta uma vez. | Sempre liberada |
+| Próximas | Entram na tabela `cha_brincadeiras` e aparecem com cadeado até o admin liberar. | Pelo admin |
+
+Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é guardada em milímetros e o peso em gramas, então a comparação é exata (48,5 cm = 485 mm; 3,250 kg = 3250 g).
+
+## 3. Área do admin
+
+Acesso pelo link **Área do admin** no rodapé ou pelo endereço com `#admin` no final.
+
+| Aba | O que faz |
+|---|---|
+| Apostas | Total de cadastrados e de apostas, busca por nome ou telefone, exclusão (toque duas vezes no ×) |
+| Resultado | Digitar altura e peso de nascimento e ver: **acertaram os dois (ganham)**, acertaram a altura, acertaram o peso e os mais perto (só curiosidade) |
+| Brincadeiras | Liberar ou bloquear cada brincadeira |
+| Ajustes | Abrir ou encerrar as apostas do Fortune, trocar a senha, sair |
+
+No primeiro acesso, o app pede para **criar a senha do admin** (mínimo 6 caracteres). Depois disso, ninguém mais consegue criar outra.
+
+## 4. Estado do projeto
+
+| Parte | Situação |
+|---|---|
+| Cadastro dos convidados | Pronto |
+| Fortune Helena | Pronto |
+| Painel do admin e apuração | Pronto |
+| Liberação de brincadeiras | Pronto (infraestrutura); novas brincadeiras a criar |
+
+## 5. Configuração
+
+| Item | Valor |
+|---|---|
+| Hospedagem | GitHub Pages, ramo `main`, pasta raiz |
+| Supabase | Projeto **BK Serviços & Sistemas** (`nmrxdymgxqlgrgeizgso`), região São Paulo |
+| Chave usada no app | Chave pública `anon` (é pública por natureza; o acesso real é controlado pelas funções do banco) |
+
+Para publicar: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
+
+## 6. Banco de dados
+
+Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem acesso direto** para `anon`/`authenticated`. Tudo passa por funções:
+
+| Função | Uso |
+|---|---|
+| `cha_cadastrar(nome, sobrenome, telefone)` | Cadastra ou reaproveita o cadastro pelo telefone |
+| `cha_estado(convidado)` | Brincadeiras, aposta do convidado e se as apostas estão abertas |
+| `cha_palpitar(convidado, altura_mm, peso_g)` | Registra a aposta (uma por pessoa, com limites de 30–65 cm e 1–6 kg) |
+| `cha_admin_tem_senha()` / `cha_admin_definir_senha(senha)` | Primeiro acesso do admin |
+| `cha_admin_painel(senha)` | Dados completos para o painel |
+| `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações do admin |
+
+| Tabela | Conteúdo |
+|---|---|
+| `cha_convidados` | Nome, sobrenome e telefone (único) |
+| `cha_palpites` | Aposta do Fortune Helena por convidado |
+| `cha_brincadeiras` | Lista de brincadeiras e se estão liberadas |
+| `cha_config` | Apostas abertas, resultado do nascimento e hash da senha do admin |
+
+## 7. Estrutura do repositório
+
+```
+anahelenaabordo/
+├── index.html   # o app inteiro (telas, estilos e script)
+├── previa.png   # imagem de prévia do link (1200 × 630)
+├── icone.png    # ícone do app (512 × 512)
+├── .nojekyll    # serve os arquivos como estão no Pages
+└── README.md
+```
+
+## 8. Segurança
+
+| Ponto | Como está |
+|---|---|
+| Senha do admin | Guardada só como hash bcrypt no banco; nunca no repositório |
+| Tentativas erradas | Após 5 erros, o admin fica bloqueado por 5 minutos |
+| Dados dos convidados | Telefones só aparecem no painel do admin |
+| Acesso às tabelas | Bloqueado; só as funções acima respondem |
+
+## 9. Pendências
+
+- [ ] Ligar o GitHub Pages (seção 5)
+- [ ] Criar a senha do admin antes do evento
+- [ ] Criar as próximas brincadeiras
+
+<p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>

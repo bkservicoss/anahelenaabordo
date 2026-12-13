@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chá da Ana Helena</title>
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Tem área de admin para liberar brincadeiras e apurar quem acertou.">
+<meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chá da Ana Helena 🧸">
+<meta property="og:description" content="Entre na brincadeira! Jogue o Fortune Helena: adivinhe a altura e o peso da Ana Helena e concorra a um brinde.">
+<meta property="og:url" content="https://bkservicoss.github.io/anahelenaabordo/">
+<meta property="og:image" content="https://bkservicoss.github.io/anahelenaabordo/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chá da Ana Helena 🧸">
+<meta name="twitter:description" content="Jogue o Fortune Helena e adivinhe a altura e o peso da Ana Helena!">
+<meta name="twitter:image" content="https://bkservicoss.github.io/anahelenaabordo/previa.png">
+<meta name="theme-color" content="#f7d3dc">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#f7d3dc;--rosa2:#fbe7ec;--rosa3:#e9a3b4;--vinho:#b63a58;--vinho2:#8e2541;--urso:#b9774a;--urso2:#8a5230;--ouro:#e3a93b;--ouro2:#b47a12;--tinta:#4a2a30;--branco:#fffafb;--verde:#3d8b5a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 Fredoka,system-ui,sans-serif;color:var(--tinta);background:var(--rosa2);background-image:linear-gradient(90deg,rgba(233,163,180,.18) 50%,transparent 50%),linear-gradient(rgba(233,163,180,.18) 50%,transparent 50%);background-size:28px 28px;min-height:100vh;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{margin:0;line-height:1.05}
+.script{font-family:"Dancing Script",cursive;font-weight:700;color:var(--vinho)}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ursa" viewBox="0 0 120 120">
+      <circle cx="28" cy="30" r="17" fill="#b9774a"/><circle cx="28" cy="30" r="9" fill="#f1b9a0"/>
+      <circle cx="92" cy="30" r="17" fill="#b9774a"/><circle cx="92" cy="30" r="9" fill="#f1b9a0"/>
+      <ellipse cx="60" cy="66" rx="44" ry="41" fill="#c4834f"/>
+      <ellipse cx="60" cy="80" rx="20" ry="15" fill="#f3d2bb"/>
+      <ellipse cx="44" cy="62" rx="4.5" ry="5.5" fill="#3a2220"/><ellipse cx="76" cy="62" rx="4.5" ry="5.5" fill="#3a2220"/>
+      <circle cx="45.5" cy="60" r="1.6" fill="#fff"/><circle cx="77.5" cy="60" r="1.6" fill="#fff"/>
+      <ellipse cx="60" cy="74" rx="6" ry="4.5" fill="#3a2220"/>
+      <path d="M53 83q7 6 14 0" stroke="#3a2220" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="32" cy="78" rx="7" ry="4.5" fill="#ef9bb0" opacity=".75"/><ellipse cx="88" cy="78" rx="7" ry="4.5" fill="#ef9bb0" opacity=".75"/>
+      <path d="M60 30 L40 18 Q34 30 40 42 Z" fill="#e8738f"/><path d="M60 30 L80 18 Q86 30 80 42 Z" fill="#e8738f"/>
+      <circle cx="60" cy="30" r="7" fill="#d9577a"/>
+    </symbol>
+    <symbol id="balao" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="50" rx="32" ry="38" fill="#ec8aa3"/><ellipse cx="48" cy="36" rx="8" ry="12" fill="#fff" opacity=".45"/>
+      <path d="M55 88h10l-5 7z" fill="#d9577a"/><path d="M60 95q-8 10 0 20" stroke="#8e2541" stroke-width="2" fill="none"/>
+    </symbol>
+    <symbol id="mamadeira" viewBox="0 0 120 120">
+      <path d="M52 8q8-6 16 0l2 16H50z" fill="#f3c98a"/><rect x="42" y="24" width="36" height="12" rx="4" fill="#e3a93b"/>
+      <rect x="40" y="36" width="40" height="72" rx="14" fill="#fff" stroke="#e9a3b4" stroke-width="4"/>
+      <rect x="44" y="62" width="32" height="42" rx="10" fill="#fbe7ec"/>
+      <path d="M50 52h10M50 66h10M50 80h10" stroke="#e9a3b4" stroke-width="3"/>
+      <path d="M60 84c-7-6-10-9-10-13a5 5 0 0110-1 5 5 0 0110 1c0 4-3 7-10 13z" fill="#d9577a"/>
+    </symbol>
+    <symbol id="coracao" viewBox="0 0 120 120">
+      <path d="M60 104C24 78 12 62 12 42a24 24 0 0148-8 24 24 0 0148 8c0 20-12 36-48 62z" fill="#d9577a"/>
+      <ellipse cx="38" cy="40" rx="8" ry="11" fill="#fff" opacity=".4"/>
+    </symbol>
+    <symbol id="estrela" viewBox="0 0 120 120">
+      <path d="M60 10l14 32 35 3-26 23 8 34-31-18-31 18 8-34-26-23 35-3z" fill="#f2b94a" stroke="#b47a12" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sapatinho" viewBox="0 0 120 120">
+      <path d="M22 70q0-30 26-34h14v30q20 2 34 10 10 8 4 18H30q-8 0-8-24z" fill="#f2a5b8"/>
+      <path d="M48 36h14v30H48z" fill="#ec8aa3"/><path d="M40 52q22 6 40 0" stroke="#fff" stroke-width="4" fill="none"/>
+      <rect x="22" y="92" width="78" height="8" rx="4" fill="#d9577a"/>
+    </symbol>
+    <symbol id="cadeado" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3" stroke="currentColor" stroke-width="2" fill="none"/><rect x="4" y="10" width="16" height="11" rx="3" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.topo{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:560px;margin:0 auto}
+.topo svg{width:44px;height:44px;flex:none}
+.topo b{font-family:"Dancing Script",cursive;font-size:26px;color:var(--vinho);line-height:1}
+.topo small{display:block;font-size:13px;color:#8a5a63}
+.topo .sair{margin-left:auto;background:none;border:0;color:var(--vinho);font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.tela{display:none}.tela.on{display:block;animation:surge .35s ease}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+.cartao{background:var(--branco);border-radius:24px;padding:22px 20px;box-shadow:0 10px 30px rgba(182,58,88,.14);border:2px solid #f6c8d4}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input{width:100%;font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid #f0bccb;background:#fff;color:var(--tinta);outline:none}
+input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--vinho);color:#fff;font-size:18px;font-weight:600;cursor:pointer;margin-top:20px;box-shadow:0 5px 0 var(--vinho2)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--vinho2)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:#fff;color:var(--vinho);border:2px solid var(--vinho);box-shadow:none}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.erro{color:#b3261e;font-weight:500;margin:12px 0 0;min-height:1em}
+.nota{font-size:14px;color:#8a5a63;margin:10px 0 0}
+</style>
+
+<header class="topo">
+  <svg><use href="#ursa"/></svg>
+  <div><b>Chá da Ana Helena</b><small>13 de dezembro de 2026</small></div>
+  <button class="sair" id="btnInicio" hidden>Brincadeiras</button>
+</header>
+
+<main>
+
+<!-- CADASTRO -->
+<style>
+.boas{text-align:center;padding:8px 0 18px}
+.boas svg{width:min(46vw,190px);height:auto;aspect-ratio:1;filter:drop-shadow(0 10px 14px rgba(138,82,48,.25));animation:balanca 3s ease-in-out infinite}
+@keyframes balanca{50%{transform:rotate(-4deg) translateY(-4px)}}
+.boas h1{font-size:clamp(40px,11vw,52px)}
+.boas p{margin:8px auto 0;max-width:34ch;font-size:17px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+</style>
+<section class="tela" id="v-cadastro">
+  <div class="boas">
+    <svg><use href="#ursa"/></svg>
+    <h1 class="script">Que bom que você veio!</h1>
+    <p>Faça seu cadastro rapidinho para entrar nas brincadeiras do chá.</p>
+  </div>
+  <form class="cartao" id="fCadastro" novalidate>
+    <div class="duo">
+      <div><label for="cNome">Nome</label><input id="cNome" autocomplete="given-name" required maxlength="60"></div>
+      <div><label for="cSobrenome">Sobrenome</label><input id="cSobrenome" autocomplete="family-name" required maxlength="80"></div>
+    </div>
+    <label for="cTel">Telefone (com DDD)</label>
+    <input id="cTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(27) 99999-9999" required maxlength="16">
+    <p class="erro" id="eCadastro"></p>
+    <button class="btn" id="bCadastro">Entrar na festa</button>
+    <p class="nota">Não precisa de e-mail nem senha. Seu telefone só serve para avisarmos se você ganhar.</p>
+  </form>
+</section>
+
+<!-- FORTUNE HELENA -->
+<style>
+.maquina{position:relative;border-radius:30px;padding:18px 16px 22px;background:linear-gradient(160deg,#c9485f,#8e2541);box-shadow:0 14px 30px rgba(142,37,65,.35),inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #8e2541;color:#fff}
+.letreiro{text-align:center;padding:6px 0 12px}
+.letreiro h2{font-family:"Dancing Script",cursive;font-size:clamp(40px,12vw,54px);color:#ffd77a;text-shadow:0 3px 0 #8a4f00,0 0 18px rgba(255,215,122,.6)}
+.letreiro p{margin:2px 0 0;font-size:14px;color:#ffe3ea}
+.luzes{display:flex;justify-content:space-between;padding:0 6px 10px}
+.luzes i{width:10px;height:10px;border-radius:50%;background:#ffd77a;box-shadow:0 0 8px #ffd77a;animation:pisca 1s infinite}
+.luzes i:nth-child(even){animation-delay:.5s}
+@keyframes pisca{50%{opacity:.25}}
+.rolos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#5e1427;padding:8px;border-radius:18px;box-shadow:inset 0 4px 12px rgba(0,0,0,.4)}
+.rolo{height:110px;overflow:hidden;border-radius:12px;background:linear-gradient(#f4d9df,#fff 30%,#fff 70%,#f4d9df)}
+.fita{will-change:transform}
+.fita svg{display:block;width:100%;height:110px;padding:14px}
+.palpite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.palpite label{color:#ffe3ea;margin:0 0 6px}
+.palpite input{text-align:center;font-size:24px;font-weight:600;border-color:#f2b94a;padding:10px 8px}
+.uni{display:block;text-align:center;font-size:13px;color:#ffe3ea;margin-top:4px}
+.girar{background:linear-gradient(#ffd77a,#e3a93b);color:#5e1427;box-shadow:0 6px 0 #8a4f00;font-size:22px;font-weight:700;min-height:62px}
+.girar:active{box-shadow:0 2px 0 #8a4f00}
+.maquina .erro{color:#ffe08a;text-align:center}
+.feito{text-align:center}
+.feito h3{font-family:"Dancing Script",cursive;font-size:38px;color:#ffd77a}
+.feito .medidas{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.feito .medidas div{background:#fff;color:var(--vinho2);border-radius:16px;padding:10px 16px;font-size:24px;font-weight:700}
+.feito .medidas small{display:block;font-size:12px;font-weight:500;color:#8a5a63}
+.feito p{margin:6px 0;color:#ffe3ea}
+.confete{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confete i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:cai 2.6s linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+.dialogo{position:fixed;inset:0;background:rgba(74,42,48,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+.dialogo.on{display:flex}
+.dialogo .cartao{max-width:400px;width:100%;text-align:center}
+.dialogo h3{font-size:24px;color:var(--vinho)}
+.dialogo .medidas{font-size:22px;font-weight:700;color:var(--vinho2);margin:12px 0}
+.dialogo .duo .btn{margin-top:14px}
+</style>
+<section class="tela" id="v-fortune">
+  <div class="maquina">
+    <div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="letreiro"><h2>Fortune Helena</h2><p id="saudacao">Gire e aposte na chegada da Ana Helena!</p></div>
+    <div class="rolos" aria-hidden="true"><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div></div>
+
+    <form id="fPalpite" novalidate>
+      <div class="palpite">
+        <div><label for="pAltura">Altura</label><input id="pAltura" inputmode="decimal" placeholder="48,5" maxlength="5" autocomplete="off"><span class="uni">em centímetros</span></div>
+        <div><label for="pPeso">Peso</label><input id="pPeso" inputmode="decimal" placeholder="3,250" maxlength="6" autocomplete="off"><span class="uni">em quilos</span></div>
+      </div>
+      <p class="erro" id="ePalpite"></p>
+      <button class="btn girar" id="bGirar">Girar e apostar</button>
+      <p class="uni" style="margin-top:12px">Só ganha quem acertar altura e peso exatos. Cada pessoa aposta uma vez.</p>
+    </form>
+
+    <div class="feito" id="jaFeito" hidden>
+      <h3>Aposta registrada!</h3>
+      <div class="medidas"><div><span id="fAltura">—</span><small>altura</small></div><div><span id="fPeso">—</span><small>peso</small></div></div>
+      <p>Agora é torcer! Quando a Ana Helena nascer, os papais vão conferir quem acertou.</p>
+      <button class="btn girar" id="bVerOutras" style="font-size:18px">Ver as brincadeiras</button>
+    </div>
+  </div>
+
+  <div class="dialogo" id="dConfirma" role="dialog" aria-modal="true" aria-labelledby="dcT">
+    <div class="cartao">
+      <h3 id="dcT">Confirmar sua aposta?</h3>
+      <div class="medidas" id="dcMedidas"></div>
+      <p class="nota" style="margin-top:0">Depois de girar não dá para mudar.</p>
+      <div class="duo"><button class="btn sec" id="dcNao">Voltar</button><button class="btn" id="dcSim">Girar!</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRINCADEIRAS -->
+<style>
+.ola{font-size:clamp(34px,9vw,44px);margin:6px 0 4px}
+.lista{display:grid;gap:12px;margin-top:16px}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--branco);border:2px solid #f6c8d4;border-radius:20px;padding:14px;cursor:pointer;color:inherit;box-shadow:0 6px 18px rgba(182,58,88,.1)}
+.item svg.ic{width:56px;height:56px;flex:none}
+.item b{display:block;font-size:19px;color:var(--vinho)}
+.item span{display:block;font-size:14px;color:#8a5a63}
+.item .seta{margin-left:auto;font-size:26px;color:var(--vinho)}
+.item.fechada{cursor:default;opacity:.7;background:#fdf3f5}
+.item.fechada .seta{width:22px;height:22px;color:#c58a98}
+</style>
+<section class="tela" id="v-inicio">
+  <h1 class="script ola" id="ola">Oi!</h1>
+  <p style="margin:0">Estas são as brincadeiras do chá. Novas aparecem aqui quando os papais liberarem.</p>
+  <div class="lista" id="lista"></div>
+</section>
+
+<!-- ADMIN -->
+<style>
+.abas{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--vinho);background:#fff;color:var(--vinho);font-weight:600;cursor:pointer}
+.chip.on{background:var(--vinho);color:#fff}
+.painel{display:none}.painel.on{display:block}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.nums div{background:var(--branco);border-radius:18px;padding:12px 14px;border:2px solid #f6c8d4}
+.nums b{display:block;font-size:34px;color:var(--vinho);line-height:1.1}
+.nums span{font-size:14px;color:#8a5a63}
+.linha{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed #f0bccb}
+.linha:last-child{border-bottom:0}
+.linha .quem{flex:1}
+.linha .quem b{display:block}
+.linha .quem small{color:#8a5a63}
+.linha .med{text-align:right;font-weight:600;color:var(--vinho2);white-space:nowrap}
+.linha .med small{display:block;font-weight:400;color:#8a5a63}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fbe7ec;color:var(--vinho);font-size:20px;cursor:pointer}
+.busca{margin-bottom:8px}
+.grupo{margin-top:16px}
+.grupo h3{font-size:20px;color:var(--vinho);display:flex;align-items:center;gap:8px}
+.grupo h3 em{font-style:normal;background:var(--vinho);color:#fff;border-radius:999px;font-size:14px;padding:2px 10px}
+.grupo.ganha{background:linear-gradient(160deg,#fff4d6,#ffe7a6);border:3px solid var(--ouro);border-radius:22px;padding:16px}
+.grupo.ganha h3{color:#7a4f00}
+.vazio{color:#8a5a63;font-size:15px;padding:8px 0}
+.troca{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed #f0bccb}
+.troca b{display:block}.troca small{color:#8a5a63}
+.sw{flex:none;position:relative;width:60px;height:34px;border-radius:999px;border:0;background:#e2c5cc;cursor:pointer}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--verde)}
+.sw[aria-checked=true]::after{left:30px}
+.sw:disabled{opacity:.5;cursor:default}
+.ok{color:var(--verde);font-weight:600;margin:10px 0 0;min-height:1em}
+</style>
+<section class="tela" id="v-admin">
+  <div class="cartao" id="admLogin">
+    <h2 class="script" style="font-size:40px">Área do admin</h2>
+    <p id="admLoginTxt" style="margin:6px 0 0">Digite a senha do admin.</p>
+    <form id="fAdm" novalidate>
+      <label for="aSenha">Senha</label><input id="aSenha" type="password" autocomplete="current-password">
+      <div id="aSenha2Box" hidden><label for="aSenha2">Repita a senha</label><input id="aSenha2" type="password" autocomplete="new-password"></div>
+      <p class="erro" id="eAdm"></p>
+      <button class="btn" id="bAdm">Entrar</button>
+    </form>
+    <button class="btn sec" id="bAdmVoltar">Voltar para o app</button>
+  </div>
+
+  <div id="admPainel" hidden>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h2 class="script" style="font-size:38px;flex:1">Painel do admin</h2><button class="chip" id="bAtualiza">Atualizar</button></div>
+    <div class="abas" role="tablist">
+      <button class="chip on" data-p="pPalpites">Apostas</button>
+      <button class="chip" data-p="pResultado">Resultado</button>
+      <button class="chip" data-p="pBrinc">Brincadeiras</button>
+      <button class="chip" data-p="pConfig">Ajustes</button>
+    </div>
+
+    <div class="painel on" id="pPalpites">
+      <div class="nums"><div><b id="nCad">0</b><span>cadastrados</span></div><div><b id="nPal">0</b><span>apostas no Fortune</span></div></div>
+      <div class="cartao">
+        <input class="busca" id="busca" placeholder="Procurar por nome ou telefone" autocomplete="off">
+        <div id="lPalpites"></div>
+      </div>
+    </div>
+
+    <div class="painel" id="pResultado">
+      <form class="cartao" id="fRes" novalidate>
+        <h3 style="font-size:22px;color:var(--vinho)">A Ana Helena nasceu com…</h3>
+        <div class="duo">
+          <div><label for="rAltura">Altura (cm)</label><input id="rAltura" inputmode="decimal" placeholder="48,5"></div>
+          <div><label for="rPeso">Peso (kg)</label><input id="rPeso" inputmode="decimal" placeholder="3,250"></div>
+        </div>
+        <p class="erro" id="eRes"></p>
+        <button class="btn" id="bRes">Conferir quem acertou</button>
+      </form>
+      <div id="apuracao"></div>
+    </div>
+
+    <div class="painel" id="pBrinc">
+      <div class="cartao"><div id="lBrinc"></div>
+      <p class="nota">O Fortune Helena fica sempre liberado. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
+    </div>
+
+    <div class="painel" id="pConfig">
+      <div class="cartao">
+        <div class="troca"><div><b>Apostas do Fortune abertas</b><small>Desligue para ninguém mais apostar.</small></div><button class="sw" id="swAbertos" role="switch" aria-checked="true" aria-label="Apostas abertas"></button></div>
+        <form id="fTroca" novalidate>
+          <label for="tNova">Trocar a senha do admin</label>
+          <input id="tNova" type="password" autocomplete="new-password" placeholder="Nova senha (mínimo 6)">
+          <p class="erro" id="eTroca"></p><p class="ok" id="oTroca"></p>
+          <button class="btn sec" style="margin-top:8px">Salvar nova senha</button>
+        </form>
+        <button class="btn" id="bSairAdm">Sair do admin</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p style="text-align:center;margin:28px 0 0"><a href="#admin" id="lnkAdm" style="color:#b88a94;font-size:13px">Área do admin</a></p>
+</main>
+
+<div class="confete" id="confete"></div>
+
+<script>
+{
+const SB = 'https://nmrxdymgxqlgrgeizgso.supabase.co';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tcnhkeW1neHFsZ3JnZWl6Z3NvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTkzNTksImV4cCI6MjExMTczNTM1OX0.o2Ny7dTqs1lMeGVqyOYOLDTdWZFcR06qPgJdsLclT9M';
+const LS = 'cha-ana-helena-convidado';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function rpc(fn, args) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args || {})});
+  if (!r.ok) throw new Error('Falha de conexão (' + r.status + '). Tente de novo.');
+  return r.json();
+}
+const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const gravar = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const lerS = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const gravarS = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} };
+
+// números: altura em mm, peso em g
+function lerAltura(t) { let n = parseFloat(String(t).replace(',', '.')); if (!isFinite(n)) return null; if (n > 100) n = n / 10; return Math.round(n * 10); }
+function lerPeso(t) { let s = String(t).trim().replace(/\s/g, ''); if (/^\d+[.,]\d{3}$/.test(s)) s = s.replace(/[.,]/, '.'); let n = parseFloat(s.replace(',', '.')); if (!isFinite(n)) return null; if (n > 100) return Math.round(n); return Math.round(n * 1000); }
+const fmtAlt = mm => (mm / 10).toLocaleString('pt-BR', {minimumFractionDigits: mm % 10 ? 1 : 0, maximumFractionDigits: 1}) + ' cm';
+const fmtPeso = g => (g / 1000).toLocaleString('pt-BR', {minimumFractionDigits: 3, maximumFractionDigits: 3}) + ' kg';
+const fmtTel = t => { const d = String(t).replace(/\D/g, ''); return d.length >= 10 ? '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d; };
+
+// telas
+let convidado = ler(LS);
+let estado = null;
+function mostrar(v) {
+  document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune'));
+  $('lnkAdm').parentNode.hidden = v === 'admin';
+  window.scrollTo(0, 0);
+}
+
+// cadastro
+$('cTel').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 6 ? '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0,2) + ') ' + d.slice(2) : d;
+});
+$('fCadastro').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nome = $('cNome').value.trim(), sob = $('cSobrenome').value.trim(), tel = $('cTel').value.replace(/\D/g, '');
+  $('eCadastro').textContent = '';
+  if (nome.length < 2 || sob.length < 2) return $('eCadastro').textContent = 'Informe seu nome e sobrenome.';
+  if (tel.length < 10) return $('eCadastro').textContent = 'Informe o telefone com DDD.';
+  $('bCadastro').disabled = true; $('bCadastro').textContent = 'Entrando…';
+  try {
+    const r = await rpc('cha_cadastrar', {p_nome: nome, p_sobrenome: sob, p_telefone: tel});
+    if (!r.ok) throw new Error(r.erro);
+    convidado = {id: r.id, nome: r.nome, sobrenome: r.sobrenome};
+    gravar(LS, convidado);
+    await carregar();
+    irFortuneOuInicio();
+  } catch (err) { $('eCadastro').textContent = err.message; }
+  $('bCadastro').disabled = false; $('bCadastro').textContent = 'Entrar na festa';
+});
+
+async function carregar() {
+  estado = await rpc('cha_estado', {p_convidado: convidado.id});
+  if (!estado.convidado) { convidado = null; gravar(LS, null); }
+  return estado;
+}
+function irFortuneOuInicio() {
+  if (!convidado) return mostrar('cadastro');
+  if (!estado.palpite && estado.palpites_abertos) { prepararFortune(); return mostrar('fortune'); }
+  montarInicio(); mostrar('inicio');
+}
+
+// rolos
+const SIMB = ['ursa','balao','coracao','mamadeira','estrela','sapatinho'];
+const fitas = [...document.querySelectorAll('.fita')];
+const N = 24;
+function encher(final) {
+  fitas.forEach((f, i) => {
+    let h = '';
+    for (let k = 0; k < N; k++) h += '<svg><use href="#' + SIMB[(k * (i + 2) + i * 3) % SIMB.length] + '"/></svg>';
+    h += '<svg><use href="#' + final[i] + '"/></svg>';
+    f.innerHTML = h; f.style.transition = 'none'; f.style.transform = 'translateY(0)';
+  });
+}
+function girar(final) {
+  encher(final);
+  void fitas[0].offsetHeight;
+  return new Promise(res => {
+    const altura = fitas[0].parentNode.clientHeight;
+    fitas.forEach((f, i) => { f.style.transition = 'transform ' + (1.6 + i * .55) + 's cubic-bezier(.15,.7,.2,1)'; f.style.transform = 'translateY(-' + (N * altura) + 'px)'; });
+    setTimeout(res, (1.6 + 2 * .55) * 1000 + 150);
+  });
+}
+function parado(simbs) { fitas.forEach((f, i) => { f.style.transition = 'none'; f.style.transform = 'none'; f.innerHTML = '<svg><use href="#' + simbs[i] + '"/></svg>'; }); }
+function confete() {
+  const c = $('confete'), cores = ['#d9577a','#f2b94a','#ec8aa3','#fff','#b9774a'];
+  c.innerHTML = Array.from({length: 70}, (_, i) => '<i style="left:' + (Math.random() * 100) + '%;background:' + cores[i % 5] + ';animation-delay:' + (Math.random() * .9) + 's;animation-duration:' + (2 + Math.random() * 1.6) + 's"></i>').join('');
+  setTimeout(() => c.innerHTML = '', 4200);
+}
+
+function prepararFortune() {
+  $('saudacao').textContent = 'Boa sorte, ' + (convidado?.nome || '') + '! Aposte na chegada da Ana Helena.';
+  if (estado?.palpite) {
+    parado(['ursa','ursa','ursa']);
+    $('fPalpite').hidden = true; $('jaFeito').hidden = false;
+    $('fAltura').textContent = fmtAlt(estado.palpite.altura_mm); $('fPeso').textContent = fmtPeso(estado.palpite.peso_g);
+  } else {
+    parado(['coracao','ursa','balao']);
+    $('fPalpite').hidden = false; $('jaFeito').hidden = true;
+    if (!estado?.palpites_abertos) { $('ePalpite').textContent = 'As apostas foram encerradas.'; $('bGirar').disabled = true; }
+  }
+}
+let pendente = null;
+$('fPalpite').addEventListener('submit', e => {
+  e.preventDefault(); $('ePalpite').textContent = '';
+  const a = lerAltura($('pAltura').value), p = lerPeso($('pPeso').value);
+  if (a == null || a < 300 || a > 650) return $('ePalpite').textContent = 'Digite uma altura entre 30 e 65 cm (ex.: 48,5).';
+  if (p == null || p < 1000 || p > 6000) return $('ePalpite').textContent = 'Digite um peso entre 1 e 6 kg (ex.: 3,250).';
+  pendente = {a, p};
+  $('dcMedidas').textContent = fmtAlt(a) + ' · ' + fmtPeso(p);
+  $('dConfirma').classList.add('on'); $('dcSim').focus();
+});
+$('dcNao').addEventListener('click', () => $('dConfirma').classList.remove('on'));
+$('dcSim').addEventListener('click', async () => {
+  $('dConfirma').classList.remove('on');
+  const {a, p} = pendente; $('bGirar').disabled = true; $('bGirar').textContent = 'Girando…';
+  try {
+    const [r] = await Promise.all([rpc('cha_palpitar', {p_convidado: convidado.id, p_altura_mm: a, p_peso_g: p}), girar(['ursa','ursa','ursa'])]);
+    if (!r.ok) throw new Error(r.erro);
+    confete();
+    estado.palpite = {altura_mm: a, peso_g: p};
+    prepararFortune();
+  } catch (err) { parado(['coracao','ursa','balao']); $('ePalpite').textContent = err.message; }
+  $('bGirar').disabled = false; $('bGirar').textContent = 'Girar e apostar';
+});
+$('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
+$('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
+
+// lista de brincadeiras
+const ICONE = {'fortune-helena': 'estrela'};
+function montarInicio() {
+  $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
+  $('lista').innerHTML = (estado?.brincadeiras || []).map(b => b.liberada
+    ? '<button class="item" data-b="' + esc(b.id) + '"><svg class="ic"><use href="#' + (ICONE[b.id] || 'balao') + '"/></svg><div><b>' + esc(b.nome) + '</b><span>' + esc(b.id === 'fortune-helena' && estado.palpite ? 'Aposta feita: ' + fmtAlt(estado.palpite.altura_mm) + ' · ' + fmtPeso(estado.palpite.peso_g) : b.descricao) + '</span></div><span class="seta">›</span></button>'
+    : '<div class="item fechada"><svg class="ic"><use href="#' + (ICONE[b.id] || 'balao') + '"/></svg><div><b>' + esc(b.nome) + '</b><span>Aguardando os papais liberarem</span></div><svg class="seta"><use href="#cadeado"/></svg></div>').join('');
+}
+$('lista').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if (!b) return;
+  if (b.dataset.b === 'fortune-helena') { prepararFortune(); mostrar('fortune'); }
+});
+setInterval(async () => {
+  if (!convidado || !$('v-inicio').classList.contains('on')) return;
+  try { await carregar(); montarInicio(); } catch {}
+}, 15000);
+
+// ADMIN
+let senha = lerS('cha-adm'), painel = null, criando = false;
+async function abrirAdmin() {
+  mostrar('admin');
+  if (senha && await carregarPainel()) return;
+  $('admLogin').hidden = false; $('admPainel').hidden = true; $('eAdm').textContent = '';
+  try { criando = !(await rpc('cha_admin_tem_senha')); } catch (err) { $('eAdm').textContent = err.message; }
+  $('admLoginTxt').textContent = criando ? 'Primeiro acesso: crie a senha do admin (mínimo 6 caracteres). Só você vai saber.' : 'Digite a senha do admin.';
+  $('aSenha2Box').hidden = !criando; $('bAdm').textContent = criando ? 'Criar senha e entrar' : 'Entrar';
+  $('aSenha').value = ''; $('aSenha2').value = ''; $('aSenha').focus();
+}
+$('fAdm').addEventListener('submit', async e => {
+  e.preventDefault(); $('eAdm').textContent = '';
+  const s = $('aSenha').value;
+  try {
+    if (criando) {
+      if (s !== $('aSenha2').value) return $('eAdm').textContent = 'As senhas não são iguais.';
+      const r = await rpc('cha_admin_definir_senha', {p_senha: s}); if (!r.ok) throw new Error(r.erro);
+    }
+    senha = s;
+    if (!(await carregarPainel())) $('eAdm').textContent = 'Senha incorreta (após 5 erros, bloqueia por 5 minutos).';
+  } catch (err) { $('eAdm').textContent = err.message; }
+});
+$('bAdmVoltar').addEventListener('click', () => { history.replaceState(null, '', location.pathname); iniciar(); });
+async function carregarPainel() {
+  const r = await rpc('cha_admin_painel', {p_senha: senha});
+  if (!r.ok) { senha = null; gravarS('cha-adm', null); return false; }
+  gravarS('cha-adm', senha); painel = r;
+  $('admLogin').hidden = true; $('admPainel').hidden = false;
+  desenharPainel(); return true;
+}
+async function acao(fn, args) {
+  const r = await rpc(fn, Object.assign({p_senha: senha}, args));
+  if (!r.ok) throw new Error(r.erro);
+  await carregarPainel();
+}
+document.querySelector('.abas').addEventListener('click', e => {
+  const c = e.target.closest('[data-p]'); if (!c) return;
+  document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
+  document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
+});
+$('bAtualiza').addEventListener('click', () => carregarPainel().catch(() => {}));
+setInterval(() => { if (senha && !$('admPainel').hidden && document.visibilityState === 'visible') carregarPainel().catch(() => {}); }, 20000);
+
+const linhaPessoa = (c, extra) => '<div class="linha"><div class="quem"><b>' + esc(c.nome + ' ' + c.sobrenome) + '</b><small>' + esc(fmtTel(c.telefone)) + '</small></div>' +
+  (c.altura_mm != null ? '<div class="med">' + fmtAlt(c.altura_mm) + '<small>' + fmtPeso(c.peso_g) + '</small></div>' : '<div class="med"><small>sem aposta</small></div>') + (extra || '') + '</div>';
+
+function desenharPainel() {
+  const cs = painel.convidados, com = cs.filter(c => c.altura_mm != null);
+  $('nCad').textContent = cs.length; $('nPal').textContent = com.length;
+  const q = $('busca').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+  const f = cs.filter(c => !q || (c.nome + ' ' + c.sobrenome).toLowerCase().includes(q) || (qd && c.telefone.includes(qd))).slice().reverse();
+  $('lPalpites').innerHTML = f.length ? f.map(c => linhaPessoa(c, '<button class="x" data-x="' + esc(c.id) + '" aria-label="Excluir ' + esc(c.nome) + '">×</button>')).join('') : '<p class="vazio">Ninguém por aqui ainda.</p>';
+  $('lBrinc').innerHTML = painel.brincadeiras.map(b => '<div class="troca"><div><b>' + esc(b.nome) + '</b><small>' + (b.sempre ? 'Sempre liberada' : b.liberada ? 'Liberada para os convidados' : 'Bloqueada') + '</small></div><button class="sw" role="switch" aria-label="Liberar ' + esc(b.nome) + '" aria-checked="' + b.liberada + '" data-sw="' + esc(b.id) + '"' + (b.sempre ? ' disabled' : '') + '></button></div>').join('');
+  $('swAbertos').setAttribute('aria-checked', painel.palpites_abertos);
+  const res = painel.resultado;
+  if (res.altura_mm != null && document.activeElement !== $('rAltura') && document.activeElement !== $('rPeso')) {
+    $('rAltura').value = (res.altura_mm / 10).toLocaleString('pt-BR'); $('rPeso').value = (res.peso_g / 1000).toLocaleString('pt-BR', {minimumFractionDigits: 3});
+  }
+  apurar();
+}
+$('busca').addEventListener('input', desenharPainel);
+$('lPalpites').addEventListener('click', async e => {
+  const b = e.target.closest('[data-x]'); if (!b) return;
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = '?'; b.style.background = '#b63a58'; b.style.color = '#fff'; b.setAttribute('aria-label', 'Toque de novo para excluir'); setTimeout(() => { if (b.isConnected) { b.dataset.conf = ''; b.textContent = '×'; b.style.background = ''; b.style.color = ''; } }, 3000); return; }
+  try { await acao('cha_admin_excluir', {p_convidado: b.dataset.x}); } catch (err) { alertaErro(err); }
+});
+$('lBrinc').addEventListener('click', async e => {
+  const s = e.target.closest('[data-sw]'); if (!s || s.disabled) return;
+  try { await acao('cha_admin_brincadeira', {p_id: s.dataset.sw, p_liberada: s.getAttribute('aria-checked') !== 'true'}); } catch (err) { alertaErro(err); }
+});
+$('swAbertos').addEventListener('click', async () => {
+  try { await acao('cha_admin_palpites', {p_abertos: $('swAbertos').getAttribute('aria-checked') !== 'true'}); } catch (err) { alertaErro(err); }
+});
+function alertaErro(err) { $('eTroca').textContent = err.message; }
+$('fRes').addEventListener('submit', async e => {
+  e.preventDefault(); $('eRes').textContent = '';
+  const a = lerAltura($('rAltura').value), p = lerPeso($('rPeso').value);
+  if (a == null || a < 300 || a > 650) return $('eRes').textContent = 'Altura inválida (ex.: 48,5).';
+  if (p == null || p < 1000 || p > 6000) return $('eRes').textContent = 'Peso inválido (ex.: 3,250).';
+  try { await acao('cha_admin_resultado', {p_altura_mm: a, p_peso_g: p}); $('rAltura').blur(); } catch (err) { $('eRes').textContent = err.message; }
+});
+function apurar() {
+  const r = painel.resultado, box = $('apuracao');
+  if (r.altura_mm == null) { box.innerHTML = '<p class="vazio" style="padding:14px 4px">Quando a Ana Helena nascer, digite a altura e o peso acima para ver quem acertou.</p>'; return; }
+  const com = painel.convidados.filter(c => c.altura_mm != null);
+  const alt = com.filter(c => c.altura_mm === r.altura_mm), pes = com.filter(c => c.peso_g === r.peso_g), dois = alt.filter(c => c.peso_g === r.peso_g);
+  const perto = com.map(c => ({c, d: Math.abs(c.altura_mm - r.altura_mm) / 10 + Math.abs(c.peso_g - r.peso_g) / 100})).sort((x, y) => x.d - y.d).slice(0, 5).map(x => x.c);
+  const grupo = (t, arr, cls, vazio) => '<div class="grupo cartao ' + (cls || '') + '"><h3>' + t + ' <em>' + arr.length + '</em></h3>' + (arr.length ? arr.map(c => linhaPessoa(c)).join('') : '<p class="vazio">' + vazio + '</p>') + '</div>';
+  box.innerHTML = '<p style="margin:16px 4px 0;font-weight:600;color:var(--vinho2)">Resultado: ' + fmtAlt(r.altura_mm) + ' · ' + fmtPeso(r.peso_g) + '</p>' +
+    grupo('Acertaram os dois — ganham o brinde', dois, 'ganha', 'Ninguém acertou altura e peso exatos.') +
+    grupo('Acertaram a altura', alt, '', 'Ninguém cravou a altura.') +
+    grupo('Acertaram o peso', pes, '', 'Ninguém cravou o peso.') +
+    grupo('Mais perto (só para curiosidade)', perto, '', 'Nenhuma aposta registrada.') +
+    '<p class="nota" style="padding:0 4px">"Mais perto" soma a diferença de altura e de peso, valendo 1 cm o mesmo que 100 g. Não dá prêmio.</p>';
+}
+$('fTroca').addEventListener('submit', async e => {
+  e.preventDefault(); $('eTroca').textContent = ''; $('oTroca').textContent = '';
+  const n = $('tNova').value;
+  try { const r = await rpc('cha_admin_trocar_senha', {p_senha: senha, p_nova: n}); if (!r.ok) throw new Error(r.erro); senha = n; gravarS('cha-adm', n); $('tNova').value = ''; $('oTroca').textContent = 'Senha trocada.'; } catch (err) { $('eTroca').textContent = err.message; }
+});
+$('bSairAdm').addEventListener('click', () => { senha = null; gravarS('cha-adm', null); history.replaceState(null, '', location.pathname); iniciar(); });
+
+// início
+async function iniciar() {
+  if (location.hash === '#admin') return abrirAdmin();
+  if (!convidado) return mostrar('cadastro');
+  try { await carregar(); irFortuneOuInicio(); } catch { mostrar('cadastro'); $('eCadastro').textContent = 'Sem conexão. Verifique a internet e tente de novo.'; }
+}
+window.addEventListener('hashchange', iniciar);
+iniciar();
+}
+</script>
+</body>
+</html>
