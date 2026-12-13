@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -229,6 +229,46 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
   <div class="lista" id="lista"></div>
 </section>
 
+<!-- PALAVRA SECRETA -->
+<style>
+.palco{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% -10%,#6a46ff 0%,#2a1270 45%,#0c0430 100%);box-shadow:inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #0c0430,0 14px 30px rgba(12,4,48,.45)}
+.palco::before{content:"";position:absolute;left:50%;top:-60%;width:220%;aspect-ratio:1;translate:-50% 0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.09) 0 6deg,transparent 6deg 18deg);animation:gira 40s linear infinite;pointer-events:none}
+@keyframes gira{to{rotate:360deg}}
+.palco>*{position:relative}
+.palco>.som{position:absolute}
+.palco h2{font-size:clamp(34px,10vw,46px);font-weight:700;line-height:1;background:linear-gradient(#fff6c8,#f2b94a 60%,#c27a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(242,185,74,.55));margin-top:4px;padding:0 44px}
+.palco .sub{margin:6px 0 14px;font-size:14px;color:#d8ccff}
+.rot{display:block;font-size:13px;font-weight:600;color:#f2b94a;margin:16px 0 8px}
+.placas{display:flex;justify-content:center;gap:4px;padding:0 2px}
+.placas span{flex:0 1 40px;aspect-ratio:.74;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:min(28px,calc(78vw / var(--n,6)));background:linear-gradient(#ffffff,#d9d0ff);color:#2a1270;box-shadow:0 0 0 2px #f2b94a,0 0 14px rgba(140,190,255,.75)}
+.placas span.tr{background:none;box-shadow:none;color:#f2b94a;flex-basis:14px}
+.placas.verde span:not(.tr){background:linear-gradient(#d6ffe2,#2fbf63);color:#033d1b;box-shadow:0 0 0 2px #b8ffcf,0 0 18px rgba(47,191,99,.9)}
+.placas.vermelho span:not(.tr){background:linear-gradient(#ffd0d0,#e03a3a);color:#fff;box-shadow:0 0 0 2px #ffb0b0,0 0 18px rgba(224,58,58,.95)}
+.placas.fora span:not(.tr){background:#4b3f7a;color:#a89cd6;box-shadow:none;text-decoration:line-through}
+.placas.vira span{animation:vira .45s both}
+@keyframes vira{from{transform:rotateX(90deg)}}
+.vazio-palco{min-height:58px;display:grid;place-items:center;color:#d8ccff;font-size:16px}
+.aviso{margin:14px auto 0;max-width:30ch;font-size:20px;font-weight:700;line-height:1.2;min-height:1.2em}
+.aviso.verde{color:#7dffaa}.aviso.vermelho{color:#ff8f8f}.aviso.ouro{color:#ffd77a;font-size:26px}
+.pilula{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:15px}
+.saidas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.saidas i{font-style:normal;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.25);color:#cfc4f5;text-decoration:line-through}
+</style>
+<section class="tela" id="v-palavra">
+  <div class="palco">
+    <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <h2>Palavra Secreta</h2>
+    <p class="sub">Torça para a sua palavra não sair!</p>
+    <span class="rot">Sua palavra secreta</span>
+    <div id="psMinha"><div class="vazio-palco">Buscando sua palavra…</div></div>
+    <span class="rot">Palavra sorteada</span>
+    <div id="psUlt"><div class="vazio-palco">Aguardando os papais sortearem…</div></div>
+    <p class="aviso" id="psAviso"></p>
+    <p class="pilula" id="psConta" hidden></p>
+    <div class="saidas" id="psSaidas"></div>
+  </div>
+</section>
+
 <!-- ADMIN -->
 <style>
 .abas{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
@@ -246,6 +286,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 .linha .quem small{color:#8a5a63}
 .linha .med{text-align:right;font-weight:600;color:var(--vinho2);white-space:nowrap}
 .linha .med small{display:block;font-weight:400;color:#8a5a63}
+.linha.fora .quem b,.linha.fora .med{text-decoration:line-through;color:#b88a94}
 .x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fbe7ec;color:var(--vinho);font-size:20px;cursor:pointer}
 .busca{margin-bottom:8px}
 .grupo{margin-top:16px}
@@ -281,6 +322,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
     <div class="abas" role="tablist">
       <button class="chip on" data-p="pPalpites">Apostas</button>
       <button class="chip" data-p="pResultado">Resultado</button>
+      <button class="chip" data-p="pPS">Palavra Secreta</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
     </div>
@@ -304,6 +346,27 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
         <button class="btn" id="bRes">Conferir quem acertou</button>
       </form>
       <div id="apuracao"></div>
+    </div>
+
+    <div class="painel" id="pPS">
+      <div class="palco">
+        <p class="pilula" id="aPSstatus" style="margin-top:0">Carregando…</p>
+        <div id="aPSlib" hidden><p class="sub" style="margin:10px 0 0">Os convidados ainda não veem este jogo.</p><button class="btn girar" id="bPSlib" style="font-size:18px">Liberar para os convidados</button></div>
+        <span class="rot">Palavra sorteada</span>
+        <div id="aPSult"><div class="vazio-palco">Nenhuma ainda</div></div>
+        <p class="aviso" id="aPSquem"></p>
+        <button class="btn girar" id="bSortear">Sortear palavra</button>
+        <p class="erro" id="ePS" style="color:#ffd77a"></p>
+      </div>
+      <div class="nums" style="margin-top:14px"><div><b id="aPSativos">0</b><span>ainda no jogo</span></div><div><b id="aPSjog">0</b><span>pegaram palavra</span></div></div>
+      <div class="cartao"><h3 style="color:var(--vinho);font-size:20px">Quem tem cada palavra</h3><div id="aPSlista"></div></div>
+      <div class="cartao" style="margin-top:14px">
+        <h3 style="color:var(--vinho);font-size:20px">Recomeçar o jogo</h3>
+        <p class="nota" style="margin-top:4px">Apaga os sorteios e volta a aceitar quem ainda não pegou palavra.</p>
+        <button class="btn sec" id="bRecSem">Recomeçar com as mesmas palavras</button>
+        <button class="btn sec" id="bRecEmb">Recomeçar embaralhando as palavras</button>
+        <p class="ok" id="oPS"></p>
+      </div>
     </div>
 
     <div class="painel" id="pBrinc">
@@ -365,10 +428,12 @@ const fmtTel = t => { const d = String(t).replace(/\D/g, ''); return d.length >=
 
 // telas
 let convidado = ler(LS);
+const ps = {timer: null, rodada: null, visto: 0, status: null, palavra: null};
 let estado = null;
 function mostrar(v) {
   document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('btnInicio').hidden = !(convidado && (v === 'fortune'));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra'));
+  if (v !== 'palavra') { clearInterval(ps.timer); ps.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
   window.scrollTo(0, 0);
 }
@@ -409,9 +474,10 @@ function irFortuneOuInicio() {
 
 // som da roleta (gerado no navegador, sem arquivos)
 let ac = null, somLigado = ler('cha-som') !== false;
-function mostrarSom() { $('bSom').setAttribute('aria-pressed', somLigado); $('bSom').setAttribute('aria-label', somLigado ? 'Som ligado' : 'Som desligado'); }
+function mostrarSom() { document.querySelectorAll('.som').forEach(b => { b.setAttribute('aria-pressed', somLigado); b.setAttribute('aria-label', somLigado ? 'Som ligado' : 'Som desligado'); }); }
 mostrarSom();
-$('bSom').addEventListener('click', () => { somLigado = !somLigado; gravar('cha-som', somLigado); mostrarSom(); if (somLigado) { audio(); bip(880, .08, 'triangle', .15); } });
+document.querySelectorAll('.som').forEach(b => b.addEventListener('click', () => { somLigado = !somLigado; gravar('cha-som', somLigado); mostrarSom(); if (somLigado) { audio(); bip(880, .08, 'triangle', .15); } }));
+document.addEventListener('pointerdown', () => { if (somLigado) audio(); }, {passive: true});
 function audio() {
   if (!somLigado) return null;
   try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch { return null; }
@@ -449,6 +515,21 @@ function somVitoria() {
   const t0 = ac.currentTime + 0.05;
   [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => nota(t0 + i * .11, f, i > 5 ? .6 : .16, 'triangle', .22));
   for (let i = 0; i < 14; i++) nota(t0 + .8 + i * .045, 1800 + Math.random() * 1600, .08, 'sine', .05); // moedinhas
+}
+function somAnel() {
+  if (!audio()) return;
+  const t0 = ac.currentTime + 0.02;
+  [0, .13, .26].forEach((d, i) => { const v = .1 / (i + 1); nota(t0 + d, 1976, .05, 'square', v); nota(t0 + d + .05, 2637, .45, 'square', v * .9); });
+}
+function somDecepcao() {
+  if (!audio()) return;
+  const t0 = ac.currentTime + 0.03, f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100; f.connect(ac.destination);
+  [[392, .38], [370, .38], [349, .38], [330, 1.2]].reduce((t, [fr, d], i) => {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, t);
+    if (i === 3) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = 6; lg.gain.value = 9; l.connect(lg).connect(o.frequency); l.start(t + .15); l.stop(t + d); }
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .04); g.gain.setValueAtTime(.16, t + d - .12); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g).connect(f); o.start(t); o.stop(t + d + .02); return t + d + .03;
+  }, t0);
 }
 function somErro() { if (!audio()) return; const t = ac.currentTime + .02; nota(t, 330, .2, 'triangle', .18); nota(t + .2, 247, .35, 'triangle', .18); }
 
@@ -520,7 +601,7 @@ $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inici
 $('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 
 // lista de brincadeiras
-const ICONE = {'fortune-helena': 'estrela'};
+const ICONE = {'fortune-helena': 'estrela', 'palavra-secreta': 'coracao'};
 function montarInicio() {
   $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
   $('lista').innerHTML = (estado?.brincadeiras || []).map(b => b.liberada
@@ -530,11 +611,68 @@ function montarInicio() {
 $('lista').addEventListener('click', e => {
   const b = e.target.closest('[data-b]'); if (!b) return;
   if (b.dataset.b === 'fortune-helena') { prepararFortune(); mostrar('fortune'); }
+  if (b.dataset.b === 'palavra-secreta') abrirPalavra();
 });
 setInterval(async () => {
   if (!convidado || !$('v-inicio').classList.contains('on')) return;
   try { await carregar(); montarInicio(); } catch {}
 }, 15000);
+
+// PALAVRA SECRETA — convidado
+function placas(w, cls, anima) {
+  const letras = [...String(w)];
+  return '<div class="placas ' + (cls || '') + (anima ? ' vira' : '') + '" style="--n:' + letras.length + '">' +
+    letras.map((c, i) => '<span' + (c === '-' ? ' class="tr"' : '') + (anima ? ' style="animation-delay:' + (i * .06) + 's"' : '') + '>' + esc(c.toLocaleUpperCase('pt-BR')) + '</span>').join('') + '</div>';
+}
+async function abrirPalavra() {
+  audio();
+  ps.rodada = null; ps.visto = 0; ps.status = null; ps.palavra = null;
+  $('psMinha').innerHTML = '<div class="vazio-palco">Buscando sua palavra…</div>';
+  mostrar('palavra');
+  await psAtualizar();
+  clearInterval(ps.timer); ps.timer = setInterval(psAtualizar, 3000);
+}
+async function psAtualizar() {
+  if (!convidado) return;
+  let e;
+  try {
+    e = await rpc('cha_ps_estado', {p_convidado: convidado.id});
+    if (!e.palavra && e.status === 'aberto' && e.liberada) {
+      const r = await rpc('cha_ps_pegar', {p_convidado: convidado.id});
+      if (r.ok) e.palavra = r.palavra; else e.erro = r.erro;
+    }
+  } catch (err) { $('psAviso').className = 'aviso'; $('psAviso').textContent = 'Sem conexão… tentando de novo.'; return; }
+  const primeira = ps.rodada === null, novaRodada = !primeira && e.rodada !== ps.rodada;
+  const trocou = novaRodada && ps.palavra && e.palavra && e.palavra !== ps.palavra;
+  if (primeira || novaRodada) ps.visto = primeira ? e.sorteios.length : 0;
+  const n = e.sorteios.length, ultima = e.sorteios[n - 1], novo = n > ps.visto;
+  const fora = !!e.palavra && e.sorteios.includes(e.palavra);
+  const minhaNova = e.palavra && (e.palavra !== ps.palavra);
+  // sons
+  if (novo) {
+    if (ultima === e.palavra) somDecepcao();
+    else if (e.palavra && !fora) somAnel();
+  }
+  if (e.status === 'fim' && ps.status && ps.status !== 'fim' && e.vencedor?.eu) { setTimeout(() => { somVitoria(); confete(); }, novo ? 700 : 0); }
+  ps.visto = n; ps.rodada = e.rodada; ps.status = e.status;
+  // minha palavra
+  $('psMinha').innerHTML = e.palavra ? placas(e.palavra, fora ? 'fora' : '', minhaNova) :
+    '<div class="vazio-palco">' + esc(!e.liberada ? 'Aguardando os papais liberarem o jogo.' : (e.erro || 'Você entra na próxima rodada!')) + '</div>';
+  ps.palavra = e.palavra || null;
+  // última sorteada
+  $('psUlt').innerHTML = ultima ? placas(ultima, ultima === e.palavra ? 'vermelho' : 'verde', novo) : '<div class="vazio-palco">Aguardando os papais sortearem…</div>';
+  // aviso
+  const av = $('psAviso');
+  if (e.status === 'fim' && e.vencedor) { av.className = 'aviso ouro'; av.textContent = e.vencedor.eu ? 'Você venceu! Procure os papais para pegar seu prêmio!' : 'Fim de jogo! Venceu: ' + e.vencedor.nome; }
+  else if (trocou) { av.className = 'aviso ouro'; av.textContent = 'Palavras embaralhadas! Esta é a sua nova palavra.'; }
+  else if (novaRodada) { av.className = 'aviso ouro'; av.textContent = 'Nova rodada! Sua palavra continua a mesma.'; }
+  else if (fora) { av.className = 'aviso vermelho'; av.textContent = ultima === e.palavra ? 'Que pena! Saiu a sua palavra.' : 'Sua palavra já saiu. Torça pelos outros!'; }
+  else if (ultima && e.palavra) { av.className = 'aviso verde'; av.textContent = 'Ufa! Não foi a sua!'; }
+  else { av.className = 'aviso'; av.textContent = e.palavra ? 'Guarde segredo da sua palavra!' : ''; }
+  $('psConta').hidden = !e.jogadores;
+  $('psConta').textContent = e.ativos + (e.ativos === 1 ? ' pessoa ainda no jogo' : ' pessoas ainda no jogo') + ' (de ' + e.jogadores + ')';
+  $('psSaidas').innerHTML = e.sorteios.slice(0, -1).reverse().map(w => '<i>' + esc(w) + '</i>').join('');
+}
 
 // ADMIN
 let senha = lerS('cha-adm'), painel = null, criando = false;
@@ -579,6 +717,7 @@ async function acao(fn, args) {
 }
 document.querySelector('.abas').addEventListener('click', e => {
   const c = e.target.closest('[data-p]'); if (!c) return;
+  if (c.dataset.p === 'pPS') carregarPS();
   document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
 });
@@ -637,6 +776,60 @@ function apurar() {
     grupo('Mais perto (só para curiosidade)', perto, '', 'Nenhuma aposta registrada.') +
     '<p class="nota" style="padding:0 4px">"Mais perto" soma a diferença de altura e de peso, valendo 1 cm o mesmo que 100 g. Não dá prêmio.</p>';
 }
+// PALAVRA SECRETA — papais
+let psAdm = null, sorteando = false;
+async function carregarPS() {
+  try { const r = await rpc('cha_admin_ps', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); psAdm = r; desenharPS(); }
+  catch (err) { $('ePS').textContent = err.message; }
+}
+function desenharPS(anima) {
+  const r = psAdm, ativos = r.jogadores.filter(j => !j.sorteio), ult = r.sorteios[r.sorteios.length - 1];
+  $('aPSlib').hidden = r.liberada;
+  $('aPSstatus').textContent = r.status === 'fim' ? 'Fim de jogo' : r.status === 'em_jogo' ? 'Sorteio em andamento · rodada ' + r.rodada : 'Recebendo palavras · rodada ' + r.rodada;
+  $('aPSativos').textContent = ativos.length; $('aPSjog').textContent = r.jogadores.length;
+  if (!sorteando) {
+    $('aPSult').innerHTML = ult ? placas(ult.palavra, 'vermelho', anima) : '<div class="vazio-palco">Nenhuma ainda</div>';
+    const q = $('aPSquem');
+    if (r.status === 'fim' && ativos[0]) { q.className = 'aviso ouro'; q.textContent = 'Venceu: ' + ativos[0].nome + ' (' + ativos[0].palavra + ')'; }
+    else if (ult) { q.className = 'aviso vermelho'; q.textContent = 'Saiu: ' + (ult.nome || 'ninguém'); }
+    else { q.className = 'aviso'; q.textContent = r.status === 'aberto' ? 'Ao sortear a primeira palavra, ninguém mais pega palavra nesta rodada.' : ''; }
+  }
+  $('bSortear').disabled = sorteando || r.status === 'fim' || ativos.length < 2;
+  $('bSortear').textContent = r.status === 'fim' ? 'Jogo encerrado' : ativos.length < 2 ? 'Precisa de 2 pessoas' : 'Sortear palavra';
+  const fora = r.jogadores.filter(j => j.sorteio).sort((a, b) => b.sorteio - a.sorteio);
+  $('aPSlista').innerHTML = r.jogadores.length ? ativos.concat(fora).map(j => '<div class="linha' + (j.sorteio ? ' fora' : '') + '"><div class="quem"><b>' + esc(j.nome) + '</b><small>' + (j.sorteio ? 'saiu no ' + j.sorteio + 'º sorteio' : 'ainda no jogo') + '</small></div><div class="med">' + esc(j.palavra) + '</div></div>').join('') : '<p class="vazio">Ninguém pegou palavra ainda.</p>';
+}
+$('bSortear').addEventListener('click', async () => {
+  if (sorteando || !psAdm) return;
+  sorteando = true; $('bSortear').disabled = true; $('ePS').textContent = ''; audio();
+  const pool = psAdm.jogadores.filter(j => !j.sorteio).map(j => j.palavra);
+  const pedido = rpc('cha_admin_ps_sortear', {p_senha: senha});
+  const fim = Date.now() + 1800; let k = 0;
+  $('aPSquem').className = 'aviso'; $('aPSquem').textContent = 'Sorteando…';
+  while (Date.now() < fim) {
+    $('aPSult').innerHTML = placas(pool[k++ % pool.length] || '…', '');
+    if (ac) nota(ac.currentTime + .005, 900 + (k % 3) * 200, .04, 'square', .05);
+    await new Promise(r => setTimeout(r, 90 + (k * 6)));
+  }
+  try {
+    const r = await pedido; if (!r.ok) throw new Error(r.erro);
+    somAnel();
+    sorteando = false; await carregarPS(); desenharPS(true);
+    if (psAdm.status === 'fim') setTimeout(() => { somVitoria(); confete(); }, 600);
+  } catch (err) { sorteando = false; $('ePS').textContent = err.message; desenharPS(); }
+});
+async function recomecar(btn, emb) {
+  if (btn.dataset.conf !== '1') { btn.dataset.conf = '1'; const t = btn.textContent; btn.textContent = 'Toque de novo para confirmar'; setTimeout(() => { btn.dataset.conf = ''; btn.textContent = t; }, 3500); return; }
+  btn.dataset.conf = '';
+  try { const r = await rpc('cha_admin_ps_recomecar', {p_senha: senha, p_embaralhar: emb}); if (!r.ok) throw new Error(r.erro);
+    $('oPS').textContent = emb ? 'Jogo recomeçado com palavras embaralhadas.' : 'Jogo recomeçado com as mesmas palavras.'; await carregarPS(); }
+  catch (err) { $('ePS').textContent = err.message; }
+}
+$('bRecSem').addEventListener('click', e => { const b = e.currentTarget; b.textContent.startsWith('Toque') || (b.dataset.t = b.textContent); recomecar(b, false).then(() => { if (b.dataset.t && !b.dataset.conf) b.textContent = b.dataset.t; }); });
+$('bRecEmb').addEventListener('click', e => { const b = e.currentTarget; b.textContent.startsWith('Toque') || (b.dataset.t = b.textContent); recomecar(b, true).then(() => { if (b.dataset.t && !b.dataset.conf) b.textContent = b.dataset.t; }); });
+$('bPSlib').addEventListener('click', async () => { try { await acao('cha_admin_brincadeira', {p_id: 'palavra-secreta', p_liberada: true}); await carregarPS(); } catch (err) { $('ePS').textContent = err.message; } });
+setInterval(() => { if (senha && !sorteando && $('pPS').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible') carregarPS(); }, 4000);
+
 $('fTroca').addEventListener('submit', async e => {
   e.preventDefault(); $('eTroca').textContent = ''; $('oTroca').textContent = '';
   const n = $('tNova').value;
