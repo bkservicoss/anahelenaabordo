@@ -41,6 +41,8 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 ## 2. Brincadeiras
 
+Cada jogo (BET da Helena, Palavra Secreta, Show do Bebezão, Mímica e Batata-Quente) tem um botão **?** no canto de cima que abre o tutorial com as regras em passos curtos. Na **primeira vez** que a pessoa abre cada jogo, o tutorial aparece sozinho (o aparelho lembra que já mostrou).
+
 Na tela inicial, o convidado vê duas seções: **Para a Ana Helena** (BET da Helena e Mensagem de Carinho, que são funcionalidades sempre disponíveis) e **Brincadeiras** (Palavra Secreta, Show do Bebezão, Jogo da Mímica e as próximas, liberadas pelos papais).
 
 | Brincadeira | Como funciona | Liberação |

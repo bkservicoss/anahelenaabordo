@@ -151,7 +151,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 .letreiro{text-align:center;padding:6px 0 12px}
 .letreiro h2{font-family:"Dancing Script",cursive;font-size:clamp(40px,12vw,54px);color:#ffd77a;text-shadow:0 3px 0 #8a4f00,0 0 18px rgba(255,215,122,.6)}
 .letreiro p{margin:2px 0 0;font-size:14px;color:#ffe3ea}
-.luzes{display:flex;justify-content:space-between;padding:0 58px 10px 6px}
+.luzes{display:flex;justify-content:space-between;padding:0 58px 10px 58px}
 .luzes i{width:10px;height:10px;border-radius:50%;background:#ffd77a;box-shadow:0 0 8px #ffd77a;animation:pisca 1s infinite}
 .luzes i:nth-child(even){animation-delay:.5s}
 @keyframes pisca{50%{opacity:.25}}
@@ -166,6 +166,13 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 .girar{background:linear-gradient(#ffd77a,#e3a93b);color:#5e1427;box-shadow:0 6px 0 #8a4f00;font-size:22px;font-weight:700;min-height:62px}
 .girar:active{box-shadow:0 2px 0 #8a4f00}
 .maquina .erro{color:#ffe08a;text-align:center}
+.ajuda{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:2px solid #ffd77a;background:rgba(0,0,0,.25);color:#ffd77a;font:inherit;font-size:22px;font-weight:700;cursor:pointer;z-index:2}
+.palco>.ajuda,.show>.ajuda,.mimica>.ajuda,.bq>.ajuda{position:absolute}
+.tut{max-width:420px;text-align:left}
+.tut h3{font-family:"Dancing Script",cursive;font-size:36px;color:var(--vinho);text-align:center}
+.tut ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
+.tut li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;text-align:left}
+.tut li::before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--vinho);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .som{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid #ffd77a;background:rgba(94,20,39,.55);color:#ffd77a;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 .som svg{width:22px;height:22px}
 .som .off{display:none}.som[aria-pressed=false] .on{display:none}.som[aria-pressed=false] .off{display:block}
@@ -187,6 +194,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 </style>
 <section class="tela" id="v-fortune">
   <div class="maquina">
+    <button class="ajuda" data-tut="bet" aria-label="Como jogar">?</button>
     <button class="som" id="bSom" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="letreiro"><h2>BET da Helena</h2><p id="saudacao">Gire e aposte na chegada da Ana Helena!</p></div>
@@ -363,6 +371,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 </style>
 <section class="tela" id="v-sb">
   <div class="show">
+    <button class="ajuda" data-tut="sb" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <h2>Show do Bebezão</h2>
     <p class="sub" id="sbTopo"></p>
@@ -418,6 +427,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 </style>
 <section class="tela" id="v-mm">
   <div class="mimica">
+    <button class="ajuda" data-tut="mm" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <h2>Jogo da Mímica</h2>
     <p class="sub" id="mmSub">Duplas, roleta de temas e 60 segundos!</p>
@@ -453,6 +463,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 </style>
 <section class="tela" id="v-bq">
   <div class="bq">
+    <button class="ajuda" data-tut="bq" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <h2>Batata-Quente</h2>
     <p class="sub" id="bqSub">Passe a batata antes que ela esquente!</p>
@@ -487,6 +498,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 </style>
 <section class="tela" id="v-palavra">
   <div class="palco">
+    <button class="ajuda" data-tut="ps" aria-label="Como jogar">?</button>
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <h2>Palavra Secreta</h2>
     <p class="sub">Torça para a sua palavra não sair!</p>
@@ -684,6 +696,9 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 <p style="text-align:center;margin:28px 0 0"><a href="#papais" id="lnkAdm" style="color:#b88a94;font-size:13px">Área dos Papais</a></p>
 </main>
 
+<div class="dialogo" id="dTut" role="dialog" aria-modal="true" aria-labelledby="tutT">
+  <div class="cartao tut"><h3 id="tutT"></h3><ol id="tutPassos"></ol><button class="btn" id="bTutOk">Entendi, bora jogar!</button></div>
+</div>
 <div class="confete" id="confete"></div>
 
 <script>
@@ -726,6 +741,8 @@ function mostrar(v) {
   if (v !== 'mm') { clearTimeout(mm.timer); mm.timer = null; }
   if (v !== 'bq') { clearTimeout(bq.timer); bq.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
+  const tk = TUT_TELA[v];
+  if (tk && !ler('cha-tut-' + tk) && !(v === 'fortune' && estado?.palpite)) setTimeout(() => { if ($('v-' + v).classList.contains('on')) abrirTutorial(tk); }, 400);
   window.scrollTo(0, 0);
 }
 
@@ -823,6 +840,50 @@ function somDecepcao() {
   }, t0);
 }
 function somErro() { if (!audio()) return; const t = ac.currentTime + .02; nota(t, 330, .2, 'triangle', .18); nota(t + .2, 247, .35, 'triangle', .18); }
+
+// tutoriais
+const TUT = {
+  bet: ['Como funciona a BET da Helena', [
+    'Digite a altura (em cm) e o peso (em kg) que você acha que a Ana Helena vai ter ao nascer.',
+    'Confira, confirme e gire a máquina. Cada pessoa aposta uma vez só e não dá para mudar depois.',
+    'Quando ela nascer, os papais conferem as apostas.',
+    'Ganha o brinde quem acertar a altura e o peso exatos, os dois juntos.']],
+  ps: ['Como jogar a Palavra Secreta', [
+    'Ao entrar, você recebe uma palavra secreta só sua. Ninguém mais tem a mesma. Guarde segredo!',
+    'Os papais sorteiam as palavras, uma de cada vez, e todos veem na hora.',
+    'Verde com som de anel: não foi a sua, você continua. Vermelho: saiu a sua e você está fora.',
+    'Ganha quem tiver a última palavra que não foi sorteada.',
+    'Depois do primeiro sorteio, ninguém mais entra na rodada.']],
+  sb: ['Como jogar o Show do Bebezão', [
+    'São 20 afirmações de verdadeiro ou falso, lidas em voz alta pelos papais.',
+    'Toque em Verdadeiro ou Falso. Dá para trocar enquanto a pergunta estiver aberta.',
+    'Quando os papais soltam a resposta, sua escolha trava e aparece se você acertou.',
+    'Pergunta sem resposta conta como erro.',
+    'Vence quem acertar mais. Empate: maior sequência de acertos; depois, quem errou pela primeira vez mais tarde.']],
+  mm: ['Como jogar a Mímica', [
+    'Os papais montam as duplas e chamam uma de cada vez, escolhendo quem faz a mímica.',
+    'Quem faz a mímica gira a roleta de temas no próprio celular.',
+    'Os papais soltam os 60 segundos. Só o celular de quem faz a mímica mostra a palavra.',
+    'Nada de falar! Só gestos. O parceiro adivinha, e os papais marcam Acertou ou Pulou.',
+    'Vence a dupla com mais acertos.']],
+  bq: ['Como jogar a Batata-Quente', [
+    'Toque em Participar antes da primeira rodada começar.',
+    'A batata cai com alguém sorteado, junto com uma prenda que todos veem.',
+    'Cumpriu a prenda? A batata vai para outra pessoa. Não cumpriu? Você está fora. Quem decide são os papais.',
+    'A batata esquenta sem parar. Quando fica toda vermelha, estoura, e quem estiver com ela sai do jogo.',
+    'Ganha quem sobrar por último.']]
+};
+function abrirTutorial(k) {
+  const t = TUT[k]; if (!t) return;
+  $('tutT').textContent = t[0];
+  $('tutPassos').innerHTML = t[1].map(x => '<li><span>' + esc(x) + '</span></li>').join('');
+  $('dTut').classList.add('on'); $('bTutOk').focus();
+  gravar('cha-tut-' + k, true);
+}
+$('bTutOk').addEventListener('click', () => $('dTut').classList.remove('on'));
+$('dTut').addEventListener('click', e => { if (e.target === $('dTut')) $('dTut').classList.remove('on'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-tut]'); if (b) abrirTutorial(b.dataset.tut); });
+const TUT_TELA = {fortune: 'bet', palavra: 'ps', sb: 'sb', mm: 'mm', bq: 'bq'};
 
 // rolos
 const SIMB = ['ursa','balao','coracao','mamadeira','estrela','sapatinho'];
