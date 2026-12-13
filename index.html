@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -197,7 +197,8 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
       <h3>Aposta registrada!</h3>
       <div class="medidas"><div><span id="fAltura">—</span><small>altura</small></div><div><span id="fPeso">—</span><small>peso</small></div></div>
       <p>Agora é torcer! Quando a Ana Helena nascer, os papais vão conferir quem acertou.</p>
-      <button class="btn girar" id="bVerOutras" style="font-size:18px">Ver as brincadeiras</button>
+      <button class="btn girar" id="bIrMsg" style="font-size:18px">Deixar uma mensagem de carinho</button>
+      <button class="btn sec" id="bVerOutras" style="font-size:18px;background:transparent;color:#ffe3ea;border-color:#ffe3ea">Ver as brincadeiras</button>
     </div>
   </div>
 
@@ -227,6 +228,59 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
   <h1 class="script ola" id="ola">Oi!</h1>
   <p style="margin:0">Estas são as brincadeiras do chá. Novas aparecem aqui quando os papais liberarem.</p>
   <div class="lista" id="lista"></div>
+</section>
+
+<!-- MENSAGEM DE CARINHO -->
+<style>
+.carinho{text-align:center;padding:4px 0 14px}
+.carinho svg{width:110px;height:110px}
+.carinho h1{font-size:clamp(38px,11vw,50px)}
+.carinho p{margin:6px auto 0;max-width:34ch}
+.recado{margin-top:14px}
+.recado h3{font-family:"Dancing Script",cursive;font-size:30px;color:var(--vinho);display:flex;align-items:center;gap:8px}
+.recado h3 svg{width:30px;height:30px;flex:none}
+.recado h3 label{font:inherit;color:inherit;margin:0}
+textarea{width:100%;min-height:140px;resize:vertical;font:inherit;font-size:17px;line-height:1.45;padding:12px 14px;border-radius:14px;border:2px solid #f0bccb;background:#fff;color:var(--tinta);outline:none;margin-top:8px}
+textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
+.conta-c{display:block;text-align:right;font-size:13px;color:#8a5a63;margin-top:4px}
+.conta-c.cheio{color:#b3261e;font-weight:600}
+.enviada{text-align:center}
+.enviada svg{width:84px;height:84px}
+.enviada h2{font-family:"Dancing Script",cursive;font-size:40px;color:var(--vinho);margin-top:6px}
+.msg{padding:14px 0;border-bottom:1px dashed #f0bccb}
+.msg:last-child{border-bottom:0}
+.msg b{display:block;color:var(--vinho2)}
+.msg small{color:#8a5a63}
+.msg p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg p em{display:block;font-style:normal;font-weight:600;font-size:13px;color:var(--vinho)}
+</style>
+<section class="tela" id="v-mensagem">
+  <div class="carinho">
+    <svg><use href="#coracao"/></svg>
+    <h1 class="script">Mensagem de Carinho</h1>
+    <p>Deixe um recadinho com amor. Os papais vão guardar cada palavra.</p>
+  </div>
+  <form class="cartao" id="fMsg" novalidate>
+    <div class="recado">
+      <h3><svg><use href="#ursa"/></svg><label for="mAna">Com Amor para Ana Helena</label></h3>
+      <textarea id="mAna" maxlength="500" placeholder="Escreva aqui para a Ana Helena…"></textarea>
+      <span class="conta-c" id="cAna">0/500</span>
+    </div>
+    <div class="recado">
+      <h3><svg><use href="#coracao"/></svg><label for="mPapais">Com Amor para os Papais</label></h3>
+      <textarea id="mPapais" maxlength="500" placeholder="Escreva aqui para os papais…"></textarea>
+      <span class="conta-c" id="cPapais">0/500</span>
+    </div>
+    <p class="erro" id="eMsg"></p>
+    <button class="btn" id="bMsg">Enviar com carinho</button>
+  </form>
+  <div class="cartao enviada" id="msgOk" hidden>
+    <svg><use href="#ursa"/></svg>
+    <h2>Mensagem enviada!</h2>
+    <p style="margin:6px 0 0">Obrigado pelo carinho. A Ana Helena e os papais vão guardar com muito amor.</p>
+    <button class="btn" id="bMsgVer">Ver as brincadeiras</button>
+    <button class="btn sec" id="bMsgEdita">Editar minha mensagem</button>
+  </div>
 </section>
 
 <!-- PALAVRA SECRETA -->
@@ -322,6 +376,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
     <div class="abas" role="tablist">
       <button class="chip on" data-p="pPalpites">Apostas</button>
       <button class="chip" data-p="pResultado">Resultado</button>
+      <button class="chip" data-p="pMsg">Mensagens</button>
       <button class="chip" data-p="pPS">Palavra Secreta</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
@@ -346,6 +401,12 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
         <button class="btn" id="bRes">Conferir quem acertou</button>
       </form>
       <div id="apuracao"></div>
+    </div>
+
+    <div class="painel" id="pMsg">
+      <div class="nums"><div><b id="nMsg">0</b><span>mensagens recebidas</span></div><div style="display:flex;align-items:center"><button class="btn sec" id="bCopiaMsg" style="margin:0;min-height:48px;font-size:16px">Copiar todas</button></div></div>
+      <p class="ok" id="oMsg" style="margin:0 0 8px"></p>
+      <div class="cartao"><div id="lMsg"><p class="vazio">Nenhuma mensagem ainda.</p></div></div>
     </div>
 
     <div class="painel" id="pPS">
@@ -432,7 +493,7 @@ const ps = {timer: null, rodada: null, visto: 0, status: null, palavra: null};
 let estado = null;
 function mostrar(v) {
   document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra'));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem'));
   if (v !== 'palavra') { clearInterval(ps.timer); ps.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
   window.scrollTo(0, 0);
@@ -597,11 +658,12 @@ $('dcSim').addEventListener('click', async () => {
   } catch (err) { parado(['coracao','ursa','balao']); somErro(); $('ePalpite').textContent = err.message; }
   $('bGirar').disabled = false; $('bGirar').textContent = 'Girar e apostar';
 });
+$('bIrMsg').addEventListener('click', () => abrirMensagem());
 $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 $('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 
 // lista de brincadeiras
-const ICONE = {'fortune-helena': 'estrela', 'palavra-secreta': 'coracao'};
+const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao'};
 function montarInicio() {
   $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
   $('lista').innerHTML = (estado?.brincadeiras || []).map(b => b.liberada
@@ -612,11 +674,43 @@ $('lista').addEventListener('click', e => {
   const b = e.target.closest('[data-b]'); if (!b) return;
   if (b.dataset.b === 'fortune-helena') { prepararFortune(); mostrar('fortune'); }
   if (b.dataset.b === 'palavra-secreta') abrirPalavra();
+  if (b.dataset.b === 'mensagem-carinho') abrirMensagem();
 });
 setInterval(async () => {
   if (!convidado || !$('v-inicio').classList.contains('on')) return;
   try { await carregar(); montarInicio(); } catch {}
 }, 15000);
+
+// MENSAGEM DE CARINHO — convidado
+function contar(t, c) { const n = $(t).value.length; $(c).textContent = n + '/500'; $(c).classList.toggle('cheio', n >= 500); }
+$('mAna').addEventListener('input', () => contar('mAna', 'cAna'));
+$('mPapais').addEventListener('input', () => contar('mPapais', 'cPapais'));
+async function abrirMensagem() {
+  $('eMsg').textContent = ''; $('fMsg').hidden = false; $('msgOk').hidden = true;
+  mostrar('mensagem');
+  try {
+    const m = await rpc('cha_msg_minha', {p_convidado: convidado.id});
+    if (m) { $('mAna').value = m.para_ana || ''; $('mPapais').value = m.para_papais || ''; $('bMsg').textContent = 'Salvar alterações'; }
+    else $('bMsg').textContent = 'Enviar com carinho';
+  } catch {}
+  contar('mAna', 'cAna'); contar('mPapais', 'cPapais');
+}
+$('fMsg').addEventListener('submit', async e => {
+  e.preventDefault(); $('eMsg').textContent = '';
+  const a = $('mAna').value.trim(), b = $('mPapais').value.trim();
+  if (!a && !b) return $('eMsg').textContent = 'Escreva pelo menos uma das mensagens.';
+  $('bMsg').disabled = true;
+  try {
+    const r = await rpc('cha_msg_salvar', {p_convidado: convidado.id, p_para_ana: a, p_para_papais: b});
+    if (!r.ok) throw new Error(r.erro);
+    if (audio()) { const t = ac.currentTime + .02; [784, 988, 1175, 1568].forEach((f, i) => nota(t + i * .12, f, .5, 'triangle', .14)); }
+    confete();
+    $('fMsg').hidden = true; $('msgOk').hidden = false; window.scrollTo(0, 0);
+  } catch (err) { $('eMsg').textContent = err.message; }
+  $('bMsg').disabled = false;
+});
+$('bMsgVer').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
+$('bMsgEdita').addEventListener('click', () => { $('fMsg').hidden = false; $('msgOk').hidden = true; $('bMsg').textContent = 'Salvar alterações'; });
 
 // PALAVRA SECRETA — convidado
 function placas(w, cls, anima) {
@@ -718,6 +812,7 @@ async function acao(fn, args) {
 document.querySelector('.abas').addEventListener('click', e => {
   const c = e.target.closest('[data-p]'); if (!c) return;
   if (c.dataset.p === 'pPS') carregarPS();
+  if (c.dataset.p === 'pMsg') carregarMsgs();
   document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
 });
@@ -776,6 +871,25 @@ function apurar() {
     grupo('Mais perto (só para curiosidade)', perto, '', 'Nenhuma aposta registrada.') +
     '<p class="nota" style="padding:0 4px">"Mais perto" soma a diferença de altura e de peso, valendo 1 cm o mesmo que 100 g. Não dá prêmio.</p>';
 }
+// MENSAGENS — papais
+let msgs = [];
+async function carregarMsgs() {
+  try { const r = await rpc('cha_admin_mensagens', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); msgs = r.mensagens; }
+  catch (err) { $('oMsg').textContent = ''; $('lMsg').innerHTML = '<p class="erro">' + esc(err.message) + '</p>'; return; }
+  $('nMsg').textContent = msgs.length;
+  const quando = d => new Date(d).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+  $('lMsg').innerHTML = msgs.length ? msgs.map(m => '<div class="msg"><b>' + esc(m.nome) + '</b><small>' + quando(m.atualizado_em) + '</small>' +
+    (m.para_ana ? '<p><em>Com Amor para Ana Helena</em>' + esc(m.para_ana) + '</p>' : '') +
+    (m.para_papais ? '<p><em>Com Amor para os Papais</em>' + esc(m.para_papais) + '</p>' : '') + '</div>').join('') : '<p class="vazio">Nenhuma mensagem ainda.</p>';
+}
+$('bCopiaMsg').addEventListener('click', async () => {
+  const txt = 'Mensagens de Carinho — Chá da Ana Helena\n\n' + msgs.slice().reverse().map(m => m.nome +
+    (m.para_ana ? '\nCom Amor para Ana Helena: ' + m.para_ana : '') + (m.para_papais ? '\nCom Amor para os Papais: ' + m.para_papais : '')).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); $('oMsg').textContent = 'Copiado! Cole no WhatsApp, num documento ou onde quiser guardar.'; }
+  catch { $('oMsg').textContent = 'Não consegui copiar neste aparelho.'; }
+});
+setInterval(() => { if (senha && $('pMsg').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible') carregarMsgs(); }, 20000);
+
 // PALAVRA SECRETA — papais
 let psAdm = null, sorteando = false;
 async function carregarPS() {
