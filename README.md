@@ -83,6 +83,7 @@ No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracte
 | Temas já usados | Podem voltar para outras duplas, mas com **chance menor** |
 | Palavras | Não se repetem até as 50 do tema saírem; depois voltam em ordem embaralhada. Palavras puladas contam como usadas |
 | Recomeçar | Zera o placar (nova partida); as palavras já usadas continuam no fim da fila |
+| Modo teste | Chave na montagem das duplas que permite repetir pessoas (a mesma pessoa em várias duplas ou duas vezes na mesma dupla). Serve para testar com poucos celulares; **desligar antes da festa** |
 
 ## 4. Estado do projeto
 
@@ -120,7 +121,7 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_sb_estado(convidado)` / `cha_sb_responder(convidado, ordem, V/F)` | Show do Bebezão: estado da rodada e resposta do convidado (só aceita enquanto a pergunta está aberta) |
 | `cha_admin_sb(senha)`, `cha_admin_sb_avancar(senha, acao)`, `cha_admin_sb_editar(senha, ordem, texto, correta, explicacao)` | Show do Bebezão: painel, avançar o jogo (`soltar_pergunta`, `soltar_resposta`, `encerrar`, `recomecar`) e editar perguntas |
 | `cha_mm_estado(convidado)` / `cha_mm_girar(convidado)` | Mímica: estado da rodada (a palavra só vai para quem faz a mímica) e giro da roleta (só quem faz a mímica) |
-| `cha_admin_mm(senha)`, `cha_admin_mm_duplas(senha, duplas)`, `cha_admin_mm_acao(senha, acao, dupla, mimico)` | Mímica: painel, montagem das duplas e ações (`comecar`, `editar_duplas`, `chamar`, `cancelar`, `iniciar`, `acertou`, `pulou`, `parar`, `proxima`, `encerrar`, `reabrir`, `recomecar`) |
+| `cha_admin_mm(senha)`, `cha_admin_mm_duplas(senha, duplas)`, `cha_admin_mm_teste(senha, permite)`, `cha_admin_mm_acao(senha, acao, dupla, mimico)` | Mímica: painel, montagem das duplas e ações (`comecar`, `editar_duplas`, `chamar`, `cancelar`, `iniciar`, `acertou`, `pulou`, `parar`, `proxima`, `encerrar`, `reabrir`, `recomecar`) |
 | `cha_ps_estado(convidado)` / `cha_ps_pegar(convidado)` | Palavra Secreta: estado do jogo para o convidado e entrega de uma palavra livre |
 | `cha_admin_ps(senha)`, `cha_admin_ps_sortear(senha)`, `cha_admin_ps_recomecar(senha, embaralhar)` | Palavra Secreta: visão, sorteio e recomeço pelos papais |
 | `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações dos papais |
@@ -177,6 +178,7 @@ anahelenaabordo/
 - [ ] Liberar o Show do Bebezão na hora do jogo (Área dos Papais → Show do Bebezão)
 - [ ] Liberar o Palavra Secreta na hora do jogo (Área dos Papais → Palavra Secreta)
 - [x] Jogo da Mímica
+- [ ] Desligar o modo teste da Mímica e recomeçar o jogo antes da festa
 - [ ] Liberar a Mímica e montar as duplas na hora do jogo (Área dos Papais → Mímica)
 - [ ] Criar as próximas brincadeiras
 

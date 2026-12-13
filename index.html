@@ -364,6 +364,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 <style>
 .mimica{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 0%,#a23ad6 0%,#5b1683 50%,#2c0745 100%);box-shadow:inset 0 0 0 4px #ffcf3f,inset 0 0 0 8px #2c0745,0 14px 30px rgba(44,7,69,.45)}
 .mimica>*{position:relative}.mimica>.som{position:absolute}
+.mimica .cartao{color:var(--tinta)}
 .mimica h2{font-weight:700;font-size:clamp(32px,9.5vw,44px);line-height:1;padding:0 44px;color:#ffcf3f;text-shadow:0 3px 0 #5b1683,0 0 16px rgba(255,207,63,.5)}
 .mimica .sub{margin:8px 0 0;font-size:15px;color:#ecd3ff}
 .vez{margin:14px auto 0;max-width:30ch;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
@@ -1288,7 +1289,7 @@ async function carregarMM() {
 function desenharMMadm(ant) {
   const e = mmA.e, r = e.rodada, box = $('aMM');
   $('aMMplacar').innerHTML = e.duplas.length ? e.placar.map((d, i) => '<div class="rank p' + (i + 1) + '"><span class="pos">' + (i + 1) + '</span><div class="quem"><b>' + esc(d.nome) + '</b><small>' + d.rodadas + (d.rodadas === 1 ? ' rodada' : ' rodadas') + '</small></div><span class="pts">' + d.acertos + '</span></div>').join('') : '<p class="vazio">Monte as duplas para começar.</p>';
-  const chave = [e.liberada, e.status, r?.id, r?.tema, r?.encerrada, r?.acertos, r?.pulos, e.palavra, e.duplas.length, e.convidados.length, e.tem_rodadas].join('|');
+  const chave = [e.liberada, e.status, r?.id, r?.tema, r?.encerrada, r?.acertos, r?.pulos, e.palavra, e.duplas.length, e.convidados.length, e.tem_rodadas, e.permite_repetidas].join('|');
   if (chave === mmA.chave) return; mmA.chave = chave;
   let h = '<h2 style="font-size:34px">Mímica</h2>';
   if (!e.liberada) h += '<p class="sub">Os convidados ainda não veem este jogo.</p><button class="btn girar" data-mm="liberar" style="font-size:18px">Liberar para os convidados</button>';
@@ -1296,11 +1297,12 @@ function desenharMMadm(ant) {
     if (!mmA.rascunho) mmA.rascunho = e.duplas.length ? e.duplas.map(d => [d.membros[0].id, d.membros[1].id]) : [['', ''], ['', ''], ['', ''], ['', '']];
     const opts = sel => '<option value="">Escolha…</option>' + e.convidados.map(c => '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.nome) + '</option>').join('');
     h += '<p class="sub">Monte de 4 a 8 duplas com os convidados cadastrados.</p><div class="cartao" style="margin-top:12px;text-align:left">' +
+      '<div class="troca" style="padding-top:0"><div><b>Modo teste</b><small>Permite repetir pessoas nas duplas. Desligue antes da festa.</small></div><button class="sw" role="switch" aria-label="Modo teste" aria-checked="' + !!e.permite_repetidas + '" data-mm="teste"></button></div>' +
       mmA.rascunho.map((d, i) => '<div class="dupla-ed"><b>' + (i + 1) + '</b><select data-d="' + i + '" data-m="0" aria-label="Dupla ' + (i + 1) + ', pessoa 1">' + opts(d[0]) + '</select><select data-d="' + i + '" data-m="1" aria-label="Dupla ' + (i + 1) + ', pessoa 2">' + opts(d[1]) + '</select></div>').join('') +
       '<div class="duo" style="margin-top:10px"><button class="btn sec" data-mm="menos" style="margin:0"' + (mmA.rascunho.length <= 4 ? ' disabled' : '') + '>− Dupla</button><button class="btn sec" data-mm="mais" style="margin:0"' + (mmA.rascunho.length >= 8 ? ' disabled' : '') + '>+ Dupla</button></div>' +
       '<button class="btn" data-mm="salvar">Salvar duplas e começar</button></div>';
   } else if (e.status === 'pronto') {
-    h += '<p class="sub">Escolha a dupla e quem vai fazer a mímica.</p><div class="cartao" style="margin-top:12px;text-align:left">' + e.duplas.map(d => {
+    h += (e.permite_repetidas ? '<p class="sub" style="color:#ffcf3f;font-weight:700">Modo teste ligado: pessoas repetidas permitidas</p>' : '') + '<p class="sub">Escolha a dupla e quem vai fazer a mímica.</p><div class="cartao" style="margin-top:12px;text-align:left">' + e.duplas.map(d => {
       const pl = e.placar.find(p => p.id === d.id) || {acertos: 0, rodadas: 0};
       return '<div class="chamar"><b>' + esc(d.membros[0].nome) + ' & ' + esc(d.membros[1].nome) + '</b><small>' + pl.acertos + ' acertos · ' + (pl.rodadas ? pl.rodadas + (pl.rodadas === 1 ? ' rodada jogada' : ' rodadas jogadas') : 'ainda não jogou') + '</small><div class="duo">' +
         d.membros.map(m => '<button class="btn sec" data-mm="chamar" data-dupla="' + d.id + '" data-mimico="' + esc(m.id) + '">Mímica: ' + esc(m.nome.split(' ')[0]) + '</button>').join('') + '</div></div>'; }).join('') + '</div>' +
@@ -1350,6 +1352,7 @@ $('aMM').addEventListener('click', async ev => {
   try {
     let x;
     if (a === 'liberar') x = await rpc('cha_admin_brincadeira', {p_senha: senha, p_id: 'jogo-mimica', p_liberada: true});
+    else if (a === 'teste') x = await rpc('cha_admin_mm_teste', {p_senha: senha, p_permite: b.getAttribute('aria-checked') !== 'true'});
     else if (a === 'salvar') {
       x = await rpc('cha_admin_mm_duplas', {p_senha: senha, p_duplas: mmA.rascunho});
       if (x.ok) x = await rpc('cha_admin_mm_acao', {p_senha: senha, p_acao: 'comecar'});
