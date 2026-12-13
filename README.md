@@ -46,6 +46,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 | **Fortune Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena, confirma e gira. Cada pessoa aposta uma vez. Tem som de roleta gerado no navegador (alavanca, tec-tec que desacelera, batida de cada rolo parando e musiquinha de prêmio) e botão para ligar/desligar o som, que fica lembrado no aparelho. | Sempre liberada |
 | **Mensagem de Carinho** | Dois campos de até 500 caracteres cada: "Com Amor para Ana Helena" e "Com Amor para os Papais" (pelo menos um preenchido). O convite aparece logo depois da aposta no Fortune Helena e também fica na lista de brincadeiras. A pessoa pode voltar e editar a mensagem dela. | Sempre liberada |
 | **Palavra Secreta** | Ao abrir o jogo, o convidado recebe uma palavra única da lista de 100 (maternidade, menina, chá de bebê e recém-nascido); ninguém repete palavra. Os papais sorteiam **só entre as palavras que estão com alguém** e ainda não saíram, então cada sorteio elimina uma pessoa. Ganha a última pessoa cuja palavra não saiu. No celular, a palavra aparece em placas iluminadas (visual de programa de auditório); a cada sorteio, a palavra sorteada aparece em **verde com som de anel** se não for a da pessoa, ou em **vermelho com som de decepção** se for. Atualiza a cada 3 s. | Pelos papais |
+| **Verdadeiro ou Falso** | Dois modos, liberados separadamente: **fácil** (12 afirmações sobre os papais e a gravidez) e **difícil** (8 curiosidades sobre bebês, com explicação depois de cada resposta). Uma pergunta por vez, sem trocar a resposta; tela verde com som de anel ao acertar e vermelha com som de erro ao errar; placar e revisão no final. O gabarito fica só no banco e só aparece depois que a pessoa responde. | Pelos papais |
 | Próximas | Entram na tabela `cha_brincadeiras` e aparecem com cadeado até os papais liberarem. | Pelos papais |
 
 Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é guardada em milímetros e o peso em gramas, então a comparação é exata (48,5 cm = 485 mm; 3,250 kg = 3250 g).
@@ -63,6 +64,7 @@ São **no máximo dois admins: o papai e a mamãe**, cada um com a própria senh
 | Apostas | Total de cadastrados e de apostas, busca por nome ou telefone, exclusão (toque duas vezes no ×) |
 | Resultado | Digitar altura e peso de nascimento e ver: **acertaram os dois (ganham)**, acertaram a altura, acertaram o peso e os mais perto (só curiosidade) |
 | Mensagens | Todas as mensagens com nome, data e os dois recados; botão **Copiar todas** para guardar de lembrança (cola no WhatsApp ou num documento) |
+| Verdadeiro ou Falso | Liga/desliga cada modo e mostra a classificação (quem respondeu tudo, mais acertos e, no empate, menor tempo) e os acertos por pergunta |
 | Palavra Secreta | Sortear (com animação e som), ver quem tem cada palavra com nome e palavra riscados quando saem, quantos ainda estão no jogo e o vencedor; recomeçar **com as mesmas palavras** ou **embaralhando as palavras** de todos (confirmação com dois toques). O primeiro sorteio fecha a entrada de novas pessoas na rodada. |
 | Brincadeiras | Liberar ou bloquear cada brincadeira |
 | Ajustes | Abrir ou encerrar as apostas do Fortune, **adicionar a mamãe** (só o papai vê; também serve para criar uma senha nova se ela esquecer), trocar a própria senha, sair |
@@ -102,6 +104,8 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_admin_senha_mamae(senha, senha_mamae)` | Papai cria ou redefine a senha da mamãe |
 | `cha_msg_minha(convidado)` / `cha_msg_salvar(convidado, para_ana, para_papais)` | Mensagem de Carinho: ler e salvar (cria ou edita) a mensagem do convidado |
 | `cha_admin_mensagens(senha)` | Todas as mensagens para os papais |
+| `cha_vf_jogo(convidado, modo)` / `cha_vf_responder(convidado, pergunta, resposta)` | Verdadeiro ou Falso: perguntas (sem gabarito) e registro da resposta, que não pode ser trocada |
+| `cha_admin_vf(senha)` | Verdadeiro ou Falso: classificação e acertos por pergunta dos dois modos |
 | `cha_ps_estado(convidado)` / `cha_ps_pegar(convidado)` | Palavra Secreta: estado do jogo para o convidado e entrega de uma palavra livre |
 | `cha_admin_ps(senha)`, `cha_admin_ps_sortear(senha)`, `cha_admin_ps_recomecar(senha, embaralhar)` | Palavra Secreta: visão, sorteio e recomeço pelos papais |
 | `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações dos papais |
@@ -112,6 +116,8 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_palpites` | Aposta do Fortune Helena por convidado |
 | `cha_brincadeiras` | Lista de brincadeiras e se estão liberadas |
 | `cha_mensagens` | Mensagem de Carinho de cada convidado (para a Ana Helena e para os papais, até 500 caracteres cada) |
+| `cha_vf_perguntas` | As 20 afirmações (modo, texto, resposta e explicação) |
+| `cha_vf_respostas` | Resposta de cada convidado por pergunta |
 | `cha_ps_palavras` | As 100 palavras do Palavra Secreta |
 | `cha_ps_atribuicoes` | Palavra de cada convidado (única por pessoa e por palavra) |
 | `cha_ps_sorteios` | Palavras sorteadas na rodada, em ordem |
@@ -146,6 +152,7 @@ anahelenaabordo/
 - [ ] Dar acesso à mamãe (Área dos Papais → Ajustes)
 - [x] Mensagem de Carinho
 - [x] Palavra Secreta
+- [x] Verdadeiro ou Falso (fácil e difícil)
 - [ ] Liberar o Palavra Secreta na hora do jogo (Área dos Papais → Palavra Secreta)
 - [ ] Criar as próximas brincadeiras
 

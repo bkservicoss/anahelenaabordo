@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Verdadeiro ou Falso (modos fácil e difícil, com classificação) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -26,6 +26,7 @@
 <style>
 :root{--rosa:#f7d3dc;--rosa2:#fbe7ec;--rosa3:#e9a3b4;--vinho:#b63a58;--vinho2:#8e2541;--urso:#b9774a;--urso2:#8a5230;--ouro:#e3a93b;--ouro2:#b47a12;--tinta:#4a2a30;--branco:#fffafb;--verde:#3d8b5a}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{font:16px/1.5 Fredoka,system-ui,sans-serif;color:var(--tinta);background:var(--rosa2);background-image:linear-gradient(90deg,rgba(233,163,180,.18) 50%,transparent 50%),linear-gradient(rgba(233,163,180,.18) 50%,transparent 50%);background-size:28px 28px;min-height:100vh;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 h1,h2,h3{margin:0;line-height:1.05}
@@ -283,6 +284,62 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
   </div>
 </section>
 
+<!-- VERDADEIRO OU FALSO -->
+<style>
+.quiz{position:relative;border-radius:30px;padding:18px 16px 22px;color:#fff;background:linear-gradient(160deg,#c9485f,#7a1d39);box-shadow:inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #7a1d39,0 14px 30px rgba(122,29,57,.35)}
+.quiz>.som{position:absolute}
+.quiz h2{font-family:"Dancing Script",cursive;font-size:clamp(34px,10vw,44px);color:#ffd77a;text-align:center;padding:0 44px;text-shadow:0 3px 0 #6e1430}
+.modo{display:block;text-align:center;font-size:14px;color:#ffe3ea;margin-top:2px}
+.prog{height:10px;border-radius:99px;background:rgba(0,0,0,.25);margin:14px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd77a,#f2b94a);border-radius:99px;transition:width .4s}
+.num{font-size:14px;color:#ffe3ea;text-align:center}
+.afirma{background:#fff;color:var(--tinta);border-radius:22px;padding:22px 18px;margin-top:12px;text-align:center;font-size:clamp(20px,5.6vw,24px);font-weight:600;line-height:1.3;min-height:150px;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:background .25s,color .25s}
+.afirma.certo{background:#2fbf63;color:#fff}.afirma.errado{background:#e03a3a;color:#fff}
+.vf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.vf button{min-height:66px;border:0;border-radius:18px;font:inherit;font-size:20px;font-weight:700;color:#fff;cursor:pointer}
+.vf .v{background:#2fbf63;box-shadow:0 6px 0 #1b7a3d}.vf .f{background:#e03a3a;box-shadow:0 6px 0 #8f1f1f}
+.vf button:active{transform:translateY(3px);box-shadow:none}.vf button:disabled{opacity:.45;cursor:default;transform:none}
+.retorno{text-align:center;margin-top:14px;min-height:1em}
+.retorno b{display:block;font-size:26px;color:#ffd77a}
+.retorno p{margin:6px 0 0;color:#ffe3ea}
+.placar{text-align:center}
+.placar .grande{font-size:64px;font-weight:700;color:#ffd77a;line-height:1}
+.revisao{margin-top:14px;text-align:left;background:rgba(0,0,0,.18);border-radius:16px;padding:6px 12px}
+.revisao div{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px}
+.revisao div:last-child{border:0}
+.revisao span{display:block;font-weight:700}.revisao .ok2{color:#9dffbe}.revisao .no2{color:#ffb0b0}
+.rank{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #f0bccb}
+.rank:last-child{border:0}
+.rank .pos{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#fbe7ec;color:var(--vinho)}
+.rank.p1 .pos{background:#f2b94a;color:#5e3a00}.rank.p2 .pos{background:#d9dde3;color:#3a3f47}.rank.p3 .pos{background:#e3a479;color:#5a2d0c}
+.rank .quem{flex:1}.rank .quem b{display:block}.rank .quem small{color:#8a5a63}
+.rank .pts{font-weight:700;color:var(--vinho2);font-size:18px;white-space:nowrap}
+.barra{height:8px;border-radius:9px;background:#fbe7ec;overflow:hidden;margin-top:4px}.barra i{display:block;height:100%;background:var(--verde)}
+details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44px;display:flex;align-items:center}
+</style>
+<section class="tela" id="v-vf">
+  <div class="quiz">
+    <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <h2>Verdadeiro ou Falso</h2>
+    <span class="modo" id="vfModo"></span>
+    <div id="vfJogo">
+      <div class="prog"><i id="vfBarra" style="width:0"></i></div>
+      <p class="num" id="vfNum"></p>
+      <div class="afirma" id="vfTexto">Carregando…</div>
+      <div class="vf"><button class="v" id="bV">Verdadeiro</button><button class="f" id="bF">Falso</button></div>
+      <div class="retorno" id="vfRet"></div>
+      <button class="btn girar" id="bVfProx" hidden>Próxima pergunta</button>
+    </div>
+    <div class="placar" id="vfFim" hidden>
+      <p style="margin:16px 0 4px;color:#ffe3ea">Você acertou</p>
+      <div class="grande" id="vfPts"></div>
+      <p class="aviso" id="vfMsg" style="color:#ffd77a"></p>
+      <div class="revisao" id="vfRev"></div>
+      <button class="btn girar" id="bVfVolta">Ver as brincadeiras</button>
+    </div>
+  </div>
+</section>
+
 <!-- PALAVRA SECRETA -->
 <style>
 .palco{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% -10%,#6a46ff 0%,#2a1270 45%,#0c0430 100%);box-shadow:inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #0c0430,0 14px 30px rgba(12,4,48,.45)}
@@ -378,6 +435,7 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
       <button class="chip" data-p="pResultado">Resultado</button>
       <button class="chip" data-p="pMsg">Mensagens</button>
       <button class="chip" data-p="pPS">Palavra Secreta</button>
+      <button class="chip" data-p="pVF">Verdadeiro ou Falso</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
     </div>
@@ -429,6 +487,8 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
         <p class="ok" id="oPS"></p>
       </div>
     </div>
+
+    <div class="painel" id="pVF"><div id="aVF"><p class="vazio">Carregando…</p></div></div>
 
     <div class="painel" id="pBrinc">
       <div class="cartao"><div id="lBrinc"></div>
@@ -493,7 +553,7 @@ const ps = {timer: null, rodada: null, visto: 0, status: null, palavra: null};
 let estado = null;
 function mostrar(v) {
   document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem'));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'vf'));
   if (v !== 'palavra') { clearInterval(ps.timer); ps.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
   window.scrollTo(0, 0);
@@ -663,7 +723,7 @@ $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inici
 $('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 
 // lista de brincadeiras
-const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao'};
+const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'vf-facil': 'sapatinho', 'vf-dificil': 'mamadeira'};
 function montarInicio() {
   $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
   $('lista').innerHTML = (estado?.brincadeiras || []).map(b => b.liberada
@@ -675,6 +735,8 @@ $('lista').addEventListener('click', e => {
   if (b.dataset.b === 'fortune-helena') { prepararFortune(); mostrar('fortune'); }
   if (b.dataset.b === 'palavra-secreta') abrirPalavra();
   if (b.dataset.b === 'mensagem-carinho') abrirMensagem();
+  if (b.dataset.b === 'vf-facil') abrirVF('facil');
+  if (b.dataset.b === 'vf-dificil') abrirVF('dificil');
 });
 setInterval(async () => {
   if (!convidado || !$('v-inicio').classList.contains('on')) return;
@@ -711,6 +773,60 @@ $('fMsg').addEventListener('submit', async e => {
 });
 $('bMsgVer').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 $('bMsgEdita').addEventListener('click', () => { $('fMsg').hidden = false; $('msgOk').hidden = true; $('bMsg').textContent = 'Salvar alterações'; });
+
+// VERDADEIRO OU FALSO — convidado
+const vf = {modo: null, perg: [], i: 0};
+const simNao = b => b ? 'Verdadeiro' : 'Falso';
+async function abrirVF(modo) {
+  audio(); vf.modo = modo; vf.perg = []; vf.i = 0;
+  $('vfModo').textContent = modo === 'facil' ? 'Modo fácil · sobre os papais e a gravidez' : 'Modo difícil · curiosidades sobre bebês';
+  $('vfJogo').hidden = false; $('vfFim').hidden = true; $('vfTexto').className = 'afirma'; $('vfTexto').textContent = 'Carregando…'; $('vfRet').innerHTML = ''; $('bVfProx').hidden = true;
+  mostrar('vf');
+  try {
+    const r = await rpc('cha_vf_jogo', {p_convidado: convidado.id, p_modo: modo});
+    if (!r.liberada) { $('vfTexto').textContent = 'Aguardando os papais liberarem esta brincadeira.'; $('bV').disabled = $('bF').disabled = true; return; }
+    vf.perg = r.perguntas;
+  } catch (err) { $('vfTexto').textContent = err.message; return; }
+  vf.i = vf.perg.findIndex(q => !q.minha);
+  if (vf.i < 0) return fimVF();
+  mostrarPergunta();
+}
+function mostrarPergunta() {
+  const q = vf.perg[vf.i], n = vf.perg.length;
+  $('vfBarra').style.width = (vf.i / n * 100) + '%';
+  $('vfNum').textContent = 'Pergunta ' + (vf.i + 1) + ' de ' + n;
+  $('vfTexto').className = 'afirma'; $('vfTexto').textContent = q.texto;
+  $('vfRet').innerHTML = ''; $('bVfProx').hidden = true;
+  $('bV').disabled = $('bF').disabled = false;
+}
+async function responderVF(resp) {
+  const q = vf.perg[vf.i]; if (!q || q.minha) return;
+  $('bV').disabled = $('bF').disabled = true;
+  try {
+    const r = await rpc('cha_vf_responder', {p_convidado: convidado.id, p_pergunta: q.id, p_resposta: resp});
+    if (!r.ok) throw new Error(r.erro);
+    q.minha = r;
+    $('vfTexto').className = 'afirma ' + (r.certa ? 'certo' : 'errado');
+    if (r.certa) somAnel(); else somErro();
+    $('vfRet').innerHTML = '<b>' + (r.certa ? 'Acertou!' : 'Errou!') + '</b><p>A resposta é <strong>' + simNao(r.correta) + '</strong>.' + (r.explicacao ? ' ' + esc(r.explicacao) : '') + '</p>';
+    $('bVfProx').textContent = vf.i + 1 < vf.perg.length ? 'Próxima pergunta' : 'Ver meu resultado';
+    $('bVfProx').hidden = false;
+    $('vfBarra').style.width = ((vf.i + 1) / vf.perg.length * 100) + '%';
+  } catch (err) { $('vfRet').innerHTML = '<p>' + esc(err.message) + '</p>'; $('bV').disabled = $('bF').disabled = false; }
+}
+$('bV').addEventListener('click', () => responderVF(true));
+$('bF').addEventListener('click', () => responderVF(false));
+$('bVfProx').addEventListener('click', () => { vf.i++; if (vf.i < vf.perg.length) mostrarPergunta(); else fimVF(true); });
+$('bVfVolta').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
+function fimVF(festa) {
+  const n = vf.perg.length, a = vf.perg.filter(q => q.minha?.certa).length;
+  $('vfJogo').hidden = true; $('vfFim').hidden = false;
+  $('vfPts').textContent = a + ' de ' + n;
+  const t = a / n;
+  $('vfMsg').textContent = t === 1 ? 'Gabaritou! Você é expert!' : t >= .7 ? 'Mandou muito bem!' : t >= .4 ? 'Nada mal!' : 'Valeu a tentativa!';
+  $('vfRev').innerHTML = vf.perg.map(q => '<div>' + esc(q.texto) + '<span class="' + (q.minha.certa ? 'ok2' : 'no2') + '">' + (q.minha.certa ? 'Acertou' : 'Errou') + ' · resposta: ' + simNao(q.minha.correta) + '</span></div>').join('');
+  if (festa && t >= .7) { somVitoria(); confete(); }
+}
 
 // PALAVRA SECRETA — convidado
 function placas(w, cls, anima) {
@@ -813,6 +929,7 @@ document.querySelector('.abas').addEventListener('click', e => {
   const c = e.target.closest('[data-p]'); if (!c) return;
   if (c.dataset.p === 'pPS') carregarPS();
   if (c.dataset.p === 'pMsg') carregarMsgs();
+  if (c.dataset.p === 'pVF') carregarVF();
   document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
 });
@@ -889,6 +1006,31 @@ $('bCopiaMsg').addEventListener('click', async () => {
   catch { $('oMsg').textContent = 'Não consegui copiar neste aparelho.'; }
 });
 setInterval(() => { if (senha && $('pMsg').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible') carregarMsgs(); }, 20000);
+
+// VERDADEIRO OU FALSO — papais
+async function carregarVF() {
+  let r; try { r = await rpc('cha_admin_vf', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); }
+  catch (err) { $('aVF').innerHTML = '<p class="erro">' + esc(err.message) + '</p>'; return; }
+  const tempo = s => s == null ? '' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const abertos = [...$('aVF').querySelectorAll('details')].map(d => d.open);
+  $('aVF').innerHTML = r.modos.map(m => '<div class="cartao" style="margin-bottom:14px">' +
+    '<div class="troca" style="padding-top:0"><div><b style="font-size:20px;color:var(--vinho)">Modo ' + (m.modo === 'facil' ? 'fácil' : 'difícil') + '</b><small>' + m.total + ' perguntas · ' + (m.liberada ? 'liberado para os convidados' : 'bloqueado') + '</small></div>' +
+    '<button class="sw" role="switch" aria-label="Liberar modo ' + m.modo + '" aria-checked="' + m.liberada + '" data-vf="' + m.modo + '"></button></div>' +
+    (m.ranking.length ? m.ranking.map((x, i) => '<div class="rank p' + (i + 1) + '"><span class="pos">' + (i + 1) + '</span><div class="quem"><b>' + esc(x.nome) + '</b><small>' +
+      (x.completo ? 'terminou em ' + tempo(x.tempo_s) : 'respondendo (' + x.respondidas + ' de ' + m.total + ')') + '</small></div><span class="pts">' + x.acertos + '/' + m.total + '</span></div>').join('')
+      : '<p class="vazio">Ninguém jogou ainda.</p>') +
+    '<details style="margin-top:8px"><summary>Acertos por pergunta</summary>' + m.perguntas.map(q => {
+      const pc = q.respostas ? Math.round(q.acertos / q.respostas * 100) : 0;
+      return '<div style="padding:8px 0;border-bottom:1px dashed #f0bccb;font-size:14px">' + q.ordem + '. ' + esc(q.texto) + ' <b style="color:var(--vinho)">(' + simNao(q.resposta) + ')</b><div class="barra"><i style="width:' + pc + '%"></i></div><small style="color:#8a5a63">' + q.acertos + ' de ' + q.respostas + ' acertaram (' + pc + '%)</small></div>';
+    }).join('') + '</details></div>').join('') +
+    '<p class="nota">Ordem: quem respondeu tudo primeiro, depois mais acertos e, no empate, quem terminou mais rápido.</p>';
+  $('aVF').querySelectorAll('details').forEach((d, i) => d.open = !!abertos[i]);
+}
+$('aVF').addEventListener('click', async e => {
+  const s = e.target.closest('[data-vf]'); if (!s) return;
+  try { await acao('cha_admin_brincadeira', {p_id: 'vf-' + s.dataset.vf, p_liberada: s.getAttribute('aria-checked') !== 'true'}); await carregarVF(); } catch (err) { alertaErro(err); }
+});
+setInterval(() => { if (senha && $('pVF').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible') carregarVF(); }, 10000);
 
 // PALAVRA SECRETA — papais
 let psAdm = null, sorteando = false;
