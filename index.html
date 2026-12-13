@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Verdadeiro ou Falso (modos fácil e difícil, com classificação) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -284,7 +284,7 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
   </div>
 </section>
 
-<!-- VERDADEIRO OU FALSO -->
+<!-- ESTILOS COMPARTILHADOS (classificação) -->
 <style>
 .quiz{position:relative;border-radius:30px;padding:18px 16px 22px;color:#fff;background:linear-gradient(160deg,#c9485f,#7a1d39);box-shadow:inset 0 0 0 4px #f2b94a,inset 0 0 0 8px #7a1d39,0 14px 30px rgba(122,29,57,.35)}
 .quiz>.som{position:absolute}
@@ -317,26 +317,46 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
 .barra{height:8px;border-radius:9px;background:#fbe7ec;overflow:hidden;margin-top:4px}.barra i{display:block;height:100%;background:var(--verde)}
 details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44px;display:flex;align-items:center}
 </style>
-<section class="tela" id="v-vf">
-  <div class="quiz">
+
+<!-- SHOW DO BEBEZÃO -->
+<style>
+.show{position:relative;overflow:hidden;border-radius:30px;padding:20px 14px 22px;color:#fff;background:radial-gradient(ellipse at 50% 0%,#1d4fd8 0%,#0b2274 50%,#04103f 100%);box-shadow:inset 0 0 0 4px #f5c431,inset 0 0 0 8px #04103f,0 14px 30px rgba(4,16,63,.45)}
+.show::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(245,196,49,.25),transparent 60%);pointer-events:none}
+.show>*{position:relative}.show>.som{position:absolute}
+.show h2{text-align:center;font-weight:700;font-size:clamp(32px,9.5vw,44px);line-height:1;padding:0 44px;background:linear-gradient(#fff7c2,#f5c431 55%,#b98500);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #021036) drop-shadow(0 0 12px rgba(245,196,49,.5))}
+.show .sub{text-align:center;margin:8px 0 0;font-size:14px;color:#c9d6ff}
+.enunciado{margin:16px 0 12px;padding:18px 16px;border-radius:18px;background:linear-gradient(#0d2a8a,#071a5c);border:2px solid #f5c431;text-align:center;font-size:clamp(19px,5.4vw,23px);font-weight:600;line-height:1.3;box-shadow:0 0 18px rgba(245,196,49,.25)}
+.opcs{display:grid;gap:9px}
+.opc{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px 8px 8px;border:2px solid #7fa2ff;border-radius:999px;background:linear-gradient(#123499,#0a2170);color:#fff;font:inherit;font-size:17px;font-weight:600;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.opc i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#f5c431;color:#04103f}
+.opc.sel{border-color:#f5c431;background:linear-gradient(#f5c431,#d99a00);color:#04103f}.opc.sel i{background:#04103f;color:#f5c431}
+.opc.certa{border-color:#b8ffcf;background:linear-gradient(#3ad977,#1f9e50);color:#fff}.opc.certa i{background:#fff;color:#1f9e50}
+.opc.errada{border-color:#ffb0b0;background:linear-gradient(#f05252,#b72323);color:#fff}.opc.errada i{background:#fff;color:#b72323}
+.opc:disabled{cursor:default}.opc:disabled:not(.certa):not(.errada):not(.sel){opacity:.55}
+.opc .qtd{margin-left:auto;font-size:14px;font-weight:700;background:rgba(0,0,0,.3);border-radius:999px;padding:2px 10px}
+.rodape{text-align:center;margin:14px 0 0;min-height:1.4em;font-size:16px;color:#c9d6ff}
+.rodape b{display:block;font-size:26px}
+.rodape.ok b{color:#7dffaa}.rodape.no b{color:#ff9a9a}
+.espera{text-align:center;padding:30px 6px}
+.espera b{display:block;font-size:30px;color:#f5c431}
+.lugar{text-align:center;margin-top:14px}
+.lugar b{display:block;font-size:68px;line-height:1;color:#f5c431}
+.podio{margin-top:16px;display:grid;gap:8px}
+.podio div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;text-align:left}
+.podio span{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#f5c431;color:#04103f}
+.podio div:nth-child(2) span{background:#d9dde3}.podio div:nth-child(3) span{background:#e3a479}
+.podio em{margin-left:auto;font-style:normal;font-weight:700;color:#f5c431}
+.edit{padding:12px 0;border-bottom:1px dashed #f0bccb}
+.edit textarea{min-height:70px}
+.edit .duo input{font-size:15px;padding:10px}
+.edit select{width:100%;font:inherit;font-size:16px;padding:11px;border-radius:14px;border:2px solid #f0bccb;background:#fff;color:var(--tinta)}
+</style>
+<section class="tela" id="v-sb">
+  <div class="show">
     <button class="som" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
-    <h2>Verdadeiro ou Falso</h2>
-    <span class="modo" id="vfModo"></span>
-    <div id="vfJogo">
-      <div class="prog"><i id="vfBarra" style="width:0"></i></div>
-      <p class="num" id="vfNum"></p>
-      <div class="afirma" id="vfTexto">Carregando…</div>
-      <div class="vf"><button class="v" id="bV">Verdadeiro</button><button class="f" id="bF">Falso</button></div>
-      <div class="retorno" id="vfRet"></div>
-      <button class="btn girar" id="bVfProx" hidden>Próxima pergunta</button>
-    </div>
-    <div class="placar" id="vfFim" hidden>
-      <p style="margin:16px 0 4px;color:#ffe3ea">Você acertou</p>
-      <div class="grande" id="vfPts"></div>
-      <p class="aviso" id="vfMsg" style="color:#ffd77a"></p>
-      <div class="revisao" id="vfRev"></div>
-      <button class="btn girar" id="bVfVolta">Ver as brincadeiras</button>
-    </div>
+    <h2>Show do Bebezão</h2>
+    <p class="sub" id="sbTopo"></p>
+    <div id="sbCorpo"><div class="espera"><b>Carregando…</b></div></div>
   </div>
 </section>
 
@@ -435,7 +455,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       <button class="chip" data-p="pResultado">Resultado</button>
       <button class="chip" data-p="pMsg">Mensagens</button>
       <button class="chip" data-p="pPS">Palavra Secreta</button>
-      <button class="chip" data-p="pVF">Verdadeiro ou Falso</button>
+      <button class="chip" data-p="pSB">Show do Bebezão</button>
       <button class="chip" data-p="pBrinc">Brincadeiras</button>
       <button class="chip" data-p="pConfig">Ajustes</button>
     </div>
@@ -488,7 +508,27 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
       </div>
     </div>
 
-    <div class="painel" id="pVF"><div id="aVF"><p class="vazio">Carregando…</p></div></div>
+    <div class="painel" id="pSB">
+      <div class="show">
+        <p class="sub" id="aSBstatus" style="margin-top:0">Carregando…</p>
+        <div id="aSBlib" hidden style="text-align:center"><p class="sub">Os convidados ainda não veem este jogo.</p><button class="btn girar" id="bSBlib" style="font-size:18px">Liberar para os convidados</button></div>
+        <div id="aSBperg"></div>
+        <button class="btn girar" id="bSBacao">…</button>
+        <button class="btn sec" id="bSBencerrar" hidden style="background:transparent;color:#c9d6ff;border-color:#c9d6ff">Encerrar o jogo agora</button>
+        <p class="erro" id="eSB" style="color:#ffd77a;text-align:center"></p>
+      </div>
+      <div class="cartao" style="margin-top:14px"><h3 style="color:var(--vinho);font-size:20px">Classificação</h3>
+        <p class="nota" style="margin:4px 0 6px">Desempate: mais acertos › maior sequência de acertos › quem errou pela primeira vez mais tarde.</p>
+        <div id="aSBrank"></div></div>
+      <div class="cartao" style="margin-top:14px">
+        <details id="aSBedit"><summary>Editar perguntas</summary><p class="nota" style="margin:0 0 6px">As 12 primeiras são sobre os papais e a gravidez; da 13 à 20, curiosidades sobre bebês. Só dá para editar as que ainda não foram soltas.</p><div id="aSBlista"></div></details>
+      </div>
+      <div class="cartao" style="margin-top:14px">
+        <h3 style="color:var(--vinho);font-size:20px">Recomeçar o jogo</h3>
+        <p class="nota" style="margin-top:4px">Apaga todas as respostas e volta para antes da 1ª pergunta. As perguntas continuam as mesmas.</p>
+        <button class="btn sec" id="bSBrec">Recomeçar o Show do Bebezão</button>
+      </div>
+    </div>
 
     <div class="painel" id="pBrinc">
       <div class="cartao"><div id="lBrinc"></div>
@@ -550,11 +590,13 @@ const fmtTel = t => { const d = String(t).replace(/\D/g, ''); return d.length >=
 // telas
 let convidado = ler(LS);
 const ps = {timer: null, rodada: null, visto: 0, status: null, palavra: null};
+const sb = {timer: null, chave: null, status: null, atual: null, e: null};
 let estado = null;
 function mostrar(v) {
   document.querySelectorAll('.tela').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'vf'));
+  $('btnInicio').hidden = !(convidado && (v === 'fortune' || v === 'palavra' || v === 'mensagem' || v === 'sb'));
   if (v !== 'palavra') { clearInterval(ps.timer); ps.timer = null; }
+  if (v !== 'sb') { clearInterval(sb.timer); sb.timer = null; }
   $('lnkAdm').parentNode.hidden = v === 'admin';
   window.scrollTo(0, 0);
 }
@@ -723,7 +765,7 @@ $('bVerOutras').addEventListener('click', () => { montarInicio(); mostrar('inici
 $('btnInicio').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 
 // lista de brincadeiras
-const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'vf-facil': 'sapatinho', 'vf-dificil': 'mamadeira'};
+const ICONE = {'fortune-helena': 'estrela', 'mensagem-carinho': 'coracao', 'palavra-secreta': 'balao', 'show-bebezao': 'ursa'};
 function montarInicio() {
   $('ola').textContent = 'Oi, ' + (convidado?.nome || '') + '!';
   $('lista').innerHTML = (estado?.brincadeiras || []).map(b => b.liberada
@@ -735,8 +777,7 @@ $('lista').addEventListener('click', e => {
   if (b.dataset.b === 'fortune-helena') { prepararFortune(); mostrar('fortune'); }
   if (b.dataset.b === 'palavra-secreta') abrirPalavra();
   if (b.dataset.b === 'mensagem-carinho') abrirMensagem();
-  if (b.dataset.b === 'vf-facil') abrirVF('facil');
-  if (b.dataset.b === 'vf-dificil') abrirVF('dificil');
+  if (b.dataset.b === 'show-bebezao') abrirSB();
 });
 setInterval(async () => {
   if (!convidado || !$('v-inicio').classList.contains('on')) return;
@@ -774,59 +815,64 @@ $('fMsg').addEventListener('submit', async e => {
 $('bMsgVer').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
 $('bMsgEdita').addEventListener('click', () => { $('fMsg').hidden = false; $('msgOk').hidden = true; $('bMsg').textContent = 'Salvar alterações'; });
 
-// VERDADEIRO OU FALSO — convidado
-const vf = {modo: null, perg: [], i: 0};
-const simNao = b => b ? 'Verdadeiro' : 'Falso';
-async function abrirVF(modo) {
-  audio(); vf.modo = modo; vf.perg = []; vf.i = 0;
-  $('vfModo').textContent = modo === 'facil' ? 'Modo fácil · sobre os papais e a gravidez' : 'Modo difícil · curiosidades sobre bebês';
-  $('vfJogo').hidden = false; $('vfFim').hidden = true; $('vfTexto').className = 'afirma'; $('vfTexto').textContent = 'Carregando…'; $('vfRet').innerHTML = ''; $('bVfProx').hidden = true;
-  mostrar('vf');
-  try {
-    const r = await rpc('cha_vf_jogo', {p_convidado: convidado.id, p_modo: modo});
-    if (!r.liberada) { $('vfTexto').textContent = 'Aguardando os papais liberarem esta brincadeira.'; $('bV').disabled = $('bF').disabled = true; return; }
-    vf.perg = r.perguntas;
-  } catch (err) { $('vfTexto').textContent = err.message; return; }
-  vf.i = vf.perg.findIndex(q => !q.minha);
-  if (vf.i < 0) return fimVF();
-  mostrarPergunta();
+// SHOW DO BEBEZÃO — convidado
+const LETRAS = ['V', 'F'], ROT = {V: 'Verdadeiro', F: 'Falso'};
+async function abrirSB() {
+  audio(); sb.chave = null; sb.status = null; sb.atual = null;
+  mostrar('sb');
+  await sbAtualizar();
+  clearInterval(sb.timer); sb.timer = setInterval(sbAtualizar, 2500);
 }
-function mostrarPergunta() {
-  const q = vf.perg[vf.i], n = vf.perg.length;
-  $('vfBarra').style.width = (vf.i / n * 100) + '%';
-  $('vfNum').textContent = 'Pergunta ' + (vf.i + 1) + ' de ' + n;
-  $('vfTexto').className = 'afirma'; $('vfTexto').textContent = q.texto;
-  $('vfRet').innerHTML = ''; $('bVfProx').hidden = true;
-  $('bV').disabled = $('bF').disabled = false;
+function chime() { if (audio()) { const t = ac.currentTime + .02; nota(t, 988, .15, 'triangle', .15); nota(t + .13, 1319, .35, 'triangle', .15); } }
+async function sbAtualizar() {
+  if (!convidado) return;
+  let e; try { e = await rpc('cha_sb_estado', {p_convidado: convidado.id}); } catch { $('sbTopo').textContent = 'Sem conexão… tentando de novo.'; return; }
+  const antes = {status: sb.status, atual: sb.atual};
+  sb.e = e;
+  // sons nas mudanças
+  if (antes.status !== null) {
+    if (e.status === 'pergunta' && (antes.status !== 'pergunta' || antes.atual !== e.atual)) chime();
+    if (e.status === 'revelada' && antes.status === 'pergunta' && antes.atual === e.atual) { if (e.minha && e.minha === e.correta) somAnel(); else somErro(); }
+    if (e.status === 'fim' && antes.status !== 'fim' && e.final?.posicao === 1) { somVitoria(); confete(); }
+  }
+  sb.status = e.status; sb.atual = e.atual;
+  const chave = [e.liberada, e.status, e.atual, e.minha, e.correta].join('|');
+  if (chave === sb.chave) return;
+  sb.chave = chave; desenharSB();
 }
-async function responderVF(resp) {
-  const q = vf.perg[vf.i]; if (!q || q.minha) return;
-  $('bV').disabled = $('bF').disabled = true;
-  try {
-    const r = await rpc('cha_vf_responder', {p_convidado: convidado.id, p_pergunta: q.id, p_resposta: resp});
-    if (!r.ok) throw new Error(r.erro);
-    q.minha = r;
-    $('vfTexto').className = 'afirma ' + (r.certa ? 'certo' : 'errado');
-    if (r.certa) somAnel(); else somErro();
-    $('vfRet').innerHTML = '<b>' + (r.certa ? 'Acertou!' : 'Errou!') + '</b><p>A resposta é <strong>' + simNao(r.correta) + '</strong>.' + (r.explicacao ? ' ' + esc(r.explicacao) : '') + '</p>';
-    $('bVfProx').textContent = vf.i + 1 < vf.perg.length ? 'Próxima pergunta' : 'Ver meu resultado';
-    $('bVfProx').hidden = false;
-    $('vfBarra').style.width = ((vf.i + 1) / vf.perg.length * 100) + '%';
-  } catch (err) { $('vfRet').innerHTML = '<p>' + esc(err.message) + '</p>'; $('bV').disabled = $('bF').disabled = false; }
+function desenharSB() {
+  const e = sb.e, c = $('sbCorpo');
+  $('sbTopo').textContent = e.atual ? 'Pergunta ' + e.atual + ' de ' + e.total + ' · seus acertos: ' + e.acertos : 'Todos contra todos · 20 perguntas';
+  if (!e.liberada) { c.innerHTML = '<div class="espera"><b>Em breve!</b>Os papais vão liberar este jogo.</div>'; return; }
+  if (e.status === 'aguardando') { c.innerHTML = '<div class="espera"><b>Prepare-se!</b>Os papais vão soltar a primeira pergunta. Fique de olho na tela!</div>'; return; }
+  if (e.status === 'fim') {
+    const f = e.final;
+    c.innerHTML = (f && f.posicao ? '<div class="lugar"><span>Você ficou em</span><b>' + f.posicao + 'º lugar</b><span>de ' + f.jogadores + ' · ' + f.acertos + ' acertos · maior sequência: ' + f.sequencia + '</span></div>' : '<div class="espera"><b>Fim de jogo!</b></div>') +
+      '<div class="podio">' + (f ? f.podio : []).map(p => '<div><span>' + p.posicao + '</span><b>' + esc(p.nome) + '</b><em>' + p.acertos + '</em></div>').join('') + '</div>';
+    return;
+  }
+  const q = e.pergunta, rev = e.status === 'revelada';
+  c.innerHTML = '<div class="enunciado">' + esc(q.texto) + '</div><div class="opcs">' + LETRAS.map(L => {
+    let cls = 'opc';
+    if (rev) { if (L === e.correta) cls += ' certa'; else if (L === e.minha) cls += ' errada'; }
+    else if (L === e.minha) cls += ' sel';
+    return '<button class="' + cls + '" data-l="' + L + '"' + (rev ? ' disabled' : '') + '><i>' + L + '</i><span>' + ROT[L] + '</span></button>';
+  }).join('') + '</div><p class="rodape" id="sbRod"></p>';
+  const r = $('sbRod');
+  if (rev) {
+    const ex = e.explicacao ? ' ' + esc(e.explicacao) : '';
+    if (!e.minha) { r.className = 'rodape no'; r.innerHTML = '<b>Você não respondeu</b>A resposta é ' + ROT[e.correta] + '.' + ex; }
+    else if (e.minha === e.correta) { r.className = 'rodape ok'; r.innerHTML = '<b>Acertou!</b>A resposta é ' + ROT[e.correta] + '.' + ex; }
+    else { r.className = 'rodape no'; r.innerHTML = '<b>Errou!</b>A resposta é ' + ROT[e.correta] + '.' + ex; }
+  } else r.textContent = e.minha ? 'Resposta marcada! Dá para trocar até os papais soltarem a resposta.' : 'Verdadeiro ou falso? Toque na sua resposta.';
 }
-$('bV').addEventListener('click', () => responderVF(true));
-$('bF').addEventListener('click', () => responderVF(false));
-$('bVfProx').addEventListener('click', () => { vf.i++; if (vf.i < vf.perg.length) mostrarPergunta(); else fimVF(true); });
-$('bVfVolta').addEventListener('click', () => { montarInicio(); mostrar('inicio'); });
-function fimVF(festa) {
-  const n = vf.perg.length, a = vf.perg.filter(q => q.minha?.certa).length;
-  $('vfJogo').hidden = true; $('vfFim').hidden = false;
-  $('vfPts').textContent = a + ' de ' + n;
-  const t = a / n;
-  $('vfMsg').textContent = t === 1 ? 'Gabaritou! Você é expert!' : t >= .7 ? 'Mandou muito bem!' : t >= .4 ? 'Nada mal!' : 'Valeu a tentativa!';
-  $('vfRev').innerHTML = vf.perg.map(q => '<div>' + esc(q.texto) + '<span class="' + (q.minha.certa ? 'ok2' : 'no2') + '">' + (q.minha.certa ? 'Acertou' : 'Errou') + ' · resposta: ' + simNao(q.minha.correta) + '</span></div>').join('');
-  if (festa && t >= .7) { somVitoria(); confete(); }
-}
+$('sbCorpo').addEventListener('click', async ev => {
+  const b = ev.target.closest('.opc'); if (!b || b.disabled || !sb.e || sb.e.status !== 'pergunta') return;
+  const L = b.dataset.l, ant = sb.e.minha;
+  sb.e.minha = L; sb.chave = null; desenharSB(); bip(660, .06, 'square', .06);
+  try { const r = await rpc('cha_sb_responder', {p_convidado: convidado.id, p_ordem: sb.e.atual, p_letra: L}); if (!r.ok) throw new Error(r.erro); }
+  catch (err) { sb.e.minha = ant; sb.chave = null; desenharSB(); $('sbRod').textContent = err.message; sbAtualizar(); }
+});
 
 // PALAVRA SECRETA — convidado
 function placas(w, cls, anima) {
@@ -929,7 +975,7 @@ document.querySelector('.abas').addEventListener('click', e => {
   const c = e.target.closest('[data-p]'); if (!c) return;
   if (c.dataset.p === 'pPS') carregarPS();
   if (c.dataset.p === 'pMsg') carregarMsgs();
-  if (c.dataset.p === 'pVF') carregarVF();
+  if (c.dataset.p === 'pSB') carregarSB();
   document.querySelectorAll('.abas .chip').forEach(x => x.classList.toggle('on', x === c));
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === c.dataset.p));
 });
@@ -1007,30 +1053,64 @@ $('bCopiaMsg').addEventListener('click', async () => {
 });
 setInterval(() => { if (senha && $('pMsg').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible') carregarMsgs(); }, 20000);
 
-// VERDADEIRO OU FALSO — papais
-async function carregarVF() {
-  let r; try { r = await rpc('cha_admin_vf', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); }
-  catch (err) { $('aVF').innerHTML = '<p class="erro">' + esc(err.message) + '</p>'; return; }
-  const tempo = s => s == null ? '' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  const abertos = [...$('aVF').querySelectorAll('details')].map(d => d.open);
-  $('aVF').innerHTML = r.modos.map(m => '<div class="cartao" style="margin-bottom:14px">' +
-    '<div class="troca" style="padding-top:0"><div><b style="font-size:20px;color:var(--vinho)">Modo ' + (m.modo === 'facil' ? 'fácil' : 'difícil') + '</b><small>' + m.total + ' perguntas · ' + (m.liberada ? 'liberado para os convidados' : 'bloqueado') + '</small></div>' +
-    '<button class="sw" role="switch" aria-label="Liberar modo ' + m.modo + '" aria-checked="' + m.liberada + '" data-vf="' + m.modo + '"></button></div>' +
-    (m.ranking.length ? m.ranking.map((x, i) => '<div class="rank p' + (i + 1) + '"><span class="pos">' + (i + 1) + '</span><div class="quem"><b>' + esc(x.nome) + '</b><small>' +
-      (x.completo ? 'terminou em ' + tempo(x.tempo_s) : 'respondendo (' + x.respondidas + ' de ' + m.total + ')') + '</small></div><span class="pts">' + x.acertos + '/' + m.total + '</span></div>').join('')
-      : '<p class="vazio">Ninguém jogou ainda.</p>') +
-    '<details style="margin-top:8px"><summary>Acertos por pergunta</summary>' + m.perguntas.map(q => {
-      const pc = q.respostas ? Math.round(q.acertos / q.respostas * 100) : 0;
-      return '<div style="padding:8px 0;border-bottom:1px dashed #f0bccb;font-size:14px">' + q.ordem + '. ' + esc(q.texto) + ' <b style="color:var(--vinho)">(' + simNao(q.resposta) + ')</b><div class="barra"><i style="width:' + pc + '%"></i></div><small style="color:#8a5a63">' + q.acertos + ' de ' + q.respostas + ' acertaram (' + pc + '%)</small></div>';
-    }).join('') + '</details></div>').join('') +
-    '<p class="nota">Ordem: quem respondeu tudo primeiro, depois mais acertos e, no empate, quem terminou mais rápido.</p>';
-  $('aVF').querySelectorAll('details').forEach((d, i) => d.open = !!abertos[i]);
+// SHOW DO BEBEZÃO — papais
+let sbAdm = null;
+async function carregarSB() {
+  try { const r = await rpc('cha_admin_sb', {p_senha: senha}); if (!r.ok) throw new Error(r.erro); sbAdm = r; desenharSBadm(); }
+  catch (err) { $('eSB').textContent = err.message; }
 }
-$('aVF').addEventListener('click', async e => {
-  const s = e.target.closest('[data-vf]'); if (!s) return;
-  try { await acao('cha_admin_brincadeira', {p_id: 'vf-' + s.dataset.vf, p_liberada: s.getAttribute('aria-checked') !== 'true'}); await carregarVF(); } catch (err) { alertaErro(err); }
+function desenharSBadm() {
+  const r = sbAdm, q = r.perguntas.find(p => p.ordem === r.atual), tot = Object.values(r.contagem).reduce((a, b) => a + b, 0);
+  $('aSBlib').hidden = r.liberada;
+  $('aSBstatus').textContent = {aguardando: 'Aguardando a 1ª pergunta', pergunta: 'Pergunta ' + r.atual + ' de 20 aberta · ' + tot + ' responderam', revelada: 'Resposta da pergunta ' + r.atual + ' revelada', fim: 'Fim de jogo'}[r.status];
+  $('aSBperg').innerHTML = q && r.status !== 'fim' ? '<div class="enunciado">' + r.atual + '. ' + esc(q.texto) + '</div><div class="opcs">' + LETRAS.map(L =>
+    '<button class="opc' + (L === q.correta ? (r.status === 'revelada' ? ' certa' : ' sel') : '') + '" disabled><i>' + L + '</i><span>' + ROT[L] + '</span><span class="qtd">' + r.contagem[L] + '</span></button>').join('') + '</div>' +
+    (q.explicacao ? '<p class="rodape">' + esc(q.explicacao) + '</p>' : '') +
+    (r.status === 'pergunta' ? '<p class="rodape">Em dourado: a resposta certa (só vocês veem).</p>' : '') : '';
+  const b = $('bSBacao'); b.disabled = false; $('bSBencerrar').hidden = true;
+  if (r.status === 'aguardando') { b.textContent = 'Soltar a 1ª pergunta'; b.dataset.a = 'soltar_pergunta'; }
+  else if (r.status === 'pergunta') { b.textContent = 'Soltar a resposta (' + ROT[q.correta] + ')'; b.dataset.a = 'soltar_resposta'; }
+  else if (r.status === 'revelada' && r.atual < 20) { b.textContent = 'Soltar a pergunta ' + (r.atual + 1); b.dataset.a = 'soltar_pergunta'; $('bSBencerrar').hidden = false; }
+  else if (r.status === 'revelada') { b.textContent = 'Encerrar e ver o vencedor'; b.dataset.a = 'encerrar'; }
+  else { b.textContent = 'Jogo encerrado'; b.disabled = true; }
+  const fimN = r.revelada_ate;
+  $('aSBrank').innerHTML = r.ranking.length ? r.ranking.map(x => '<div class="rank p' + x.posicao + '"><span class="pos">' + x.posicao + '</span><div class="quem"><b>' + esc(x.nome) + '</b><small>sequência ' + x.sequencia + ' · ' +
+    (x.primeiro_erro > fimN ? 'sem erros' : '1º erro na ' + x.primeiro_erro + 'ª') + '</small></div><span class="pts">' + x.acertos + '/' + fimN + '</span></div>').join('') : '<p class="vazio">Ninguém respondeu ainda.</p>';
+  if (!$('aSBedit').contains(document.activeElement)) {
+    $('aSBlista').innerHTML = r.perguntas.map(p => { const trava = r.status !== 'aguardando' && p.ordem <= r.atual;
+      return '<form class="edit" data-o="' + p.ordem + '"><label>Pergunta ' + p.ordem + (trava ? ' (já solta)' : '') + '</label><textarea name="texto" maxlength="300"' + (trava ? ' disabled' : '') + '>' + esc(p.texto) + '</textarea>' +
+        '<input name="explicacao" maxlength="300" style="margin-top:8px;font-size:15px" placeholder="Explicação depois da resposta (opcional)" value="' + esc(p.explicacao) + '"' + (trava ? ' disabled' : '') + '>' +
+        '<div class="duo" style="margin-top:8px"><select name="correta" aria-label="Resposta certa"' + (trava ? ' disabled' : '') + '>' + LETRAS.map(L => '<option value="' + L + '"' + (L === p.correta ? ' selected' : '') + '>' + ROT[L] + '</option>').join('') + '</select>' +
+        '<button class="btn sec" style="margin:0;min-height:48px;font-size:16px"' + (trava ? ' disabled' : '') + '>Salvar</button></div><p class="ok" style="margin:6px 0 0"></p></form>'; }).join('');
+  }
+}
+$('bSBacao').addEventListener('click', async () => {
+  const b = $('bSBacao'), a = b.dataset.a; b.disabled = true; $('eSB').textContent = '';
+  try { const r = await rpc('cha_admin_sb_avancar', {p_senha: senha, p_acao: a}); if (!r.ok) throw new Error(r.erro);
+    if (a === 'soltar_pergunta') chime(); else if (a === 'soltar_resposta') somAnel(); else { somVitoria(); confete(); }
+    await carregarSB(); }
+  catch (err) { $('eSB').textContent = err.message; b.disabled = false; }
 });
-setInterval(() => { if (senha && $('pVF').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible') carregarVF(); }, 10000);
+$('bSBencerrar').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para encerrar'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Encerrar o jogo agora'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Encerrar o jogo agora';
+  try { const r = await rpc('cha_admin_sb_avancar', {p_senha: senha, p_acao: 'encerrar'}); if (!r.ok) throw new Error(r.erro); somVitoria(); confete(); await carregarSB(); } catch (err) { $('eSB').textContent = err.message; }
+});
+$('bSBrec').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Toque de novo para apagar as respostas'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Recomeçar o Show do Bebezão'; }, 3500); return; }
+  b.dataset.conf = ''; b.textContent = 'Recomeçar o Show do Bebezão';
+  try { const r = await rpc('cha_admin_sb_avancar', {p_senha: senha, p_acao: 'recomecar'}); if (!r.ok) throw new Error(r.erro); await carregarSB(); } catch (err) { $('eSB').textContent = err.message; }
+});
+$('aSBlista').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, msg = f.querySelector('.ok'); msg.textContent = '';
+  try { const r = await rpc('cha_admin_sb_editar', {p_senha: senha, p_ordem: +f.dataset.o, p_texto: f.texto.value, p_correta: f.correta.value, p_explicacao: f.explicacao.value});
+    if (!r.ok) throw new Error(r.erro); msg.style.color = ''; msg.textContent = 'Salvo!'; document.activeElement.blur(); await carregarSB(); }
+  catch (err) { msg.style.color = '#b3261e'; msg.textContent = err.message; }
+});
+$('bSBlib').addEventListener('click', async () => { try { await acao('cha_admin_brincadeira', {p_id: 'show-bebezao', p_liberada: true}); await carregarSB(); } catch (err) { $('eSB').textContent = err.message; } });
+setInterval(() => { if (senha && $('pSB').classList.contains('on') && !$('admPainel').hidden && document.visibilityState === 'visible' && !$('aSBedit').contains(document.activeElement)) carregarSB(); }, 3000);
 
 // PALAVRA SECRETA — papais
 let psAdm = null, sorteando = false;
