@@ -372,7 +372,7 @@ textarea:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15
   </div>
 
   <div id="admPainel" hidden>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h2 class="script" style="font-size:38px;flex:1" id="admOla">Área dos Papais</h2><button class="chip" id="bAtualiza">Atualizar</button></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap"><h2 class="script" style="font-size:38px;flex:1;min-width:140px" id="admOla">Área dos Papais</h2><button class="chip" id="bAtualiza">Atualizar</button><button class="chip" id="bSairTopo" style="background:var(--vinho);color:#fff">Sair</button></div>
     <div class="abas" role="tablist">
       <button class="chip on" data-p="pPalpites">Apostas</button>
       <button class="chip" data-p="pResultado">Resultado</button>
@@ -953,7 +953,9 @@ $('fMamae').addEventListener('submit', async e => {
   e.preventDefault(); $('eMamae').textContent = ''; $('oMamae').textContent = '';
   try { await acao('cha_admin_senha_mamae', {p_senha_mamae: $('mSenha').value}); $('mSenha').value = ''; $('oMamae').textContent = 'Pronto! A mamãe já pode entrar com essa senha.'; } catch (err) { $('eMamae').textContent = err.message; }
 });
-$('bSairAdm').addEventListener('click', () => { senha = null; gravarS('cha-adm', null); history.replaceState(null, '', location.pathname); iniciar(); });
+function sairPapais() { senha = null; psAdm = null; msgs = []; gravarS('cha-adm', null); $('aSenha').value = ''; $('admPainel').hidden = true; $('admLogin').hidden = false; $('lPalpites').innerHTML = ''; $('aPSlista').innerHTML = ''; $('lMsg').innerHTML = ''; history.replaceState(null, '', location.pathname); iniciar(); }
+$('bSairTopo').addEventListener('click', sairPapais);
+$('bSairAdm').addEventListener('click', sairPapais);
 
 // início
 async function iniciar() {

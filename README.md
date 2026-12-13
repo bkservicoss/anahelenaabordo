@@ -54,6 +54,8 @@ Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é g
 
 Acesso pelo link **Área dos Papais** no rodapé ou pelo endereço com `#papais` no final (`#admin` também funciona).
 
+O botão **Sair**, no topo do painel ao lado de "Atualizar", desconecta na hora: apaga a sessão do aparelho, esconde os dados e volta para o app. Para entrar de novo, é preciso digitar a senha (o mesmo vale para o botão de sair na aba Ajustes).
+
 São **no máximo dois admins: o papai e a mamãe**, cada um com a própria senha. O login é só pela senha; o app reconhece quem entrou e cumprimenta ("Oi, Papai!" / "Oi, Mamãe!").
 
 | Aba | O que faz |
