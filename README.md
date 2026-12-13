@@ -41,12 +41,12 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 ## 2. Brincadeiras
 
-Na tela inicial, o convidado vê duas seções: **Para a Ana Helena** (Fortune Helena e Mensagem de Carinho, que são funcionalidades sempre disponíveis) e **Brincadeiras** (Palavra Secreta, Show do Bebezão, Jogo da Mímica e as próximas, liberadas pelos papais).
+Na tela inicial, o convidado vê duas seções: **Para a Ana Helena** (BET da Helena e Mensagem de Carinho, que são funcionalidades sempre disponíveis) e **Brincadeiras** (Palavra Secreta, Show do Bebezão, Jogo da Mímica e as próximas, liberadas pelos papais).
 
 | Brincadeira | Como funciona | Liberação |
 |---|---|---|
-| **Fortune Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena (as caixas mostram só "cm" e "kg", sem números de exemplo, para não induzir o palpite), confirma e gira. Cada pessoa aposta uma vez. Tem som de roleta gerado no navegador (alavanca, tec-tec que desacelera, batida de cada rolo parando e musiquinha de prêmio) e botão para ligar/desligar o som, que fica lembrado no aparelho. | Sempre liberada |
-| **Mensagem de Carinho** | Dois campos de até 500 caracteres cada: "Com Amor para Ana Helena" e "Com Amor para os Papais" (pelo menos um preenchido). O convite aparece logo depois da aposta no Fortune Helena e também fica na lista de brincadeiras. A pessoa pode voltar e editar a mensagem dela. | Sempre liberada |
+| **BET da Helena** | Paródia de caça-níquel: o convidado digita altura (cm) e peso (kg) da Ana Helena (as caixas mostram só "cm" e "kg", sem números de exemplo, para não induzir o palpite), confirma e gira. Cada pessoa aposta uma vez. Tem som de roleta gerado no navegador (alavanca, tec-tec que desacelera, batida de cada rolo parando e musiquinha de prêmio) e botão para ligar/desligar o som, que fica lembrado no aparelho. | Sempre liberada |
+| **Mensagem de Carinho** | Dois campos de até 500 caracteres cada: "Com Amor para Ana Helena" e "Com Amor para os Papais" (pelo menos um preenchido). O convite aparece logo depois da aposta no BET da Helena e também fica na lista de brincadeiras. A pessoa pode voltar e editar a mensagem dela. | Sempre liberada |
 | **Palavra Secreta** | Ao abrir o jogo, o convidado recebe uma palavra única da lista de 100 (maternidade, menina, chá de bebê e recém-nascido); ninguém repete palavra. Os papais sorteiam **só entre as palavras que estão com alguém** e ainda não saíram, então cada sorteio elimina uma pessoa. Ganha a última pessoa cuja palavra não saiu. No celular, a palavra aparece em placas iluminadas (visual de programa de auditório); a cada sorteio, a palavra sorteada aparece em **verde com som de anel** se não for a da pessoa, ou em **vermelho com som de decepção** se for. Atualiza a cada 3 s. | Pelos papais |
 | **Show do Bebezão** | Jogo ao vivo, todos contra todos, com as **20 afirmações de verdadeiro ou falso** (1–12 sobre os papais e a gravidez; 13–20 curiosidades sobre bebês, com explicação). Os papais soltam a pergunta e leem em voz alta; o convidado marca Verdadeiro ou Falso e pode trocar enquanto a pergunta está aberta. Quando os papais soltam a resposta, a escolha **trava** e o celular mostra se acertou (verde, som de anel) ou errou (vermelho). No fim, cada um vê a sua colocação e o pódio. **Classificação:** mais acertos › maior sequência de acertos › quem errou pela primeira vez mais tarde (pergunta sem resposta conta como erro). | Pelos papais |
 | **Jogo da Mímica** | De 4 a 8 duplas montadas pelos papais com os convidados cadastrados. Na vez da dupla, os papais escolhem quem faz a mímica; a **roleta de 8 temas** aparece para todos, mas só o celular de quem faz a mímica tem o botão **Girar**. O tema sorteado aparece para todos e os papais soltam os **60 segundos**. **Só o celular de quem faz a mímica mostra a palavra** (quem adivinha e o público não veem). Os papais marcam **Acertou** ou **Pulou**; no fim do tempo, todos veem quantas a dupla acertou e o placar. | Pelos papais |
@@ -73,7 +73,7 @@ São **no máximo dois admins: o papai e a mamãe**, cada um com a própria senh
 | Batata-Quente | Começar cada rodada, ver com quem está a batata e a prenda, validar com **Cumpriu** (passa a batata) ou **Não cumpriu** (elimina), ver quem saiu em cada rodada e por quê, modo teste e recomeçar. |
 | Palavra Secreta | Sortear (com animação e som), ver quem tem cada palavra com nome e palavra riscados quando saem, quantos ainda estão no jogo e o vencedor; recomeçar **com as mesmas palavras** ou **embaralhando as palavras** de todos (confirmação com dois toques). O primeiro sorteio fecha a entrada de novas pessoas na rodada. |
 | Brincadeiras | Liberar ou bloquear cada brincadeira |
-| Ajustes | Abrir ou encerrar as apostas do Fortune, **adicionar a mamãe** (só o papai vê; também serve para criar uma senha nova se ela esquecer), trocar a própria senha, sair |
+| Ajustes | Abrir ou encerrar as apostas da BET, **adicionar a mamãe** (só o papai vê; também serve para criar uma senha nova se ela esquecer), trocar a própria senha, sair |
 
 No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracteres). Depois disso, ninguém mais consegue criar outra; a mamãe só ganha acesso pelo papai, e as duas senhas precisam ser diferentes.
 
@@ -106,7 +106,7 @@ No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracte
 | Parte | Situação |
 |---|---|
 | Cadastro dos convidados | Pronto |
-| Fortune Helena | Pronto |
+| BET da Helena | Pronto |
 | Painel do admin e apuração | Pronto |
 | Liberação de brincadeiras | Pronto (infraestrutura); novas brincadeiras a criar |
 
@@ -147,7 +147,7 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | Tabela | Conteúdo |
 |---|---|
 | `cha_convidados` | Nome, sobrenome e telefone (único) |
-| `cha_palpites` | Aposta do Fortune Helena por convidado |
+| `cha_palpites` | Aposta do BET da Helena por convidado |
 | `cha_brincadeiras` | Lista de brincadeiras e se estão liberadas |
 | `cha_mensagens` | Mensagem de Carinho de cada convidado (para a Ana Helena e para os papais, até 500 caracteres cada) |
 | `cha_sb_perguntas` | As 20 afirmações do Show do Bebezão (texto, resposta V/F e explicação) |

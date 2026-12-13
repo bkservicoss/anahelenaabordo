@@ -11,7 +11,7 @@ App pessoal de celular com as brincadeiras do Chá de Bebê da Ana Helena (13/12
 - Por ser um app pessoal, **não** leva o link "BK Serviços ↗" na barra superior nem entra na rotina de divulgação da Área da Equipe; a prévia do WhatsApp fica fixa nas metatags do `index.html`.
 
 ## Arquitetura
-- Um único `index.html` (telas: cadastro, Fortune Helena, lista de brincadeiras, Área dos Papais em `#papais`).
+- Um único `index.html` (telas: cadastro, BET da Helena, lista de brincadeiras, Área dos Papais em `#papais`).
 - Supabase: projeto **BK Serviços & Sistemas** (`nmrxdymgxqlgrgeizgso`). Tabelas `cha_*` no `public`, RLS ligada, sem acesso direto. As funções chamáveis `cha_*` (security definer) ficam no esquema **`equipe`**, o único exposto pela API deste projeto; o app manda `Content-Profile: equipe`. Função nova chamável pela API: criar em `equipe`, com `search_path = public`, e rodar `notify pgrst, 'reload schema'`. Detalhes no README.
 - Admins: no máximo **papai e mamãe** (tabela `cha_admins`, `quem in ('papai','mamae')`), cada um com senha própria em bcrypt; só o papai cadastra a senha da mamãe. Na interface é sempre **"Área dos Papais"**, nunca "admin".
 - Medidas guardadas em inteiros: altura em **mm**, peso em **g**. Ganha só quem acerta os dois exatos.

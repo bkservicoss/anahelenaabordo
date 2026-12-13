@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos), o Jogo da Mímica (duplas, roleta de temas e 60 segundos), a Batata-Quente (passe a batata antes que ela esquente; quem perde paga prenda) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
-<meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga a BET da Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Também tem a Mensagem de Carinho, para deixar recados para a bebê e os papais, o Show do Bebezão (20 perguntas de verdadeiro ou falso ao vivo, todos contra todos), o Jogo da Mímica (duplas, roleta de temas e 60 segundos), a Batata-Quente (passe a batata antes que ela esquente; quem perde paga prenda) e o Palavra Secreta, com visual de programa de auditório: cada convidado recebe uma palavra e os papais sorteiam até sobrar um vencedor. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
+<meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue a BET da Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
-<meta property="og:description" content="Entre na brincadeira! Jogue o Fortune Helena: adivinhe a altura e o peso da Ana Helena e concorra a um brinde.">
+<meta property="og:description" content="Entre na brincadeira! Jogue a BET da Helena: adivinhe a altura e o peso da Ana Helena e concorra a um brinde.">
 <meta property="og:url" content="https://bkservicoss.github.io/anahelenaabordo/">
 <meta property="og:image" content="https://bkservicoss.github.io/anahelenaabordo/previa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chá da Ana Helena 🧸">
-<meta name="twitter:description" content="Jogue o Fortune Helena e adivinhe a altura e o peso da Ana Helena!">
+<meta name="twitter:description" content="Jogue a BET da Helena e adivinhe a altura e o peso da Ana Helena!">
 <meta name="twitter:image" content="https://bkservicoss.github.io/anahelenaabordo/previa.png">
 <meta name="theme-color" content="#f7d3dc">
 <link rel="icon" href="icone.png">
@@ -189,7 +189,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
   <div class="maquina">
     <button class="som" id="bSom" aria-pressed="true" aria-label="Som ligado"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
     <div class="luzes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="letreiro"><h2>Fortune Helena</h2><p id="saudacao">Gire e aposte na chegada da Ana Helena!</p></div>
+    <div class="letreiro"><h2>BET da Helena</h2><p id="saudacao">Gire e aposte na chegada da Ana Helena!</p></div>
     <div class="rolos" aria-hidden="true"><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div><div class="rolo"><div class="fita"></div></div></div>
 
     <form id="fPalpite" novalidate>
@@ -563,7 +563,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
     </div>
 
     <div class="painel on" id="pPalpites">
-      <div class="nums"><div><b id="nCad">0</b><span>cadastrados</span></div><div><b id="nPal">0</b><span>apostas no Fortune</span></div></div>
+      <div class="nums"><div><b id="nCad">0</b><span>cadastrados</span></div><div><b id="nPal">0</b><span>apostas na BET</span></div></div>
       <div class="cartao">
         <input class="busca" id="busca" placeholder="Procurar por nome ou telefone" autocomplete="off">
         <div id="lPalpites"></div>
@@ -656,12 +656,12 @@ details summary{cursor:pointer;font-weight:600;color:var(--vinho);min-height:44p
 
     <div class="painel" id="pBrinc">
       <div class="cartao"><div id="lBrinc"></div>
-      <p class="nota">O Fortune Helena fica sempre liberado. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
+      <p class="nota">A BET da Helena fica sempre liberada. As próximas brincadeiras entram nesta lista assim que forem criadas no app.</p></div>
     </div>
 
     <div class="painel" id="pConfig">
       <div class="cartao">
-        <div class="troca"><div><b>Apostas do Fortune abertas</b><small>Desligue para ninguém mais apostar.</small></div><button class="sw" id="swAbertos" role="switch" aria-checked="true" aria-label="Apostas abertas"></button></div>
+        <div class="troca"><div><b>Apostas da BET abertas</b><small>Desligue para ninguém mais apostar.</small></div><button class="sw" id="swAbertos" role="switch" aria-checked="true" aria-label="Apostas abertas"></button></div>
         <form id="fMamae" novalidate hidden>
           <label for="mSenha" id="mTitulo">Adicionar a mamãe</label>
           <p class="nota" id="mTxt" style="margin:0 0 8px">Crie uma senha para a mamãe entrar na Área dos Papais. Ela pode trocar depois.</p>
