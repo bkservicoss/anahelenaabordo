@@ -1565,9 +1565,9 @@ function desenharBQadm(ant) {
     h += '<div class="bum">Campeão!</div><div class="prenda-card"><b>' + esc(e.campeao ? e.campeao.nome : '') + '</b></div>' + saiu;
   }
   if (['inscricao', 'aguardando', 'explodiu', 'fim', 'prenda'].includes(e.status)) h += '<div class="cartao" style="margin-top:14px;text-align:left"><div class="troca" style="padding:0;border:0"><div><b>Modo teste</b><small>' +
-    (e.teste ? 'Ligado: rodadas de 20 segundos e 3 bonecos na partida (vocês validam as prendas deles). Desligue antes da festa.' : 'Rodadas de 20 segundos e 3 bonecos na partida. Começa uma partida nova.') +
+    (e.teste ? 'Ligado: 3 bonecos na partida (vocês validam as prendas deles). Desligue antes da festa.' : 'Coloca 3 bonecos na partida para testar. Começa uma partida nova.') +
     '</small></div><button class="sw" role="switch" aria-label="Modo teste" aria-checked="' + !!e.teste + '" data-bq="teste"></button></div></div>';
-  else if (e.teste) h += '<p class="sub" style="color:#fff3c4;font-weight:700">Modo teste ligado (20 segundos)</p>';
+  else if (e.teste) h += '<p class="sub" style="color:#fff3c4;font-weight:700">Modo teste ligado (com bonecos)</p>';
   $('aBQ').innerHTML = h;
   if (e.status === 'rodando') aquecer('bqA', calorDe(e, bqA.off));
 }

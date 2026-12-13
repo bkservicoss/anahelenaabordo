@@ -87,7 +87,7 @@ No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracte
 | Não cumpriu | A pessoa é eliminada e a batata segue para outro, com prenda nova |
 | Estourou | Quem está com a batata quando ela fica toda vermelha é eliminado; a rodada acaba |
 | Fim | Quando sobra uma única pessoa (mesmo no meio da rodada), ela é a campeã |
-| Modo teste | Chave no painel (fora da rodada): rodadas de **20 s** e 3 **bonecos de teste** na partida (os papais validam as prendas deles). Ligar ou desligar começa uma partida nova. Os bonecos (`cha_convidados.teste = true`) não aparecem nas listas de convidados. **Desligar antes da festa** |
+| Modo teste | Chave no painel (fora da rodada): 3 **bonecos de teste** na partida, com o tempo normal de 1 min 30 s (os papais validam as prendas deles). Ligar ou desligar começa uma partida nova. Os bonecos (`cha_convidados.teste = true`) não aparecem nas listas de convidados. **Desligar antes da festa** |
 
 ### Regras da Mímica
 
