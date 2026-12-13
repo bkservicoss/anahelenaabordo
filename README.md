@@ -81,7 +81,7 @@ No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracte
 
 | Regra | Como funciona |
 |---|---|
-| Tempo | 1 min 30 s por rodada, sem cronômetro na tela (só a cor da batata) |
+| Tempo | 1 min 30 s por rodada. Os convidados veem só a batata mudando de cor; **os papais veem o cronômetro** junto com a batata, no painel |
 | Prenda | Cada vez que a batata chega em alguém, sai uma prenda nova de um tema sorteado entre os 8, **nunca o mesmo tema da prenda anterior** |
 | Cumpriu | A batata vai para outro participante ainda no jogo, sorteado, com prenda nova |
 | Não cumpriu | A pessoa é eliminada e a batata segue para outro, com prenda nova |
