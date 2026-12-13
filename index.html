@@ -336,7 +336,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 async function rpc(fn, args) {
-  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args || {})});
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + KEY, 'Content-Type':'application/json', 'Content-Profile':'equipe'}, body:JSON.stringify(args || {})});
   if (!r.ok) throw new Error('Falha de conexão (' + r.status + '). Tente de novo.');
   return r.json();
 }

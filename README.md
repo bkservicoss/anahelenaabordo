@@ -82,7 +82,7 @@ Para publicar: **Settings → Pages → Build and deployment → Source: Deploy 
 
 ## 6. Banco de dados
 
-Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem acesso direto** para `anon`/`authenticated`. Tudo passa por funções:
+Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem acesso direto** para `anon`/`authenticated`. Tudo passa por funções que ficam no esquema **`equipe`**, porque é esse o esquema que a API deste projeto expõe (o `public` não é exposto). O app envia o cabeçalho `Content-Profile: equipe` em toda chamada. As funções rodam com `search_path = public`, então leem as tabelas `cha_*` normalmente; a checagem de senha (`public.cha__senha_ok`) fica no `public` e não é chamável pela API.
 
 | Função | Uso |
 |---|---|

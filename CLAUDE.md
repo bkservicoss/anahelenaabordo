@@ -12,7 +12,7 @@ App pessoal de celular com as brincadeiras do Chá de Bebê da Ana Helena (13/12
 
 ## Arquitetura
 - Um único `index.html` (telas: cadastro, Fortune Helena, lista de brincadeiras, admin em `#admin`).
-- Supabase: projeto **BK Serviços & Sistemas** (`nmrxdymgxqlgrgeizgso`). Tabelas `cha_*` no `public`, RLS ligada, sem acesso direto; tudo via funções `cha_*` (security definer). Detalhes no README.
+- Supabase: projeto **BK Serviços & Sistemas** (`nmrxdymgxqlgrgeizgso`). Tabelas `cha_*` no `public`, RLS ligada, sem acesso direto. As funções chamáveis `cha_*` (security definer) ficam no esquema **`equipe`**, o único exposto pela API deste projeto; o app manda `Content-Profile: equipe`. Função nova chamável pela API: criar em `equipe`, com `search_path = public`, e rodar `notify pgrst, 'reload schema'`. Detalhes no README.
 - Medidas guardadas em inteiros: altura em **mm**, peso em **g**. Ganha só quem acerta os dois exatos.
 
 ## Nova brincadeira
