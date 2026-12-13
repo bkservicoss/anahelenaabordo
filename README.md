@@ -18,7 +18,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 1. [Visão geral](#1-visão-geral)
 2. [Brincadeiras](#2-brincadeiras)
-3. [Área do admin](#3-área-do-admin)
+3. [Área dos Papais](#3-área-dos-papais)
 4. [Estado do projeto](#4-estado-do-projeto)
 5. [Configuração](#5-configuração)
 6. [Banco de dados](#6-banco-de-dados)
@@ -32,7 +32,7 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 | Item | Detalhe |
 |---|---|
-| Endereço | https://bkservicoss.github.io/anahelenaabordo/ |
+| Endereço | https://bkservicoss.com.br/anahelenaabordo/ (o endereço do GitHub Pages redireciona para cá) |
 | Evento | Chá de Bebê da Ana Helena, 13/12/2026 |
 | Cadastro | Nome, sobrenome e telefone (sem e-mail e sem senha) |
 | Lembrança do convidado | O aparelho guarda o cadastro; ao voltar, a pessoa cai direto nas brincadeiras |
@@ -48,18 +48,20 @@ Página única (HTML, CSS e JavaScript) publicada no GitHub Pages, com banco no 
 
 Regra do prêmio: **só ganha quem acertar altura e peso exatos.** A altura é guardada em milímetros e o peso em gramas, então a comparação é exata (48,5 cm = 485 mm; 3,250 kg = 3250 g).
 
-## 3. Área do admin
+## 3. Área dos Papais
 
-Acesso pelo link **Área do admin** no rodapé ou pelo endereço com `#admin` no final.
+Acesso pelo link **Área dos Papais** no rodapé ou pelo endereço com `#papais` no final (`#admin` também funciona).
+
+São **no máximo dois admins: o papai e a mamãe**, cada um com a própria senha. O login é só pela senha; o app reconhece quem entrou e cumprimenta ("Oi, Papai!" / "Oi, Mamãe!").
 
 | Aba | O que faz |
 |---|---|
 | Apostas | Total de cadastrados e de apostas, busca por nome ou telefone, exclusão (toque duas vezes no ×) |
 | Resultado | Digitar altura e peso de nascimento e ver: **acertaram os dois (ganham)**, acertaram a altura, acertaram o peso e os mais perto (só curiosidade) |
 | Brincadeiras | Liberar ou bloquear cada brincadeira |
-| Ajustes | Abrir ou encerrar as apostas do Fortune, trocar a senha, sair |
+| Ajustes | Abrir ou encerrar as apostas do Fortune, **adicionar a mamãe** (só o papai vê; também serve para criar uma senha nova se ela esquecer), trocar a própria senha, sair |
 
-No primeiro acesso, o app pede para **criar a senha do admin** (mínimo 6 caracteres). Depois disso, ninguém mais consegue criar outra.
+No primeiro acesso, o app pede para o **papai criar a senha** (mínimo 6 caracteres). Depois disso, ninguém mais consegue criar outra; a mamãe só ganha acesso pelo papai, e as duas senhas precisam ser diferentes.
 
 ## 4. Estado do projeto
 
@@ -91,14 +93,16 @@ Tabelas com prefixo `cha_` no esquema `public`, todas com RLS ligada e **sem ace
 | `cha_palpitar(convidado, altura_mm, peso_g)` | Registra a aposta (uma por pessoa, com limites de 30–65 cm e 1–6 kg) |
 | `cha_admin_tem_senha()` / `cha_admin_definir_senha(senha)` | Primeiro acesso do admin |
 | `cha_admin_painel(senha)` | Dados completos para o painel |
-| `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações do admin |
+| `cha_admin_senha_mamae(senha, senha_mamae)` | Papai cria ou redefine a senha da mamãe |
+| `cha_admin_resultado`, `cha_admin_brincadeira`, `cha_admin_palpites`, `cha_admin_excluir`, `cha_admin_trocar_senha` | Ações dos papais |
 
 | Tabela | Conteúdo |
 |---|---|
 | `cha_convidados` | Nome, sobrenome e telefone (único) |
 | `cha_palpites` | Aposta do Fortune Helena por convidado |
 | `cha_brincadeiras` | Lista de brincadeiras e se estão liberadas |
-| `cha_config` | Apostas abertas, resultado do nascimento e hash da senha do admin |
+| `cha_admins` | Papai e mamãe (no máximo esses dois) com o hash bcrypt de cada senha |
+| `cha_config` | Apostas abertas, resultado do nascimento e contador de tentativas erradas |
 
 ## 7. Estrutura do repositório
 
@@ -115,15 +119,16 @@ anahelenaabordo/
 
 | Ponto | Como está |
 |---|---|
-| Senha do admin | Guardada só como hash bcrypt no banco; nunca no repositório |
-| Tentativas erradas | Após 5 erros, o admin fica bloqueado por 5 minutos |
-| Dados dos convidados | Telefones só aparecem no painel do admin |
+| Senhas dos papais | Guardadas só como hash bcrypt no banco; nunca no repositório |
+| Tentativas erradas | Após 5 erros, a Área dos Papais fica bloqueada por 5 minutos |
+| Dados dos convidados | Telefones só aparecem na Área dos Papais |
 | Acesso às tabelas | Bloqueado; só as funções acima respondem |
 
 ## 9. Pendências
 
-- [ ] Ligar o GitHub Pages (seção 5)
-- [ ] Criar a senha do admin antes do evento
+- [x] Ligar o GitHub Pages (seção 5)
+- [x] Criar a senha do papai
+- [ ] Dar acesso à mamãe (Área dos Papais → Ajustes)
 - [ ] Criar as próximas brincadeiras
 
 <p align="center"><sub>Projeto privado · BK Serviços &amp; Sistemas</sub></p>

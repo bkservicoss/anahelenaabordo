@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chá da Ana Helena</title>
-<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Tem área de admin para liberar brincadeiras e apurar quem acertou.">
+<meta name="claude:search" content="App de celular para as brincadeiras de um chá de bebê com tema de ursinha rosa. O convidado faz um cadastro rápido com nome e telefone e joga o Fortune Helena, uma máquina caça-níquel onde registra seu palpite de altura e peso da bebê. Tem uma área dos papais, com senha, para liberar brincadeiras e apurar quem acertou.">
 <meta name="description" content="Brincadeiras do Chá de Bebê da Ana Helena. Entre, faça seu cadastro e jogue o Fortune Helena!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chá da Ana Helena 🧸">
@@ -261,8 +261,8 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 </style>
 <section class="tela" id="v-admin">
   <div class="cartao" id="admLogin">
-    <h2 class="script" style="font-size:40px">Área do admin</h2>
-    <p id="admLoginTxt" style="margin:6px 0 0">Digite a senha do admin.</p>
+    <h2 class="script" style="font-size:40px">Área dos Papais</h2>
+    <p id="admLoginTxt" style="margin:6px 0 0">Papai ou mamãe, digite sua senha.</p>
     <form id="fAdm" novalidate>
       <label for="aSenha">Senha</label><input id="aSenha" type="password" autocomplete="current-password">
       <div id="aSenha2Box" hidden><label for="aSenha2">Repita a senha</label><input id="aSenha2" type="password" autocomplete="new-password"></div>
@@ -273,7 +273,7 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
   </div>
 
   <div id="admPainel" hidden>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h2 class="script" style="font-size:38px;flex:1">Painel do admin</h2><button class="chip" id="bAtualiza">Atualizar</button></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h2 class="script" style="font-size:38px;flex:1" id="admOla">Área dos Papais</h2><button class="chip" id="bAtualiza">Atualizar</button></div>
     <div class="abas" role="tablist">
       <button class="chip on" data-p="pPalpites">Apostas</button>
       <button class="chip" data-p="pResultado">Resultado</button>
@@ -310,19 +310,26 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
     <div class="painel" id="pConfig">
       <div class="cartao">
         <div class="troca"><div><b>Apostas do Fortune abertas</b><small>Desligue para ninguém mais apostar.</small></div><button class="sw" id="swAbertos" role="switch" aria-checked="true" aria-label="Apostas abertas"></button></div>
+        <form id="fMamae" novalidate hidden>
+          <label for="mSenha" id="mTitulo">Adicionar a mamãe</label>
+          <p class="nota" id="mTxt" style="margin:0 0 8px">Crie uma senha para a mamãe entrar na Área dos Papais. Ela pode trocar depois.</p>
+          <input id="mSenha" type="password" autocomplete="new-password" placeholder="Senha da mamãe (mínimo 6)">
+          <p class="erro" id="eMamae"></p><p class="ok" id="oMamae"></p>
+          <button class="btn sec" style="margin-top:8px" id="bMamae">Dar acesso à mamãe</button>
+        </form>
         <form id="fTroca" novalidate>
-          <label for="tNova">Trocar a senha do admin</label>
+          <label for="tNova">Trocar a minha senha</label>
           <input id="tNova" type="password" autocomplete="new-password" placeholder="Nova senha (mínimo 6)">
           <p class="erro" id="eTroca"></p><p class="ok" id="oTroca"></p>
           <button class="btn sec" style="margin-top:8px">Salvar nova senha</button>
         </form>
-        <button class="btn" id="bSairAdm">Sair do admin</button>
+        <button class="btn" id="bSairAdm">Sair da Área dos Papais</button>
       </div>
     </div>
   </div>
 </section>
 
-<p style="text-align:center;margin:28px 0 0"><a href="#admin" id="lnkAdm" style="color:#b88a94;font-size:13px">Área do admin</a></p>
+<p style="text-align:center;margin:28px 0 0"><a href="#papais" id="lnkAdm" style="color:#b88a94;font-size:13px">Área dos Papais</a></p>
 </main>
 
 <div class="confete" id="confete"></div>
@@ -486,7 +493,7 @@ async function abrirAdmin() {
   if (senha && await carregarPainel()) return;
   $('admLogin').hidden = false; $('admPainel').hidden = true; $('eAdm').textContent = '';
   try { criando = !(await rpc('cha_admin_tem_senha')); } catch (err) { $('eAdm').textContent = err.message; }
-  $('admLoginTxt').textContent = criando ? 'Primeiro acesso: crie a senha do admin (mínimo 6 caracteres). Só você vai saber.' : 'Digite a senha do admin.';
+  $('admLoginTxt').textContent = criando ? 'Primeiro acesso: papai, crie a sua senha (mínimo 6 caracteres). Depois você dá acesso à mamãe.' : 'Papai ou mamãe, digite sua senha.';
   $('aSenha2Box').hidden = !criando; $('bAdm').textContent = criando ? 'Criar senha e entrar' : 'Entrar';
   $('aSenha').value = ''; $('aSenha2').value = ''; $('aSenha').focus();
 }
@@ -507,6 +514,11 @@ async function carregarPainel() {
   const r = await rpc('cha_admin_painel', {p_senha: senha});
   if (!r.ok) { senha = null; gravarS('cha-adm', null); return false; }
   gravarS('cha-adm', senha); painel = r;
+  $('admOla').textContent = r.quem === 'mamae' ? 'Oi, Mamãe!' : 'Oi, Papai!';
+  $('fMamae').hidden = r.quem !== 'papai';
+  $('mTitulo').textContent = r.mamae_cadastrada ? 'Senha da mamãe' : 'Adicionar a mamãe';
+  $('mTxt').textContent = r.mamae_cadastrada ? 'A mamãe já tem acesso. Se ela esquecer a senha, crie uma nova aqui.' : 'Crie uma senha para a mamãe entrar na Área dos Papais. Ela pode trocar depois.';
+  $('bMamae').textContent = r.mamae_cadastrada ? 'Trocar a senha da mamãe' : 'Dar acesso à mamãe';
   $('admLogin').hidden = true; $('admPainel').hidden = false;
   desenharPainel(); return true;
 }
@@ -580,11 +592,15 @@ $('fTroca').addEventListener('submit', async e => {
   const n = $('tNova').value;
   try { const r = await rpc('cha_admin_trocar_senha', {p_senha: senha, p_nova: n}); if (!r.ok) throw new Error(r.erro); senha = n; gravarS('cha-adm', n); $('tNova').value = ''; $('oTroca').textContent = 'Senha trocada.'; } catch (err) { $('eTroca').textContent = err.message; }
 });
+$('fMamae').addEventListener('submit', async e => {
+  e.preventDefault(); $('eMamae').textContent = ''; $('oMamae').textContent = '';
+  try { await acao('cha_admin_senha_mamae', {p_senha_mamae: $('mSenha').value}); $('mSenha').value = ''; $('oMamae').textContent = 'Pronto! A mamãe já pode entrar com essa senha.'; } catch (err) { $('eMamae').textContent = err.message; }
+});
 $('bSairAdm').addEventListener('click', () => { senha = null; gravarS('cha-adm', null); history.replaceState(null, '', location.pathname); iniciar(); });
 
 // início
 async function iniciar() {
-  if (location.hash === '#admin') return abrirAdmin();
+  if (location.hash === '#papais' || location.hash === '#admin') return abrirAdmin();
   if (!convidado) return mostrar('cadastro');
   try { await carregar(); irFortuneOuInicio(); } catch { mostrar('cadastro'); $('eCadastro').textContent = 'Sem conexão. Verifique a internet e tente de novo.'; }
 }
