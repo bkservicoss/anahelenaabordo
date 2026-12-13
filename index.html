@@ -194,8 +194,8 @@ input:focus{border-color:var(--vinho);box-shadow:0 0 0 4px rgba(182,58,88,.15)}
 
     <form id="fPalpite" novalidate>
       <div class="palpite">
-        <div><label for="pAltura">Altura</label><input id="pAltura" inputmode="decimal" placeholder="48,5" maxlength="5" autocomplete="off"><span class="uni">em centímetros</span></div>
-        <div><label for="pPeso">Peso</label><input id="pPeso" inputmode="decimal" placeholder="3,250" maxlength="6" autocomplete="off"><span class="uni">em quilos</span></div>
+        <div><label for="pAltura">Altura</label><input id="pAltura" inputmode="decimal" placeholder="cm" maxlength="5" autocomplete="off"><span class="uni">em centímetros</span></div>
+        <div><label for="pPeso">Peso</label><input id="pPeso" inputmode="decimal" placeholder="kg" maxlength="6" autocomplete="off"><span class="uni">em quilos</span></div>
       </div>
       <p class="erro" id="ePalpite"></p>
       <button class="btn girar" id="bGirar">Girar e apostar</button>
@@ -868,8 +868,8 @@ let pendente = null;
 $('fPalpite').addEventListener('submit', e => {
   e.preventDefault(); $('ePalpite').textContent = '';
   const a = lerAltura($('pAltura').value), p = lerPeso($('pPeso').value);
-  if (a == null || a < 300 || a > 650) return $('ePalpite').textContent = 'Digite uma altura entre 30 e 65 cm (ex.: 48,5).';
-  if (p == null || p < 1000 || p > 6000) return $('ePalpite').textContent = 'Digite um peso entre 1 e 6 kg (ex.: 3,250).';
+  if (a == null || a < 300 || a > 650) return $('ePalpite').textContent = 'Digite uma altura entre 30 e 65 cm.';
+  if (p == null || p < 1000 || p > 6000) return $('ePalpite').textContent = 'Digite um peso entre 1 e 6 kg.';
   pendente = {a, p};
   $('dcMedidas').textContent = fmtAlt(a) + ' · ' + fmtPeso(p);
   $('dConfirma').classList.add('on'); $('dcSim').focus();
